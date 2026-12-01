@@ -18,5 +18,5 @@ For deadlines, distinguish total work time, idle time, transport limits and how 
 ## Before handing off
 
 - [ ] Name the settings operators can change and their allowed range.
-- [ ] Compare behavior at the extremes and when a setting is absent.
+- [ ] Compare behaviour at the extremes and when a setting is absent.
 - [ ] Check that tuning preserves the promised meaning and results.

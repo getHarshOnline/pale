@@ -6,7 +6,7 @@ uses = [{ scope = "local", resource_id = "contracts" }]
 exposure = "internal"
 +++
 
-# Compare actual behavior across contract profiles
+# Compare actual behaviour across contract profiles
 
 Use these checks for protocol adapters, inherited behaviour and operator settings. Keep reproducible cases in the relevant tests. Report tested versions, inputs, actual results and missing coverage in the review reply.
 

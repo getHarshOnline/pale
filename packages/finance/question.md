@@ -12,7 +12,7 @@ A money question asks whether an owner can meet its obligations and goals, at wh
 
 Write the question so a run can refuse it. It names the facts it needs and the page or statement that owns each one, the grant that permits reading it, the Pack of rule values selected by identity and hash for the period, the observation date and the scenarios it compares. An unknown enters only when the question declares it swept across a range; any other missing, stale or conflicting fact stops the run and is reported with its owner, never guessed. An owner's own choices, such as what counts as a reserve or when a loss counts as recovered, stay as guidance a reader interprets, not values the engine computes on.
 
-A scenario is a declared intervention, a dated change to the books, never an observed fact, and the scenarios a question compares are its arms. Income enters two ways: swept like the amount set aside, or as dated income scenarios, each marked known, unknown or hypothetical with its source.
+A scenario is a declared intervention: a dated change to the books, never an observed fact. The scenarios a question compares are its arms. Income enters two ways: swept like the amount set aside, or as dated income scenarios, each marked known, unknown or hypothetical with its source.
 
 Research which rules apply before selecting a Pack, and judge what the sources support. Obligations come first; the flexible decisions sit inside the room they leave. Sweep the amount set aside rather than asserting one figure, and let a conflict between goals show instead of inventing income to cover it.
 

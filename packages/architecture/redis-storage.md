@@ -13,7 +13,7 @@ Start with the lifetime or coordination guarantee the task needs. A disposable c
 
 For a cache, identify the source that owns the value, key identity, freshness, invalidation, stampede prevention and safe handling of misses. For a lease or lock, define holder tokens, expiry, renewal, fencing and delayed-client recovery. Rate or admission counters need atomic updates and explicit clock and network-partition behaviour. Use ephemeral fan-out only when losing messages is acceptable; use a retained log when ordering, recovery or replay is required.
 
-Assess memory limits, eviction, persistence, replication, failover, connection pooling, network partitions, duplicate delivery and recovery. A healthy Redis instance does not make a derived value the governing record.
+Assess memory limits, eviction, persistence, replication, failover, connection pooling, network partitions, duplicate delivery and recovery. A healthy Redis instance does not turn a derived value into the source of truth; the source that owns the value keeps that role.
 
 In the design or review reply, explain the required guarantee, chosen structure, value owner and expiry, failure cases, capacity observations, fallback and checks. The project supplies actual commands, deployment, topology and current values.
 
@@ -24,5 +24,5 @@ Cache a profile under a versioned key with a TTL. Update the database and invali
 ## Before handing off
 
 - [ ] Name the purpose, key and lifetime of stored data.
-- [ ] Check invalidation, ordering and behavior after a lost value.
+- [ ] Check invalidation, ordering and behaviour after a lost value.
 - [ ] Test the owner’s recovery path where state matters.

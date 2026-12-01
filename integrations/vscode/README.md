@@ -85,7 +85,7 @@ If startup fails, check the configured executable, the three source paths and th
 
 ## Select a profile context
 
-Run **Pale: Select Profile Context** from the Command Palette, then choose **notes** and **local**. Open **Pale Profile** in the Explorer and expand **Intended use case**. The portable example exposes that project/setting pair, but its profile sections report **No usable profile: effective-profile inspection has no selected machine identity**. That is expected: these three files describe a world without supplying a machine, Package distribution or capability bindings. It is not evidence that a running provider or repository-generation setup exists.
+Run **Pale: Select Profile Context** from the Command Palette, then choose **notes** and **local**. Open **Pale Profile** in the Explorer and expand **Intended use case**. The portable example exposes that project/setting pair, but its profile sections report **No usable profile: effective-profile inspection has no selected machine identity**. That is expected: these three files describe a world without supplying a machine, Package distribution or capability bindings, so this example sets up no provider and no repository generation.
 
 For an already configured workspace, set its real machine ID and list its private and Package inputs with their actual roles as well. The [language-server contract](../../interfaces/lsp/README.md#connect-an-editor) defines those roles and the supplied-source boundary. Once that profile is usable, the review commands below operate on its retained editor state.
 
@@ -97,7 +97,7 @@ From a selected Profile Explorer context:
 4. Run **Pale: Inspect Configuration Preview** to read the bounded change roots, affected subjects, causal steps, and source occurrences.
 5. Run **Pale: Finish Configuration Review** and choose a disposition.
 
-Each workspace folder owns its own temporary review. The extension checks the editor, profile, instance, topology, candidate, derivation, and preview coordinates supplied by the LSP. It does not reconstruct compiler meaning. Accepting a preview records review state for a separate write gate; it does not change source. Each command is available only during its matching review phase.
+Each workspace folder owns its own temporary review. The extension checks the editor, profile, instance, topology, candidate, derivation, and preview coordinates supplied by the LSP, and leaves compiler meaning to the server. Accepting a preview records review state for a separate write gate; it does not change source. Each command is available only during its matching review phase.
 
 ## Folder ownership and synchronization
 
@@ -111,10 +111,10 @@ The extension is disabled for untrusted and virtual workspaces because it launch
 npm test
 ```
 
-These commands compile the extension and run its native-client boundary tests; they do not demonstrate an actual editor session or install or publish a VSIX.
+`npm test` compiles the extension and runs its native-client boundary tests. For an actual editor session, use the development host above; nothing here installs or publishes a VSIX.
 
 The language server generates the private response types and structural checks that this extension consumes. The selected artifact covers profile contexts, profile pages and explanations, configuration review, analysis notices, and the protocol advertisement. It does not include request validators or unused response types.
 
-The local build checks the generated inventory and exact bytes before it compiles, then copies the runtime checks and declarations into `dist`. It does not reach into the language-server repository or regenerate the artifact. Client decoders still enforce request-relative coordinates, bounds, state relationships, and independent copies. Structural validation does not admit configuration, authorize a write, or prove that a provider is running.
+The local build checks the generated inventory and exact bytes before it compiles, then copies the runtime checks and declarations into `dist`. It builds from its own checked copy of the artifact, without reaching into the language-server repository or regenerating it. Client decoders still enforce request-relative coordinates, bounds, state relationships, and independent copies. Structural validation checks only the shape of each response; admitting configuration, authorizing a write and knowing whether a provider is running are outside it.
 
 For command-line work on an existing configuration, return to [Inspect your workspace: Editor support](https://rawthoughts.in/pale/inspect-your-workspace/#editor-support).

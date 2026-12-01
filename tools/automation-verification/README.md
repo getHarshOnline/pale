@@ -1,8 +1,6 @@
 # Local automation export verification
 
-Compare two explicitly selected local artifacts. The verifier reads local JSON
-and emits a result with both input digests and a proof scope. It performs no
-import, activation, deployment, browser session, or network request.
+Compare two explicitly selected local artifacts. The verifier reads local JSON and emits a result with both input digests and a proof scope. It performs no import, activation, deployment, browser session, or network request.
 
 - `node verify.mjs n8n expected.json observed.json` checks workflow graph,
   node parameters and behavior flags including execute-once, retry count
@@ -38,16 +36,7 @@ import, activation, deployment, browser session, or network request.
   malformed required evidence is refused. Results report identities and
   difference categories rather than raw values.
 
-A completed comparison writes the v1 JSON result on standard output.
-Exit zero means match and exit one means drift. Exit two reports an invalid
-invocation or unusable evidence as a bounded JSON diagnostic on standard
-error. Exit three reports an unexpected verifier failure there. Failure
-diagnostics do not supply findings. Record the exit and output channels
-separately. A match is evidence about those inputs. Establish the observed revision and
-freshness with the native owner. Use a full native export or an appropriate
-native read-back for claims about action metadata, datasources, and widgets.
-Use a browser for interaction claims. Consumers keep their own artifact
-selection, normalizations, and project acceptance rules.
+A completed comparison writes the v1 JSON result on standard output. Exit zero means match and exit one means drift. Exit two reports an invalid invocation or unusable evidence as a bounded JSON diagnostic on standard error. Exit three reports an unexpected verifier failure there. Failure diagnostics do not supply findings. Record the exit and output channels separately. A match covers those two files only. Check in n8n or Appsmith itself which revision you observed and whether it is still current. Use a full native export or an appropriate native read-back for claims about action metadata, datasources, and widgets. Use a browser for interaction claims. Consumers keep their own artifact selection, normalizations, and project acceptance rules.
 
 ## Statically check n8n Code nodes
 
@@ -60,15 +49,7 @@ formatted Code body passes lint. A formatter error or lint failure leaves
 the supplied workflow intact. Use `checkWorkflowCode(workflow)` for a read-only
 lint pass and `freeCodeReferences(body)` when choosing helper declarations to embed.
 
-The checker requires a string JavaScript body on each Code node. It accepts
-an omitted language or explicit `javaScript` and refuses other languages,
-even when an old JavaScript body is retained. It checks the body inside
-an anonymous async function so the wrapper cannot supply a helper name.
-Its default globals
-cover common n8n expressions and runtime names. A caller can pass
-`globalNames` for its selected runtime. This establishes static coverage
-only. The adapter still selects files, tool versions, styles and any
-runtime qualification.
+The checker requires a string JavaScript body on each Code node. It accepts an omitted language or explicit `javaScript` and refuses other languages, even when an old JavaScript body is retained. It checks the body inside an anonymous async function so the wrapper cannot supply a helper name. Its default globals cover common n8n expressions and runtime names. A caller can pass `globalNames` for its selected runtime. The check is static only. The adapter chooses the files, tool versions, styles and any runtime checks.
 
 Use `resolveCodeHelpers(names, roots, referenceSource)` when assembling a
 transitive helper closure. Supply the names the build can embed, the

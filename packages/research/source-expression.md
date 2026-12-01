@@ -7,13 +7,13 @@ see_also = [{ scope = "local", resource_id = "source-rights" }]
 
 # Review how a draft depends on its sources
 
-Use this guide to judge how a draft relies on source expression and whether its present form has enough independent contribution to retain. Review the complete artifact at an identified version, with section-level findings where needed. This is an editorial assessment; reuse permissions and publication decisions need separate consideration.
+Use this guide to judge how a draft relies on its sources' wording, structure and examples, and whether its present form makes enough independent contribution to keep. Review the whole draft at an identified version, with findings for each section where needed. This is an editorial assessment; permission to reuse a source and the decision to publish need separate consideration.
 
 ## Identify the draft and its sources
 
 In the review, identify the candidate, version, audience and intended use; every known source and the version available to its author; authoring history, drafts, prompts, transformations and contributor roles; quoted and closely adapted passages; claimed independent contribution; and any automated comparison, including its corpus and method. Identify suspected, unavailable, incomplete or unreconstructable sources.
 
-Look beyond the submitted source list for imported templates, earlier drafts, translations, generated intermediates and embedded examples. Precision in a list cannot establish completeness. Treat unavailable sources as evidence gaps.
+Look beyond the submitted source list for imported templates, earlier drafts, translations, generated intermediates and embedded examples. A source list can be accurate in every entry and still leave sources out. Treat a source you cannot obtain as a gap in the evidence.
 
 ## Compare the complete arrangement
 
@@ -21,7 +21,7 @@ Compare more than phrases. Inspect chosen and omitted concepts; section, argumen
 
 A rewrite can share no long phrase yet keep a source's distinctive selection and arrangement. Synonyms, substituted brands, shuffled sentences, translation or a reformatted list cannot by themselves establish independent derivation.
 
-Shared facts, ordinary methods, necessary interface names and conventional instructions also cannot establish expressive dependence by themselves. Identify what is conventional, then examine the candidate's own choices of problem, distinctions, sequence, examples, trade-offs and explanation.
+Shared facts, ordinary methods, necessary interface names and conventional instructions also cannot by themselves establish that a draft depends on its sources' expression. Identify what is conventional, then examine the draft's own choices of problem, distinctions, sequence, examples, trade-offs and explanation.
 
 ## Identify the independent contribution
 
@@ -31,9 +31,9 @@ Fluency, length, tone changes, generic examples and removed attribution cannot e
 
 ## Use comparison tools as evidence
 
-Automated similarity can find passages, sequences and clusters. It cannot decide whether a fact is conventional, an arrangement distinctive, an omitted source material or a contribution meaningful. Neither zero matching n-grams nor a high similarity score settles originality.
+Automated similarity can find passages, sequences and clusters. It cannot decide whether a fact is conventional, whether an arrangement is distinctive, whether an omitted source matters or whether a contribution is meaningful. Neither zero matching n-grams nor a high similarity score settles originality.
 
-In the review, identify method, corpus, thresholds, exclusions and blind spots. Read important matches in context and compare structure even when the tool finds no overlap. Attribution identifies origin while leaving the question of dependent expression to be assessed.
+In the review, identify method, corpus, thresholds, exclusions and blind spots. Read important matches in context and compare structure even when the tool finds no overlap. Crediting a source says where the material came from; whether the draft depends on that source's expression is a separate judgment.
 
 ## Decide what each part needs
 
@@ -49,13 +49,13 @@ Assess affected sections separately. An independent appendix cannot settle depen
 
 ## Return a useful editorial review
 
-Return the candidate, audience and use; known sources, versions and gaps; observations about phrases, structure, sequence, examples, taxonomy and terms; independent contribution and support; whole-artifact and section findings; recommended treatment and reasons; unresolved evidence and stopping conditions; what could justify reconsideration; and whether a rights/use review is needed. Keep these in the requested review rather than a second catalogue.
+Return the candidate, audience and use; known sources, versions and gaps; observations about phrases, structure, sequence, examples, taxonomy and terms; independent contribution and support; whole-artifact and section findings; recommended treatment and reasons; unresolved evidence and stopping conditions; what could justify reconsideration; and whether a rights/use review is needed. Put all of this in the review you were asked for rather than in a separate list beside it.
 
-### Abstract contrast
+### Example: two drafts on one topic
 
 A draft retains a source's unusual five-stage diagnostic sequence, warnings and example pattern while renaming every stage. That supports a finding of structural dependence even if no long phrase matches. Another draft, built from independently gathered facts, can address the same topic through a different decision, conditional sequence, counterexamples and conclusion. That supports independent expression while leaving rights in assets, quotations and supplied evidence to their separate review.
 
-Hold the affected conclusion when candidate or source version is unknown, sources are materially incomplete, authoring history cannot explain a close structure, quotation and adaptation cannot be identified, or the requested finding requires legal judgment. Resume with missing source bytes, authoring evidence, a revised draft, narrower question or the qualified determination this editorial method cannot supply.
+Hold the affected conclusion when the draft's or a source's version is unknown, the sources are materially incomplete, the authoring history cannot explain a close structure, the quoted and adapted passages cannot be identified, or the finding asked for needs legal judgment. Resume when you have the missing source itself, a record of how the draft was written, a revised draft, a narrower question or the determination of a qualified person, which this editorial method cannot supply.
 
 For proposed reuse of a source or component, follow the [source-use rights check](source-rights.md).
 

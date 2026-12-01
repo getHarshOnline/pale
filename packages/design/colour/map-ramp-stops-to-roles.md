@@ -13,7 +13,7 @@ Give each stop a job. Derive repeated state relationships once when the same rul
 
 ## Assign roles on a real surface
 
-Put reading ink, muted text, separators, focus, emphasis and operational signals on the surfaces where they occur. A warm print-like ground can use a tinted stock, low-chroma pigment and a small spot color. A film may need saturated fields or emitted light. Start with the content, light, geometry and material of the work, then choose the palette. If warm stock and an orange accent keep returning regardless of the subject, compare the whole treatments with accent suppressed.
+Put reading ink, muted text, separators, focus, emphasis and operational signals on the surfaces where they occur. Start with the content, light, geometry and material of the work, then choose the palette. A warm print-like ground can use a tinted stock, low-chroma pigment and a small spot color. A film may need saturated fields or emitted light. If warm stock and an orange accent keep returning whatever the subject, suppress the accent and compare the whole treatments.
 
 ## Derive repeated states from the same job
 
@@ -27,7 +27,7 @@ For a system that dims or darkens a ground on hover, use a perceptual mix toward
 | Pressed | The panel role mixed toward ink with its pressed fraction | Label, focus and a distinct press. |
 | Held | The held-state ground and the control’s persistent marker | Which choice is still active after release. |
 
-If the two derived grounds collapse in dark mode, tune the mode’s fractions or change the persistent marker. Keep the shared rule where the consumer can find it. [Apply color roles in CSS](css.md).
+If the two derived grounds collapse in dark mode, tune the mode’s fractions or change the persistent marker. Keep the shared rule where the consumer can find it, and see [Apply color roles in CSS](css.md) for writing it in CSS.
 
 ## Sources
 

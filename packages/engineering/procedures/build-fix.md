@@ -10,6 +10,6 @@ In the reply, give the supported cause, correction or unapplied proposal, the pr
 
 ## Before handing off
 
-- [ ] Was the failing build reproduced with its real inputs, or is the intermittent failure still clear?
+- [ ] Was the failing build reproduced with its real inputs, or is the failure reported as intermittent?
 - [ ] Did the correction address the producing cause, and did the relevant build run again?
 - [ ] Were adjacent failures checked where the change can reach them?

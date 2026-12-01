@@ -1,6 +1,6 @@
 # Research a market for a decision
 
-Define the market around the decision it must support. Use the research guide to judge claims, source independence, contradictions and confidence; this guide supplies the market model.
+Define the market around the decision it must support. Use [Judge what research evidence supports](evidence.md) to judge claims, source independence, contradictions and confidence; this guide supplies the market model.
 
 ## Define what is being counted
 
@@ -36,17 +36,17 @@ Carry the source claim, status, date, evidence limits and permitted use into the
 
 Trace the proposed connection from the finding to a buyer-controlled action or economic event. Identify where new evidence from this workflow is needed. For the same buyer, period and decision, test the strongest rival explanation and a competent current alternative. For example, an apparent integration gap might instead come from contract terms or buyer approval. If both explanations fit, name the smallest observation that could distinguish them.
 
-Distinguish a research question, a prospect supported by evidence, a paid commitment and an accepted outcome. Check what a payment actually bought before attributing it to another offer. Research alone cannot approve a prospect, change an offer, permit outreach or authorise public proof. Give proposed changes to the responsible owner with sources and remaining conditions. Keep any later decision, its scope and evidence with that owner, alongside the source's unchanged status.
+Distinguish a research question, a prospect supported by evidence, a paid commitment and an accepted outcome. Check what a payment actually bought before attributing it to another offer. Approving a prospect, changing an offer, permitting outreach and authorising public proof are decisions for the responsible owner. Give that owner the proposed change with its sources and remaining conditions. Keep any later decision, with its scope and evidence, with that owner, and leave the source's status unchanged.
 
 ## Test the workflow gap and paid next step
 
-For an account or segment, identify the recurring workflow, owner of the economic outcome, budget holder, trigger and acceptance event that changes that outcome. Fix population, period and measurement unit. Where applicable, distinguish recorded completion, submitted evidence, accepted performance, billability, invoicing and settlement. Join the owning systems' records to measure loss, delay or cost between stages. Separate unmatched, late and unknown records from actual losses.
+For an account or segment, identify the recurring workflow, owner of the economic outcome, budget holder, trigger and acceptance event that changes that outcome. Fix population, period and measurement unit. Where they apply, tell apart the stages the outcome passes through: work recorded as complete, evidence submitted, performance accepted, work billable, invoiced and settled. Join the owning systems' records to measure loss, delay or cost between stages. Separate unmatched, late and unknown records from actual losses.
 
 Compare a competently configured incumbent with the proposal using the same workflow, access, outcomes and support scope. Test whether configuration, integration, an operating change or doing nothing would suffice. A vendor feature is a capability claim; an account report supports only its observed or reported scope. Before attributing a gap to integration, inspect the account's configuration and control for contract terms, volume, approval rules, staffing and data quality. Identify who can change the controlling step.
 
 Keep problem interviews, an accountable buyer's budget and timing, paid diagnostic commitment, delivered work, accepted outcome and voluntary repeat use distinct in the analysis. Use a limited diagnostic to choose between alternatives, with evidence that would stop it. Attribute payment and benefit to the offer purchased. A paid service can establish demand for that service while standalone demand for a component remains untested. Compare access, liability, delivery and support effort with available capacity before advancing the case.
 
-Return the strongest alternative explanation, smallest distinguishing observation, proposed next check and authorised owner. Account approval, outreach, pricing, implementation and public proof remain separate decisions. Before wider rollout, seek independent evidence that the result transfers and revisit the economics.
+Return the strongest alternative explanation, smallest distinguishing observation, proposed next check and authorised owner. As above, account approval, outreach, pricing, implementation and public proof stay with their owners as separate decisions. Before wider rollout, seek independent evidence that the result transfers and revisit the economics.
 
 ## Worked example
 
@@ -54,4 +54,4 @@ An owner is considering discovery for scheduling software sold to regional repai
 
 A top-down estimate starts with an official firm count, filters geography, employee band and observable workflow fit, then applies an explicitly hypothetical annual value. A bottom-up estimate uses reachable channels, sales capacity, a conversion range, implementation capacity and the same annual value. A large eligible market with few obtainable customers points to distribution or onboarding capacity as the constraint on the one-year decision.
 
-Test whether a small pilot can acquire and implement enough representative firms under a pessimistic conversion assumption. If so, fund discovery with a stopping condition; otherwise reject or redesign the route to market. Any figures supplied later remain dated evidence. The reusable method is defining and reconciling the estimates.
+Test whether a small pilot can acquire and implement enough representative firms under a pessimistic conversion assumption. If so, fund discovery with a stopping condition; otherwise reject or redesign the route to market. Figures supplied later are dated evidence for this case; what carries to the next case is how the estimates are defined and reconciled.

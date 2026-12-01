@@ -1,6 +1,6 @@
 # Working on Pale
 
-Pale compiles workspace declarations and reusable Packages so command-line tools, agents, editors and SDKs can use the same rules. It coordinates independently owned applications while each keeps its own data, permissions and records. The Rust application defines the shared behaviour; interfaces and integrations make it available to their callers. Resident operation is incomplete, so check whether a claim concerns configuration, a running service or an observed external action.
+Pale compiles workspace declarations and reusable Packages so command-line tools, agents, editors and SDKs can use the same rules. It coordinates independently owned applications while each keeps its own data, permissions and records. The Rust application defines the shared behaviour; interfaces and integrations make it available to their callers. The resident's components are tested and not yet joined into a running service, so check whether a claim concerns configuration, a running service or an observed external action.
 
 ## Find the part that owns the change
 

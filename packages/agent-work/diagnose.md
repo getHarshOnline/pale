@@ -25,11 +25,11 @@ Distinguish missing data, denial, timeout, malformed input, provider failure, st
 
 If one missing observation would separate the remaining causes, request it with the case identifier, its owner and what each possible result would establish. Evidence outside the permitted scope, data never retained and an observation nobody collected need different recovery steps; say which is missing.
 
-Prefer replay of fixed inputs, contract inspection or changing one variable. Changing the prompt, model, tool and interface together obscures which correction mattered. An absent receipt is no reason to repeat an irreversible action.
+Prefer replay of fixed inputs, contract inspection or changing one variable. Changing the prompt, model, tool and interface together obscures which correction mattered. A missing confirmation is no reason to repeat an irreversible action.
 
 ## Match recovery to what is known
 
-When local records and an external effect may differ, read the provider's record for that attempt before retrying. Missing local history leaves the provider outcome open.
+When local records and an external effect may differ, read the provider's record for that attempt before retrying. Missing local history tells you nothing about what the provider did.
 
 Choose a response that fits the failure: a limited retry for a known temporary failure on an idempotent path; corrected input or scope on a sound route; an equivalent, permitted replacement for a failed provider; rollback or reconciliation for contained partial state; or an owner decision when permission, privacy or the effect itself remains uncertain.
 

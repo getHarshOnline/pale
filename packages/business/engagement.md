@@ -8,9 +8,11 @@ outputs = ["On the engagement\u2019s owning page: introduction, contracting, del
 
 # Check what an engagement permits
 
+Use this before the next step in an engagement, to keep each party’s role, outstanding commitments and permission for the requested work clear.
+
 ## Keep each party's role clear
 
-Start with the requested next step, its scope and the person responsible for deciding it. Read the engagement's own account and the relevant agreement or instruction. Keep four facts separate: who introduced the work, who contracted, who delivered and who was paid. Name the capacity in which each party acted. An introduction, reimbursement, repository membership or folder location answers only its own part of that account.
+Start with the requested next step, its scope and the person responsible for deciding it. Read the engagement's own account and the relevant agreement or instruction. Keep four facts separate: who introduced the work, who contracted, who delivered and who was paid. Name the capacity in which each party acted. An introduction, a reimbursement, repository membership or the folder the files sit in shows only what it records. Take each of the four facts from its own source.
 
 Carry the owner's settled decisions and permissions into the task. An outstanding commitment remains assigned when work pauses, unless the owner releases or changes it. Keep the work's lifecycle, delivery obligations, payment and permission for a particular action distinct. A paid invoice settles that payment; unfinished delivery remains unfinished.
 

@@ -9,7 +9,7 @@ outputs = ["In the requested brief or message: goal, sources, current state, exi
 
 # Give the next worker enough context to continue
 
-Use this when another session, role, agent host or owner must continue a particular task. The handoff carries the work and existing permission; acceptance, delivery and any further action still need to be established through their own records.
+Use this when another session, role, agent host or owner must continue a particular task. The handoff passes on the work and the permission already given. Acceptance, delivery and any further action still need to be established, each through its own record.
 
 Name the goal, recipient, constraints, scope and exclusions. Point to the source that owns the intent, the files or system that hold current state, and whoever can authorise the next consequential action. Distinguish observations, proposals, assumptions and historical context. Keep parallel work and different owners clear so the recipient can continue without colliding with another writer.
 
@@ -25,7 +25,7 @@ In the requested brief or handoff message, include what the recipient needs:
 - the check that will establish the result; and
 - the change that would make this handoff stale.
 
-For independent review, supply the original request and later corrections separately from the candidate. For each required input, identify what it contributes, the exact source or section and how the candidate handles it. Distinguish choosing a tool or method, running it and using its result. Give a delegated role only the sources, permitted actions and budget it needs.
+For independent review, supply the original request and later corrections separately from the candidate, the work under review. For each required input, identify what it contributes, the exact source or section and how the candidate handles it. Distinguish choosing a tool or method, running it and using its result. Give a delegated role only the sources, permitted actions and budget it needs.
 
 Link to sources and state settled decisions instead of copying entire documents. Confirm the recipient can open the sources needed to continue. Include private material only when the recipient may access it and needs it for the task. Keep credentials, unrelated personal data and unrelated conversation out of the handoff.
 

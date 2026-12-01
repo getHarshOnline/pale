@@ -22,8 +22,8 @@ AOS adds classes to elements with `data-aos` attributes as they scroll into view
 
 - Use it for a one-time reveal when that entrance helps a narrative or sequence. Apply the relevant mitigations below.
 - Keep it when the page already uses it and replacing it would exceed the repair. An Intersection Observer and a class change do the same job with no dependency and none of the defects.
-- **AOS with an ES-module-only loader.** Neither version is a self-contained ES module: 2.3.4 ships UMD only, and the 3.0 beta's ES build imports bare specifiers (`lodash.throttle`, `lodash.debounce`). Under the ES-module-only profile it works only through a recorded wrapping step with its version, hash and licence beside it (the project’s module loading and mount guide).
-- Its bundled animation names (fade, slide, zoom, flip) are a catalogue, not a vocabulary. Which property moves is decided by the role contract in [Give expressive motion a purpose, “The material event contract”](../expressive-motion.md#the-material-event-contract), never by picking an entry; fade-up and slide entries are the same-entrance tell ([Inspect an interface in its rendered context](../../inspect.md)).
+- **AOS with an ES-module-only loader.** Neither version is a self-contained ES module: 2.3.4 ships UMD only, and the 3.0 beta's ES build imports bare specifiers (`lodash.throttle`, `lodash.debounce`). Under the ES-module-only profile it works only after you wrap it as a vendored module, write down how it was wrapped, and keep its version, hash and licence beside it (the project’s module loading and mount guide).
+- Its bundled animation names (fade, slide, zoom, flip) are a catalogue, not a vocabulary. Which property moves is decided by the role contract in [Give expressive motion a purpose, “The material event contract”](../expressive-motion.md#the-material-event-contract), never by picking an entry; fade-up and slide entries are the sign of one entrance used everywhere ([Inspect an interface in its rendered context](../../inspect.md)).
 
 ## 2. Versions
 

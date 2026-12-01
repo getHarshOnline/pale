@@ -17,7 +17,7 @@ State the decision before collecting sources. Identify:
 
 These details define the research scope. A changed act changes the applicability question. Do not silently reuse a source collection assembled for a different act.
 
-## Resolve a predicate map
+## Check the conditions that make a rule apply
 
 Identify the conditions that must hold for a rule to apply. For each material condition, state whether evidence supports it, refutes it or leaves it unresolved, and cite that evidence. A source label alone cannot establish applicability.
 
@@ -33,7 +33,7 @@ Establish the capacity in which each person or entity acts. The same subject may
 
 Describe the event's evidenced characteristics before assigning a category under a law or policy. Keep that classification separate from the commercial label in a system or contract. Preserve alternative classifications when a missing term, election, relationship or fact could change the result.
 
-### Connecting and modifying predicates
+### Conditions and exceptions
 
 Test the relevant conditions concerning territory, residency, registration, instrument, activity, relationship and purpose. Then check exceptions, exclusions, elections, safe harbours, special treatments and anti-avoidance or overriding provisions separately. Do not assume a favourable exception applies or apply a general rule while a plausible specific rule remains unresolved.
 
@@ -79,7 +79,7 @@ Distinguish these claims:
 
 Evidence for one does not establish the next. A supported interpretation is not a calculation. An approved calculation is not a payment instruction. An interface response does not establish that an external obligation was discharged.
 
-## Produce an applicability dossier
+## Return the applicability findings
 
 Return the findings in the existing research result or review artifact. This account supports review; it does not define an engine schema or require a separate administrative file. Include:
 

@@ -21,7 +21,7 @@ A design system may set the strongest moment a page can carry. The worked approa
 - Keep the effect in its region
 - Opportunity sweep
 - Distinguishing worlds
-- Review questions
+- Check what the moment contributes
 
 ## What it may express
 
@@ -34,9 +34,9 @@ A design system may set the strongest moment a page can carry. The worked approa
 | Compression and release | Tension before an important arrival; release when it lands |
 | Visual fields | A generative field responding to a real value or relation (see [Compose and check a live visual region](../figures.md)) |
 
-Choose the arrival for its material and purpose: opacity, masking, depth and transformation are available; a fade can be the right quiet transition. What changes together is [Choose what material and light communicate](../surfaces.md); this file decides only when and how fast.
+Choose the arrival for its material and purpose: opacity, masking, depth and transformation are available; a fade can be the right quiet transition. Which properties change together is decided in [Choose what material and light communicate](../surfaces.md); this page decides only when and how fast.
 
-A design system can give each visual identity its own choices: its curve family, its range of durations around the expressive token roles, and its character (for example precise, latched into steps, damped, linear, or elastic with a small overshoot). Record that choice with the design that owns it. An example token scheme uses (`world.motion.expressive-easing`, `world.motion.expressive-spring.*`, `world.motion.expressive-scale`, `world.motion.decay`, and for the reduced state `world.motion.reduced.*`), to bring the design into code. See [Implement motion from the shared design](motion-implementation.md). A world may never use motion to change a control's size, a focus indicator, a keyboard behaviour or the reading measure.
+A design system can give each visual identity its own choices: its curve family, its range of durations around the expressive token roles, and its character (for example precise, latched into steps, damped, linear, or elastic with a small overshoot). Record that choice with the design that owns it. One example token scheme brings this choice into code as `world.motion.expressive-easing`, `world.motion.expressive-spring.*`, `world.motion.expressive-scale` and `world.motion.decay`, with `world.motion.reduced.*` for the reduced state. See [Implement motion from the shared design](motion-implementation.md). A world may never use motion to change a control's size, a focus indicator, a keyboard behaviour or the reading measure.
 
 ## The material event contract
 
@@ -65,7 +65,7 @@ Decay of state-bearing light (emission settling back to rest when state is relea
 
 ## Opportunity sweep
 
-When the task calls for expressive design, look for what motion could add as well as what should stay quiet. Follow the actual visit: rest, focus or hover on a relation, a crossing, an opened command surface or tool, the significant figure and the return to reading. Consider the parts the page really has; a local repair need not invent the whole ladder.
+When the task calls for expressive design, look for what motion could add as well as what should stay quiet. Follow the actual visit: rest, focus or hover on a relation, a crossing, an opened command surface or tool, the significant figure and the return to reading. Consider the parts the page really has; a local repair need not invent steps the visit lacks.
 
 For each meaningful opportunity, identify what the reader gains, whether it is ordinary feedback or expression, how often it occurs and whether it fits the accepted range and pacing. Compare a composed still where that might serve as well. Prototype the useful candidates at the intended speed and keep only the decisions and rejected alternatives that help explain the chosen treatment in the existing plan.
 
@@ -74,7 +74,7 @@ A project with a numeric range can use it to distinguish a minimum presence from
 ## Distinguishing worlds
 
 - Worlds differ in expressive curve family, amplitude range and which axes they use, never only in duration. Detect worlds whose motion differs by a multiplier alone.
-- Verify that each world's expressive tokens are actually consumed by the implementation; prose-only per-world motion is not done (the tokens have no effect).
+- Check that the implementation reads each world's expressive tokens; motion written for a world only in prose is not done, since it has no effect until the code reads them.
 
 ## Worked example: show a relationship
 

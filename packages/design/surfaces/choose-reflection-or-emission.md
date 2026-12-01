@@ -20,7 +20,7 @@ Keep the design's expressive presence as well as its limits. If it requires perc
 
 Environmental light makes materials and edges understandable. Choose a consistent direction for highlights and shadows across the interface. Low-angle light can reveal grain, a machined edge or a change of plane. It should follow the surface rather than its editorial importance. A supplied photograph or authored scene keeps its own light. Apply the interface key to the surrounding plate.
 
-State light answers what the system is holding now. Give it a small brighter core, a falloff attached to that core, and a readable matte form when released. A tint at the bed's luminance can be an accent without reading as light. Test the lit and released form side by side, with color subdued, in each supported color mode. Pair the drawing with text or a programmatically available state. Where the effect has a decay, release toward the matte form, let a new state take over during the decay, and keep input available. A strong bloom belongs to a meaningful peak and must leave nearby text readable.
+State light answers what the system is holding now. Give it a small brighter core, a falloff attached to that core, and a readable matte form when released. A tint at the same luminance as the bed, the surface it sits on, can be an accent without reading as light. Test the lit and released form side by side, with color subdued, in each supported color mode. Pair the drawing with text or a programmatically available state. Where the effect has a decay, release toward the matte form, let a new state take over during the decay, and keep input available. A strong bloom belongs to a meaningful peak and must leave nearby text readable.
 
 ## Worked example
 

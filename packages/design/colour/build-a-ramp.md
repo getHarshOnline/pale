@@ -15,14 +15,14 @@ Use this when the grounds, lines or reading ink need a coherent lightness ladder
 
 - Decide the lightness ladder before choosing any hue. Paper, sheet, tint, line, strong-line, muted and ink are positions on one lightness axis; the gaps between them are what make text readable, rules visible and grounds distinct.
 - Equal steps in OKLCH L aim for approximately equal perceived lightness steps. Inspect their actual appearance in context. Use a larger gap where the role needs it, especially between reading ink and ground.
-- Contrast is a function of the luminance gap, so set the gap for the gate first (see [Measure contrast on the surface that people read](contrast-wcag.md)), then let hue and chroma vary within it.
+- Contrast is a function of the luminance gap, so first set the gap the WCAG minimum requires (see [Measure contrast on the surface that people read](contrast-wcag.md)), then let hue and chroma vary within it.
 - Test in greyscale. If two roles that must differ collapse to the same grey, the palette depends on hue for structure and fails for many readers (see [Make color one cue for a meaning](meaning-and-context.md)).
 
 ## Chroma is spent, not applied
 
 - Grounds and ink carry low chroma: enough to give the stock and the ink a temperature, never so much that a page reads as tinted. Start with the temperature of its neutrals when the direction calls for quiet surfaces.
 - High chroma is reserved for the few roles that must be found quickly: accent marks, signal (emission), and state. When everything is chromatic, nothing is findable.
-- Spent is not withheld. A restrained palette still needs a recognizable character at rest. Suppress the accent during review. If two treatments differ only by a faint warm or cool tint, revisit their material and role relationships.
+- Spending chroma sparingly still means spending it: a restrained palette needs a recognizable character at rest. Suppress the accent during review. If two treatments differ only by a faint warm or cool tint, revisit their material and role relationships.
 - The achievable chroma at a given lightness and hue is bounded by the gamut cusp. Pale and very dark steps hold little chroma; yellows peak light, blues peak dark. Set chroma per step against the sRGB boundary instead of one number for the whole ramp; a constant chroma request clips unevenly and makes some steps flat.
 - Chroma can raise perceived brightness (the Helmholtz–Kohlrausch effect), so a vivid mark can look lighter than its measured L. Judge vivid roles on rendered pages, not in the numbers.
 
@@ -30,11 +30,11 @@ Use this when the grounds, lines or reading ink need a coherent lightness ladder
 
 - Real materials do not keep one hue from highlight to shadow. A ramp may rotate hue as it darkens or lightens (warmer highlights, deeper shadows, or the reverse) to stay alive instead of greying.
 - Keep the rotation small and monotonic, and state the hue path when interpolating in OKLCH (shorter, longer, increasing, decreasing), so a derived value does not swing the long way round.
-- Hue drift that is accidental (from sRGB clipping or HSL stepping) is not a hue shift; it is a defect. See [Map a color to its destination gamut](map-gamut.md).
+- Accidental hue drift, from sRGB clipping or HSL stepping, is a defect. See [Map a color to its destination gamut](map-gamut.md).
 
 ## Worked example: find space for a raised panel
 
-Start three warm grounds at L 0.96, 0.92 and 0.88. Add an ink that passes the reading criterion on the darkest ground. Build a line between two neighboring steps and check it only as a decorative separator if that is its job. A line marking a control needs the stronger criterion. Near the pale end, reduce chroma as needed for the destination. Read the same fixture in greyscale and with both modes before moving the ladder into tokens.
+Start three warm grounds at L 0.96, 0.92 and 0.88. Add an ink that passes the text contrast threshold on the darkest ground. Build a line between two neighboring steps and check it only as a decorative separator if that is its job. A line marking a control needs the non-text contrast threshold. Near the pale end, reduce chroma as needed for the destination. Read the same fixture in greyscale and with both modes before moving the ladder into tokens.
 
 ## Sources
 

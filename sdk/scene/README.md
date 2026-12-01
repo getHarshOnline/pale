@@ -131,21 +131,21 @@ Reuse and regional layout first require the comparison to retain the same qualif
 
 Each topology captures its enumeration and selection coverage when it is created. Coverage says whether enumeration was incomplete, stopped by an exact resource limit, or exhausted, and whether the topology selected exactly the enumerated occurrences. Endpoint queries and repeated appearances do not expand enumeration coverage. Full, reused, and regional scenes retain the current topology's coverage; layout cannot improve it or inherit it from a prior scene.
 
-The structural lens states what spatial proximity means: layout constraints, not semantic similarity or authority. Nearby objects are not necessarily related. A coordinate does not establish causality, disclosure, freshness, or native readiness.
+The structural lens states what spatial proximity means: layout constraints, not semantic similarity or authority, so two nearby objects may be unrelated. A coordinate is a position only and establishes no causality, disclosure, freshness or native readiness.
 
 Route witnesses distinguish explicit relations, derived relations, and directional services. Service routes join the selected provider and consumer scopes. Their contract identity and requirements remain in the retained SDK entry. Explicit relations retain the locality reported by the SDK.
 
 `scene.canonicalRouteOrder()` derives a stable back-to-front order from the retained route-binding order. Use `scene.orderRoutes(ids)` only when a client needs an explicit presentation override. Each item keeps its zero-based depth and semantic route witness beside its placed route. Retained and encoded output is charged to the scene's shared budget.
 
-Depth controls occlusion and composition only. It establishes no causal order, priority, authority, execution order, evidence strength, or boundary crossing. Contact analysis consumes the same scene-bound order instead of reconstructing it from route IDs.
+Depth controls occlusion and composition only. It establishes no causal order, priority, authority, execution order, evidence strength or boundary crossing. Contact analysis consumes the same scene-bound order instead of reconstructing it from route IDs.
 
-`scene.declaredGates` associates a routed native endpoint with its relation witness, appearance, port, and route. A declaration in an unknown state remains unknown. An unrouted declaration has no placement. These associations belong to one scene generation; they are not cross-generation gate identities and do not prove that a native provider exists.
+`scene.declaredGates` associates a routed native endpoint with its relation witness, appearance, port, and route. A declaration in an unknown state remains unknown. An unrouted declaration has no placement. These associations belong to one scene generation only, and say nothing about whether a native provider exists.
 
 `scene.boundaries` also retains routed service boundaries and the five independent service requirements already present in the SDK witness. These associations do not create a gate, authorize a crossing, or prove completion. `scene.generation` is the opaque handle for the accepted source, structural lens, coverage, constraints, correspondence, and encoded publication.
 
 Use the intake `endpoint()` and `incidentRelations()` queries when you need a selected neighborhood instead of full workspace enumeration. These queries share intake budgets but retain their own SDK pages and source occurrences. They do not consume the enumeration cursor. Incident queries include explicit and already-derived relations only; they do not imply a complete neighborhood. Each bounded intake read accepts an optional `AbortSignal`. A cancelled signal stops the next read before it starts; it does not interrupt a native call already in progress.
 
-Replacing a selection rejects an older completion. Reuse performs no layout. Regional completion keeps its local input and result. The existing executor owns worker cancellation and release. The compiler rechecks cancellation and selection before it publishes a result. A source descriptor is not recipient or resident authority. The retained inspection owner remains the authority for later semantic and observation queries.
+Replacing a selection rejects an older completion. Reuse performs no layout. Regional completion keeps its local input and result. The existing executor owns worker cancellation and release. The compiler rechecks cancellation and selection before it publishes a result. Authority for later semantic and observation queries stays with the retained inspection owner; a source descriptor carries no recipient or resident authority.
 
 ## Run layout and contact analysis
 
@@ -153,7 +153,7 @@ Supply bounded geometry to `GeometryPlan`, then call `ElkExecutor.run`. A succes
 
 For optional crossing and depth annotations, call `plan.contactInput(geometry, routeOrder, limits)` with accepted geometry and a complete route order. Then call `ContactExecutor.run`. Later routes are drawn above earlier routes. `OrganizationSceneCompiler.contacts` also retains the selected scene and rejects stale publication.
 
-Contact analysis runs Paper 0.12.18 core in a fresh confined worker. Its results are floating-point estimates in the root coordinate frame. Empty output does not prove that no contact exists. Extreme scales, cusps, retraced curves, and constant curves can produce incomplete results. A contact does not create a semantic relationship or change route geometry. Accepted annotation output is charged to the same aggregate Scene budget before it is returned.
+Contact analysis runs Paper 0.12.18 core in a fresh confined worker. Its results are floating-point estimates in the root coordinate frame. Empty output does not prove that no contact exists. Extreme scales, cusps, retraced curves, and constant curves can produce incomplete results. As with proximity above, a contact creates no semantic relationship, and it leaves route geometry unchanged. Accepted annotation output is charged to the same aggregate Scene budget before it is returned.
 
 The worker loads only pinned core files and used built-ins. It rejects an ambient DOM module before loading it. This confinement does not make the Node worker API browser-compatible.
 
@@ -165,7 +165,7 @@ Scene-owned byte charges cover copied strings, local projection values, and acce
 
 Each executor limits request bytes, response bytes, active time, and lifetime totals. Only one worker runs at a time. Active-time charges end after worker termination because replacement work remains blocked until then. They do not include retained caller results, native buffers, idle time, or total process memory. Query counts, copied strings, geometry cells, encoded messages, and worker heap settings measure different resources.
 
-Scene occurrences and coordinates are presentation-local. They do not prove semantic identity, permission, execution activity, or a relationship at a route crossing. Raw portable compilations and comparisons are not Scene input.
+Scene occurrences and coordinates are local to the presentation. They do not prove semantic identity, permission, execution activity, or a relationship at a route crossing. Raw portable compilations and comparisons are not Scene input.
 
 ## Build and test
 
@@ -188,7 +188,7 @@ The recipient suite runs separately from `npm test`.
 
 The package test installs the built Scene package and the native SDK archive into a disposable offline consumer. The SDK archive establishes dependency identity. The organization fixture is retained and hashed, not converted into an inspection handle. The archive and fixture must come from the same SDK qualification. The test does not build Rust at runtime or read another source checkout.
 
-Run the separate geometry performance qualification when you need representative machine evidence:
+Run the separate geometry performance qualification when you need measurements from a representative machine:
 
 ```sh
 npm run qualify:performance -- \
@@ -199,6 +199,6 @@ The structural profile covers 8, 256, and 2,048 nodes. It enforces input, retain
 
 The caller-delay ceiling qualifies observed scheduling for that representative run. It is not a portable scheduling guarantee or a runtime interrupt bound.
 
-The report records wall time and whole-process RSS. RSS includes setup, warmups, workers, and backend allocations, so it remains measured evidence, not a portable memory limit.
+The report records wall time and whole-process RSS. RSS includes setup, warmups, workers, and backend allocations, so read it as a measurement of that run rather than a portable memory limit.
 
 Contact analysis is optional because it has no certified completeness or numeric-error bound. Add `--include-contacts` to measure it separately. That measurement does not qualify contacts as part of the structural profile.

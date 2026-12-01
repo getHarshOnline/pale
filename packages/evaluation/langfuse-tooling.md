@@ -2,9 +2,9 @@
 
 Use this guide for a Langfuse task: inspecting data, adding application tracing, managing prompts or datasets, or running evaluators. Choose the workflow and references for that task. An evaluation request alone gives no reason to select Langfuse, install a skill, migrate a backend or start collecting feedback. Follow the project's acceptance criteria, data permissions, deployment, credential setup and chosen framework.
 
-The [official Langfuse skill](https://github.com/langfuse/skills/tree/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse) explains how to perform these tasks. This Package brings its tool discovery and workflow selection into Pale without adopting its broad automatic trigger for unrelated AI engineering. A host can install the upstream skill in its chosen directory with `npx skills add langfuse/skills --skill langfuse`; confirm the destination and inspect the installed revision. Selecting this Package supplies guidance. It does not install that skill, create an account or connect an MCP server.
+The [official Langfuse skill](https://github.com/langfuse/skills/tree/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse) explains how to perform these tasks. This Package brings the skill's tool discovery and workflow selection into Pale for Langfuse tasks only, leaving out the upstream skill's broad automatic trigger, which also fires for unrelated AI engineering. A host can install the upstream skill in its chosen directory with `npx skills add langfuse/skills --skill langfuse`; confirm the destination and inspect the installed revision. Selecting this Package supplies guidance. It does not install that skill, create an account or connect an MCP server.
 
-## Establish the actual native surface
+## Find what the selected deployment actually offers
 
 Before implementation, read the selected deployment's documentation. Find the page through [the documentation index](https://langfuse.com/llms.txt), then use its Markdown view or the available web reader. Langfuse pages support a `.md` suffix. For self-hosted compatibility, use that deployment's API reference. Check the installed SDK, framework integration, CLI and API snapshot separately. Propose an upgrade only when needed for the task and when the consuming project can test it. A changelog tells you a change exists; it does not define the complete API.
 
@@ -30,7 +30,7 @@ Supply the selected project's `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and e
 
 Use `observations list` for current observation/trace inspection, with the exact trace ID where available and bounded time/environment filters otherwise. Select fields deliberately: the default `core,basic` excludes usage, cost, prompt details and raw input/output. Request `usage` for cost and `trace_context` for trace tags/names; request `io` or expanded metadata only when permitted and needed. A missing unrequested field is not evidence that it was never captured.
 
-Use the returned cursor for the next page of observations and scores. In the checked snapshot, dataset-item listing uses page/limit instead; historical dataset queries also require the dataset name and version. Check pagination for each action. `--all --max-items N` caps collection; report whether that cap or another failure left coverage incomplete. Distinguish empty results, HTTP refusal, delayed visibility and unsupported endpoints.
+Use the returned cursor for the next page of observations and scores. In API snapshot 4.71.0, dataset-item listing uses page/limit instead; historical dataset queries also require the dataset name and version. Check pagination for each action. `--all --max-items N` caps collection; report whether that cap or another failure left coverage incomplete. Distinguish empty results, HTTP refusal, delayed visibility and unsupported endpoints.
 
 To derive per-trace cost from observations, request usage and group by exact trace identity, keeping the selected population and time window explicit. A top-N query does not provide a complete export. Scores identify their own subjects: request those fields and join by the actual trace, observation, session or experiment target rather than a display name. Use [trace and dataset lineage](langfuse-practice.md) for export identities, partial acknowledgements, replay, score targets and evaluator placement.
 
@@ -40,19 +40,19 @@ For CLI 1.3.1, exits distinguish internal failure (1), invalid usage/input (2), 
 
 ## Follow the workflow that matches the request
 
-The references below come from the reviewed official skill revision. Read the relevant reference and current provider documentation before running its workflow. Carry existing project decisions forward and clarify only unresolved choices. Writes to the service, skill publication, evaluator activation and backend migration still require the owner's authority.
+The references below come from the official skill at the linked revision. Read the relevant reference and current provider documentation before running its workflow. Carry existing project decisions forward and clarify only unresolved choices. Writes to the service, skill publication, evaluator activation and backend migration still require the owner's authority.
 
 | Task | Official reference and useful boundary |
 | --- | --- |
 | Add or audit tracing | [Instrumentation](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/instrumentation.md): prefer an applicable framework integration, preserve observation types and parentage, and inspect an emitted trace |
-| Construct an evaluation dataset | [Dataset construction](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/create-dataset.md): preserve case provenance, the decision being measured and held-out membership |
+| Construct an evaluation dataset | [Dataset construction](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/create-dataset.md): preserve where each case came from, the decision being measured and held-out membership |
 | Move an existing prompt | [Prompt migration](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/prompt-migration.md): preserve runtime variables, model/configuration and fallback behavior |
 | Revise or debug a prompt | [Prompt engineering](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/prompt-engineering.md): compare on the relevant cases and retain prompt version/label; a mutable label alone is not a frozen experiment input |
 | Set up evaluation | [Evaluation setup](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/setting-up-evals.md): distinguish online monitoring from offline experiments and define observable metrics that affect the actual decision |
 | Capture feedback | [User feedback](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/user-feedback.md): apply only to a selected feedback task; behavioral signals are evidence to interpret, not ground truth by default |
 | Calibrate a model judge | [Judge calibration](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/judge-calibration.md): check labeled cases and error trade-offs before enabling the judge; do not default every check to an LLM |
 | Diagnose recurring failures | [Error analysis](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/error-analysis.md): inspect representative and failing cases before proposing new metrics or interventions |
-| Gate a CI/CD change | [CI/CD experiments](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/ci-cd.md): bind the candidate, dataset, evaluator and meaningful regression threshold; gate acceptance separately from running the experiment |
+| Gate a CI/CD change | [CI/CD experiments](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/ci-cd.md): fix the candidate, dataset, evaluator and a meaningful regression threshold; gate acceptance separately from running the experiment |
 | Optimize cost | [Cost optimization](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/cost-optimization.md): compare cost with quality and latency on matched work rather than optimizing spend alone |
 | Migrate an existing Langfuse project | [V4 project migration](https://github.com/langfuse/skills/blob/f0bcb13088b490c04b3f4870bace17f6d57b199c/skills/langfuse/references/v4-project-migration.md): use only for an authorized migration with deployment-specific compatibility and recovery |
 
@@ -60,7 +60,7 @@ When adding tracing, load environment and configuration before initializing the 
 
 For skills hosted by Langfuse, use the CLI's separate `skills` commands and current [skill-management documentation](https://langfuse.com/docs/skill-management/overview). This differs from installing Langfuse's own agent skill. Preview the exact files before `skills push`: it can include tracked files and eligible untracked files that are not ignored. Exclusions affect new versions and do not retract earlier exposure. Keep version and label resolution, manifest checks and installation scope intact. This Package does not publish a skill or transfer ownership of Pale Packages, project rules or host connections to Langfuse.
 
-Adapted from Langfuse GmbH's MIT-licensed skill at the linked revision; the corpus NOTICE retains the upstream conditions. Native syntax was checked against the MIT-licensed `@langfuse/cli` 1.3.1 artifact, source revision `46d3bce82e695cdf1dc05c89f9f9822e4260d065`. Public provider references may change; recheck the selected deployment and tool pin when implementing a later task.
+Adapted from Langfuse GmbH's MIT-licensed skill at the linked revision; the corpus NOTICE retains the upstream conditions. The commands follow the MIT-licensed `@langfuse/cli` 1.3.1 artifact, source revision `46d3bce82e695cdf1dc05c89f9f9822e4260d065`. Langfuse's public pages can change, so check the selected deployment and tool pin when you use this for a later task.
 
 ## Worked example
 

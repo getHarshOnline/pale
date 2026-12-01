@@ -13,7 +13,7 @@ Start at the real entry points and trace callers, stored state, contracts, deplo
 
 For each option, explain its dependencies, who may invoke it, how it fails and recovers, and what observation would rule it out. Configuring an option, installing a provider or passing a fixture does not prove that the consuming system has permission or is ready to use it. Leave unverified prerequisites explicit. Preserve a usable fallback and say when to reconsider the choice.
 
-Give the independent architect the intended result, source revisions, alternatives, accepted constraints and unanswered questions. Return the recommendation and proposed order of changes in the task's design review or reply.
+Give the independent architecture reviewer the intended result, source revisions, alternatives, accepted constraints and unanswered questions. Return the recommendation and proposed order of changes in the task's design review or reply.
 
 ## Before handing off
 

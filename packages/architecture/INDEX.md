@@ -54,7 +54,7 @@ A workspace selects entries from this family for the duties its people and agent
   Choose and test Redis caches, leases, counters and event streams for their required guarantees.
 - [Compare protocols against the same operation](<protocols.md>) · `protocols` · `doctrine`
   Compare discovery, permissions and actual outcomes for one operation across protocols.
-  Read as needed: [Compare actual behavior across contract profiles](<contracts/profiles.md>).
+  Read as needed: [Compare actual behaviour across contract profiles](<contracts/profiles.md>).
 - [Consume the exact bytes you verified](<verified-input.md>) · `verified-input` · `doctrine`
   Ensure the reader consumes the bytes it verified, even when paths or nested references change.
 - [Design an HTTP interface](<http.md>) · `http` · `doctrine`
@@ -62,7 +62,7 @@ A workspace selects entries from this family for the duties its people and agent
   Read as needed: [Evolve a shared contract with its consumers](<contracts.md>), [Verify the meaning preserved across an edge](<meaning.md>).
 - [Evolve a shared contract with its consumers](<contracts.md>) · `contracts` · `doctrine`
   Change a shared interface while checking old and new producers, consumers and migration paths.
-  Read as needed: [Check the definition and validation used by a consumer](<contracts/definitions.md>), [Keep contract identity and permissions intact](<contracts/identities.md>), [Compare actual behavior across contract profiles](<contracts/profiles.md>), [Keep meaning and effects through translation](<contracts/translation.md>), [Separate tuning controls from contract changes](<settings.md>).
+  Read as needed: [Check the definition and validation used by a consumer](<contracts/definitions.md>), [Keep contract identity and permissions intact](<contracts/identities.md>), [Compare actual behaviour across contract profiles](<contracts/profiles.md>), [Keep meaning and effects through translation](<contracts/translation.md>), [Separate tuning controls from contract changes](<settings.md>).
 - [Identify the source a check actually used](<source-state.md>) · `source-state` · `doctrine`
   Identify the source, staged files and local dependencies a build, review or restore actually used.
 - [Keep application rules independent of infrastructure](<components.md>) · `components` · `doctrine`
@@ -104,14 +104,14 @@ A workspace selects entries from this family for the duties its people and agent
   Read as needed: [Keep contract identity and permissions intact](<contracts/identities.md>).
 - [Separate tuning controls from contract changes](<settings.md>) · `settings` · `doctrine`
   Distinguish permitted tuning from contract changes and test refresh and deadline behaviour.
-  Read as needed: [Compare actual behavior across contract profiles](<contracts/profiles.md>).
+  Read as needed: [Compare actual behaviour across contract profiles](<contracts/profiles.md>).
 - [Test a checkpoint by restoring its components independently](<restore-components.md>) · `restore-components` · `doctrine`
   Restore components independently, then check whether their combined checkpoint can return to service.
   Read first: [Consume the exact bytes you verified](<verified-input.md>).
   Read as needed: [Restore the intended backup into the intended target](<recovery/targets.md>).
 - [Test existing behaviour and the added capability separately](<existing-behaviour.md>) · `existing-behaviour` · `doctrine`
   Test inherited behaviour and new capabilities separately so neither hides the other’s failures.
-  Read as needed: [Compare actual behavior across contract profiles](<contracts/profiles.md>).
+  Read as needed: [Compare actual behaviour across contract profiles](<contracts/profiles.md>).
 - [Test strict decoding and interrupted store writes](<store-writes.md>) · `store-writes` · `doctrine`
   Test full record decoding, reference checks and failure between dependent store writes.
   Read first: [Consume the exact bytes you verified](<verified-input.md>).
@@ -170,7 +170,7 @@ A workspace selects entries from this family for the duties its people and agent
 - [Evolve a shared contract with its consumers](<contracts.md>) · `contracts` · `operation`
   Change a shared interface while checking old and new producers, consumers and migration paths.
   Read first: [Check commands that may be retried](<retry.md>).
-  Read as needed: [Check the definition and validation used by a consumer](<contracts/definitions.md>), [Keep contract identity and permissions intact](<contracts/identities.md>), [Compare actual behavior across contract profiles](<contracts/profiles.md>), [Keep meaning and effects through translation](<contracts/translation.md>), [Separate tuning controls from contract changes](<settings.md>).
+  Read as needed: [Check the definition and validation used by a consumer](<contracts/definitions.md>), [Keep contract identity and permissions intact](<contracts/identities.md>), [Compare actual behaviour across contract profiles](<contracts/profiles.md>), [Keep meaning and effects through translation](<contracts/translation.md>), [Separate tuning controls from contract changes](<settings.md>).
 - [Keep the reasons for an architecture decision](<decisions.md>) · `decisions` · `operation`
   Write down a lasting design decision on the repository’s decisions page: the question, what pushed on it at the time, the real alternatives, the evidence, why this one, what it costs and which earlier decision it replaces.
   Read first: [Give the next worker enough context to continue](<../engineering/handoff.md>).

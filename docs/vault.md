@@ -45,7 +45,7 @@ JSON places the results in `incoming` and the selected destination in `target`. 
 
 Git history may suggest a destination for a missing link. Review that candidate against the actual move; the tool never applies it automatically. Use `check --no-move-suggestions` when you want findings without the history search. `--task-end PATH=YYYY-MM-DD` supplies an actual end date for temporary work; file age does not establish that the task ended. `--hook FILE` names an agent hook configuration to read, and each `--retired-command NAME` names an executable those hooks must no longer call; a hook line that still calls one is reported as a `retired-hook` finding.
 
-The scan skips symlinks and common generated directories, including `.git`, `node_modules`, `target`, `build` and `dist`. Files over the tool's text limit or unreadable files produce findings. A clean result covers the selected trees and implemented checks; it does not establish that an argument is complete or a private fact may be published.
+The scan skips symlinks and common generated directories, including `.git`, `node_modules`, `target`, `build` and `dist`. Files over the tool's text limit or unreadable files produce findings. A clean result covers only the selected trees and implemented checks; whether an argument is complete or a private fact may be published is outside what it checks.
 
 ## Repair a completed move
 

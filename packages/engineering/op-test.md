@@ -6,6 +6,6 @@ In the reply, give the test design, what ran and its result, or clearly label a 
 
 ## Confirm the named check ran
 
-Check the selected suite, filter and resolved test targets, then read which required assertions ran and their outcomes. Keep executed, failed, skipped and filtered tests distinct. A green command with no relevant tests may establish compilation while leaving the behaviour unchecked. Keep that claim open until its check runs or the owner accepts a narrower claim.
+Check the selected suite, filter and resolved test targets, then read which required assertions ran and their outcomes. Keep executed, failed, skipped and filtered tests distinct. A green command that ran no relevant tests shows at most that the code compiles. Treat the behaviour as unchecked until its check runs or the responsible owner accepts a narrower claim.
 
 For a new test selector or CI check, try a matching test, a deliberately nonmatching filter and a planted failure where practical. Confirm that its completion rule distinguishes all three. Report the result with the test outcome, rather than creating a separate account of the run.

@@ -11,7 +11,7 @@ Use this guide to assess whether supplied evidence covers a particular use of a 
 
 ## Identify the material, actor and action
 
-For every component, identify the work or asset and version, known author or creator, evidence of its current rightsholder or authorised licensor, the licence or other permission relied on, the actor proposing to use it, audience and recipient, destination, territory, effective period, commercial or private context, embedded material with a separate origin, and each proposed act.
+For every component, identify the work or asset and its version, its known author or creator, evidence of who holds its rights now or is authorised to license it, and the licence or other permission relied on. Then name the actor proposing to use it, the audience and recipient, the destination, territory and effective period, and whether the context is commercial or private. Note any embedded material with a separate origin, and list each proposed act.
 
 Distinguish access, internal evaluation, copying, quotation, adaptation, translation, compilation, incorporation into a model or workflow, training, evaluation use, derivative creation, distribution, network provision, publication and commercial use. Evidence and conditions may differ for each. A project's licence label leaves the review incomplete until the material and proposed act are identified.
 
@@ -27,7 +27,7 @@ When a claim depends on transfer, contribution, exclusion or later recordal, rec
 
 Distinguish what each record establishes: earlier authorship or registration, proposal, prepared instrument, execution, fulfilment of a condition, owner account, payment, filing request and completed recordal. A prior-work exclusion or disclosure limits the relationship in which it is incorporated; verify that incorporation and seek separate evidence for a transfer. A blank saved signature field leaves execution unverified in that copy while allowing that another counterpart may exist. Keep an owner-confirmed outcome distinct from formal steps whose documentation is still incomplete.
 
-Compare conflicting clauses, schedules, parties and identifiers at the relationship affected. Give distinct assets and rights separate rows, including exclusions in one revision and rights contingent on a later event. Name missing counterparts, authority, acceptance, triggers or register evidence and their custodians. Recheck affected rows when new evidence arrives. Verify that a disclosure, invoice or filing receipt cannot settle an unrelated transfer or recordal.
+Compare conflicting clauses, schedules, parties and identifiers at the relationship affected. Give distinct assets and rights separate rows, including exclusions in one revision and rights contingent on a later event. Name missing counterparts, authority, acceptance, triggers or register evidence and their custodians. Recheck affected rows when new evidence arrives. Check that no disclosure, invoice or filing receipt is being relied on to settle an unrelated transfer or recordal.
 
 ## Check coverage for each act and component
 
@@ -53,17 +53,17 @@ Choose one result for each act and component:
 - **Unsupported or denied, stop:** evidence excludes the act or required permission was refused.
 - **Qualified determination needed:** the question exceeds this method's competence.
 
-Use conditional support only when the grant itself is established. Uncertainty about coverage remains unresolved.
+Use conditional support only when the grant itself is established; if you are unsure the grant covers the act, mark it unresolved.
 
 Return the material and versions, actor and acts, creator and rightsholder evidence, permission chain, result per row, obligations and exclusions, evidence owners, uncovered recipients or places or periods, sensitivity to expiry or changed terms, required owner or qualified decision, stopping and resuming conditions, and actions still without permission. The review table is the work product.
 
-The Package owns this reusable evidence method. Exact law, jurisdiction, effective period, licence bytes, contracts, rightsholder evidence and qualified findings belong in their governing Packs. Actual publication, distribution, upload, acceptance, training, execution, network provision and action records remain with the owning applications.
+This Package owns the reusable evidence method. The exact law, jurisdiction, effective period, licence text, contracts, rightsholder evidence and qualified findings belong in the Packs that govern them. Actual publication, distribution, upload, acceptance, training, execution, network provision and action records stay with the applications that own them.
 
-### Abstract component example
+### Example: code, font and image in one repository
 
 A repository may state clear terms for code while its bundled font and example image have different notices. Evidence supporting code distribution does not settle the other rows. Missing grants leave incorporation or publication of those components unresolved even when the repository is public and its code licence is known.
 
-Hold affected work when material or version is unknown, components are missing from the inventory, the act is vague, a capable grantor cannot be traced, actor or destination is uncovered, conditions conflict or qualified interpretation is needed. Resume with the missing evidence, narrower act, separately assessed component, owner ruling or qualified determination. A downstream workflow needing to continue does not supply permission.
+Hold affected work when the material or its version is unknown, components are missing from the inventory, the act is vague, no one with the power to grant the permission can be traced, the actor or destination is not covered, conditions conflict or qualified interpretation is needed. Resume with the missing evidence, narrower act, separately assessed component, owner ruling or qualified determination. A downstream workflow needing to continue does not supply permission.
 
 If source influence on a draft is unclear, use the [expression assessment](source-expression.md).
 
@@ -81,7 +81,7 @@ A local image workflow proposes a base model, a community repack and an identity
 
 Suppose the pinned terms allow commercial outputs but restrict running the model to non-production use. The output clause alone cannot clear a production run. If a research-only adapter covers evaluation, that finding supports only the named evaluation; check separately whether the proposed shipped asset is covered. Record any separate grant and the actor and use it covers. A gate establishes how access is obtained, not that every intended use is permitted.
 
-These are classes for inspecting supplied terms, not legal conclusions from a label. A workspace may select permissive models by default, require a project's review of responsible-use restrictions, or exclude research-only components from shipped work. Those are that project's choices. Keep its actual policy and accepted terms with their owner, and carry each component's applicable conditions into the asset's provenance. A missing grant or conflicting condition leaves that component's use unresolved under the result categories above.
+These are classes for inspecting supplied terms, not legal conclusions from a label. A workspace may select permissive models by default, require a project's review of responsible-use restrictions, or exclude research-only components from shipped work. Those are that project's choices. Keep the project's actual policy and accepted terms with their owner, and record each component's applicable conditions with the asset, beside the record of where it came from. A missing grant or conflicting condition leaves that component's use unresolved under the result categories above.
 
 ## Before handing off
 

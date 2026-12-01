@@ -10,7 +10,7 @@ see_also = [{ scope = "local", resource_id = "recovery/acceptance" }]
 
 <a id="check"></a>
 
-Distinguish a successful transaction or staging step, an immutable commit and subsequent visibility or acceptance. Before committing, identify the original request or checkpoint, expected predecessor and exact staged changes. Protect that scope through commit with the system's isolation or fencing mechanism. A chosen namespace, table, directory or staging area may still include another writer's changes. Verify what the physical operation actually commits.
+Before recovery moves past a commit, find out what actually committed, including when the commit's acknowledgement was lost. A successful transaction or staging step, an immutable commit and later visibility or acceptance are three separate events; tell them apart. Before committing, identify the original request or checkpoint, expected predecessor and exact staged changes. Protect that scope through commit with the system's isolation or fencing mechanism. A chosen namespace, table, directory or staging area may still include another writer's changes. Verify what the physical operation actually commits.
 
 Read the immutable revision by identity. Check its parent, required content and excluded changes that might have slipped in. Inspect current head and working state separately when relevant. Later working edits do not alter earlier commit bytes. Do not expose the result or advance dependent checkpoints until required observations agree.
 

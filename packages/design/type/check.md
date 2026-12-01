@@ -10,9 +10,9 @@ exposure = "internal"
 
 ## Read the actual presentation
 
-Compare the relevant light/dark and reduced-motion states under their selected contracts, and use the accessibility prerequisite for contrast and enlargement. An optical correction should not accidentally change layout or remove meaning. Test spacing overrides and real zoom where applicable. For a live page, readable end states must remain available without expressive movement. For an authored film, inspect kinetic type's legible interval, qualifications and captions in actual playback; the host's motion preference does not rewrite the encoded cut.
+Compare the relevant light, dark and reduced-motion states as the project has chosen them, and follow [Make the browser task accessible](../access/web.md) for contrast and enlargement. An optical correction should not accidentally change layout or remove meaning. Test spacing overrides and real zoom where applicable. For a live page, readable end states must remain available without expressive movement. For an authored film, inspect kinetic type's legible interval, qualifications and captions in actual playback; a reduced-motion setting on the page or device cannot change a film that is already encoded.
 
-Name the changed role or delivery step, the face and features observed, meaningful break and hierarchy findings, and targets still to check. Typeface licences, token values, output settings and approval stay with their owners. No particular font, role count, language, style or typographic taste is prescribed.
+Name the changed role or delivery step, the face and features observed, meaningful break and hierarchy findings, and targets still to check. Typeface licences, token values, output settings and approval stay with their owners. The check works with whatever font, number of roles, language, style and typographic taste the project has chosen.
 
 | Read in the delivered result | Failure to investigate |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Review a model comparison with matched resources
 
-Use the declared workload, resource accounting and evaluation history. Check which alternatives met minimum capabilities and resource limits, which comparisons support the claim and whether a mechanism-specific control supports attribution. In the review, report trade-offs, missing measurements and whether the current method should remain. The comparison supplies evidence for the owner's decision.
+Start from the workload the comparison declared, how it counted resources and the history of its evaluation runs. Check which alternatives met minimum capabilities and resource limits, which comparisons support the claim and whether a mechanism-specific control supports attribution. In the review, report trade-offs, missing measurements and whether the current method should remain. The comparison supplies evidence for the owner's decision.
 
 ## Before handing off
 

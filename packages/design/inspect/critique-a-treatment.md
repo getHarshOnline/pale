@@ -11,7 +11,7 @@ exposure = "internal"
 
 Read the whole rendered page at its ordinary size and record the first, second and third things you see. Then read the original brief, corrections and selected references. Compare the observed order with the subject, orientation and action that should register. Follow [Judge the design through its working parts](lenses.md) for the verdict before using the builder’s explanation to diagnose it. A border, label or toolbar can be useful, and it can also pull attention away from the actual subject.
 
-Stress the parts that matter. Try a long title, empty list, missing image, single record and repeated records where the page can reach those states. Press and focus the controls. Watch motion at normal speed, then slow it down and step through a troublesome turn or handoff. Inspect the first and last frames. For a scroll sequence, compare the same position approached from both directions. For a film, watch the connected cut and judge the hold in the intended player. Review again on the device that makes a different input or refresh behavior possible when the claim depends on it.
+Stress the parts that matter. Try a long title, empty list, missing image, single record and repeated records where the page can reach those states. Press and focus the controls. Watch motion at normal speed, then slow it down and step through a troublesome turn or handoff. Inspect the first and last frames. For a scroll sequence, compare the same position approached from both directions. For a film, watch the connected cut and judge the hold in the intended player. When the claim depends on a different input or refresh behavior, review again on a device that has it.
 
 Describe the place, material, light and voice you actually see in one sentence. If the sentence needs the documentation to supply those qualities, the rendered work has not communicated them yet. If the same sentence fits a different subject without changing anything, identify what the reference should have contributed. Compare legible familiar controls separately from the subject’s visual character. A close reconstruction can rightly resemble its source.
 
@@ -29,7 +29,7 @@ Describe the place, material, light and voice you actually see in one sentence. 
 
 Look for a remedy in the rendered pages. If a strong approved treatment is visible in its specimen and absent in the delivered page, find the template, rule or placement that kept it from appearing. If a viewer needs to understand an unfolding action, watch it with the copy and without the explanatory text where that helps locate the fault.
 
-## Try a quick alternative and diagnose its level
+## Try a quick alternative and find where the fault lives
 
 Read the opening, center and ending before looking at detector scores. Say what the page or film communicates in the brief's terms. A change to local polish is useful only if it addresses the failure. If the same fault appears across uses of one component, find its shared drawing. If the whole identity disappears except for its accent, examine material, shape, type and movement across several pages. If the primary claim is hard to find, compare a stripped view before adding a brighter label.
 

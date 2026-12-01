@@ -25,7 +25,7 @@ Compare restored state with that independent minimum:
 | State is behind, equal coordinates identify different bytes, or a predecessor is missing | Refuse use and retain observations for authorised recovery. |
 | A required anchor is absent or cannot be authenticated | Block dependent effects and follow the owner's recovery policy. Starting again needs separate permission and evidence. |
 
-If the protocol advances an external marker after a database commit, interrupt on both sides of that step. Inspect committed state before resuming. Confirm that an uncertain response cannot cause another mutation, outcome record or repeated external effect. Test stale backup, equal coordinate with changed digest and clean restoration at the expected position. Report accepted and refused ranges, rehearsal results and the production decision still needed.
+If the protocol advances an external marker after a database commit, interrupt on both sides of that step. Inspect committed state before resuming. Confirm that an uncertain response cannot cause another mutation, outcome record or repeated external effect. Test a stale backup, an equal coordinate with a changed digest, and a clean restore at the expected position. Report accepted and refused ranges, rehearsal results and the production decision still needed.
 
 ## Prove the replacement route before retiring a recovery copy
 
@@ -33,7 +33,7 @@ Identify the copy and every required use. Trace current consumers, recovery proc
 
 Restore from the replacement into a clean isolated target while the candidate for retirement is unavailable. Compare paths, bytes, metadata, stored state and dependencies according to each use's promise. A clean checkout may restore history while omitting staged or working edits. A source archive may restore files while omitting a live database or journal. State what each component restores and exercise dependent readers or commands where behaviour matters. Missing coverage or an unresolved active dependency requires retaining the copy.
 
-Check custody and independent-backup obligations separately from equivalent content. A second copy in the same failure domain may satisfy a read while failing backup requirements. Rehearse retirement and reverse restoration using a controlled copy. Check live routes, historical reads, paths, metadata and intervening edits. The custodian decides whether to retire the original and how that decision remains recoverable.
+Check who is required to hold the copy and whether it must count as an independent backup, separately from whether its content matches. A second copy in the same failure domain can serve a read and still fail the backup requirement. Rehearse retirement and reverse restoration using a controlled copy. Check live routes, historical reads, paths, metadata and intervening edits. The custodian decides whether to retire the original and how that decision remains recoverable.
 
 ## Worked example
 

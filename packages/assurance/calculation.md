@@ -9,7 +9,7 @@ outputs = ["Exact scope and unmet requirements in the owning system.", "Handoff 
 
 # Check a calculation request and its authority
 
-Use this preflight before asking a calculation engine to evaluate an accepted scenario. It checks the purpose, authority, exact accepted rules, private facts, implementation, numerical conventions, validation and limits on actions. It neither performs the calculation, invokes the engine nor defines a provisional engine API. Keep the preflight finding, exact scope, responsible owner and unmet requirements in the review result. A passed preflight is separate from a receipt showing execution.
+Use this preflight before asking a calculation engine to evaluate an accepted scenario. It checks the purpose, authority, exact accepted rules, private facts, implementation, numerical conventions, validation and limits on actions. It neither performs the calculation, invokes the engine nor defines a provisional engine API. Keep the preflight finding, exact scope, responsible owner and unmet requirements in the review result. A passed preflight is separate from a record showing that the calculation ran.
 
 ## Resolve the evaluation request
 
@@ -92,7 +92,7 @@ Unavailable, unresolved, denied and proposal-only are valid completed outcomes. 
 
 A controller asks to compare two reporting scenarios for an unnamed resource during Period B. The request supplies an analysis-only purpose, authority over that resource, an accepted Pack identity and hash covering Period B, applicability findings, an authorised private snapshot, implementation release, units, rounding, scenario assumptions and validation evidence. Filing, payment, disclosure and advice are excluded.
 
-The preflight finds that one scenario uses a classification present only in a fetched candidate amendment, outside the accepted Pack. It permits evaluation of the first scenario under the exact accepted inputs, marks the second proposal-only and stops it before calculation. The eventual finding is available for review; it is neither an instruction nor evidence of an external action.
+The preflight finds that the second scenario uses a classification present only in a fetched candidate amendment, outside the accepted Pack. It permits evaluation of the first scenario under the exact accepted inputs, marks the second proposal-only and stops it before calculation. The eventual finding is available for review; it is neither an instruction nor evidence of an external action.
 
 ## Before handing off
 

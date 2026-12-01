@@ -16,7 +16,7 @@ Use the established components, tokens and implementation route. Keep constructi
 
 Run the affected source checks and inspect the rendered interface. Reproduce the original failure and exercise the affected states and paths. Compare the result with the brief and references. Use independent review when requested or required, and identify self-review honestly. Correct the source and repeat affected checks until the requested result holds or a specific dependency prevents it; continue work that does not depend on that missing input.
 
-Return the implemented change and, in the existing review or reply, the commands or tools run, observed result, unrun checks and remaining owner decision. The project supplies tool access and release approval. A direct run during setup is useful evidence of that run; credit Pale dispatch only when Pale actually dispatched it.
+Return the implemented change and, in the existing review or reply, the commands or tools run, observed result, unrun checks and remaining owner decision. The project supplies tool access and release approval. If you ran a tool yourself during setup, report it as your own run, which is useful evidence of that run, and credit Pale dispatch only when Pale actually dispatched it.
 
 ## Before handing off
 

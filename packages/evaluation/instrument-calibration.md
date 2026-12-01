@@ -16,7 +16,7 @@ Test a high-scoring candidate with a blocking condition, one with stale or missi
 
 For calibration, report how many cases were screened, eligible, scored and observed through to an outcome. Include policy and scorer versions, the counted unit and time interval, and missing or pending outcomes. If outcomes are available only for cases that advanced, restrict outcome claims to that observed group and explain the selection limit. A rank or rubric score is not automatically a probability. Before using outcomes to justify a threshold or probability claim, state the applicable group, follow-up window and controls withheld from tuning. The owning system controls policy, exceptions, final decisions and outcome receipts.
 
-## Test a rule-based checker on the consumed artifact
+## Test a rule-based checker on the artifact it actually reads
 
 Identify the artifact revision, checker and rule versions, supported representations, parsing or segmentation rules, exception boundaries and work limits. To test an entry point, run the check through that entry point on the artifact it reads. Testing a matcher directly establishes only how it handles the input passed to it.
 

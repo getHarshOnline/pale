@@ -11,7 +11,7 @@ exposure = "internal"
 
 ## Use the correct clock and delivery surface
 
-A linear film owns an authored, paused and seekable timeline. Adapt useful page geometry or mechanisms to it without importing pointer history or scroll controllers. Verify cold seeks and seek-back as well as ordinary playback. For mounted scenes, resolve animation targets in the intended mount and check matching siblings in the joined render; a standalone scene cannot establish that isolation. Native runtime APIs and scene editability remain with their actual tool and applicable references.
+A linear film owns an authored, paused and seekable timeline. Adapt useful page geometry or mechanisms to it without importing pointer history or scroll controllers. Verify cold seeks and seek-back as well as ordinary playback. For a scene mounted among others, resolve its animation targets inside its own mount, then check in the joined render that sibling scenes matching the same targets are left alone; a scene rendered alone cannot show that. For a runtime's own API and for keeping a scene editable, read that tool's guide and references.
 
 For a reader-scrubbed page sequence, apply [Design motion that helps people use the interface](../animate.md): the same settled position should select the same picture from either direction. Keep reading, navigation, input and a way past the sequence usable. Check holds, changing viewport geometry and scrolling on the supported devices. Do not impose the scrubbed time model on ambient media or a film. Use [Compose and check a live visual region](../figures.md) for its actual page host and fallback lifecycle, rather than importing another project's page modes or fixed amplitude scale.
 

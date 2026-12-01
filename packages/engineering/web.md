@@ -35,9 +35,9 @@ Check the number of items to determine whether a selection exists; an empty arra
 
 ## Check what Apply will commit
 
-Establish whether Apply commits the whole selection or a supported subset. Derive readiness from the current items and their valid required assignments. A nonempty list, truthy mapping or absence of running work is not enough. Explain what needs correction and validate again in the handler or service that makes the change, including changes since preview. A warning tells the user about a problem; a disabled button prevents that particular activation.
+When an Apply action commits a selection, find out whether it commits the whole selection or a supported subset. Derive readiness from the current items and their valid required assignments. A nonempty list, truthy mapping or absence of running work is not enough. Explain what needs correction and validate again in the handler or service that makes the change, including changes since preview. A warning tells the user about a problem; a disabled button prevents that particular activation.
 
-For a full-selection action, preserve owned state and recovery inputs until every required item passes. For a supported partial commit, identify what committed and keep a correction path for the remainder. Handle repeated activation and late results according to the owner's ordering rules. Native services still check and authorize their own effects.
+For a full-selection action, preserve owned state and recovery inputs until every required item passes. For a supported partial commit, identify what committed and keep a correction path for the remainder. Handle repeated activation and late results according to the owner's ordering rules. The services that carry out the change still check and authorize their own effects.
 
 ## Exercise the delivered interface
 

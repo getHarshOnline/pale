@@ -8,9 +8,9 @@ Call `LocalAgentCarrierSource::load` with those paths and pins, then pass the so
 
 > [!IMPORTANT]
 >
-> **An authenticated connection does not grant tool permission.** Native response output requires the SDK's independent response authority. The ordinary `pale hook` command can select a protected hook-only connection through [`--resident-hook-config`](../../interfaces/cli/README.md); that configuration supplies neither response authority nor resident operations and continues to block native work. Running-host integration, deployment recovery after interrupted responses and production authority remain unfinished.
+> **An authenticated connection does not grant tool permission.** Native response output requires the SDK's independent response authority. The ordinary `pale hook` command can select a protected hook-only connection through [`--resident-hook-config`](../../interfaces/cli/README.md); that configuration supplies neither response authority nor resident operations and continues to block native work. Running-host integration, deployment recovery after interrupted responses and production authority are unfinished.
 
-Source guidance for both hosts works today through the [guidance starter](../../docs/examples/guidance-workspace/README.md); plugin manifests and installation remain unfinished.
+Source guidance for both hosts works today through the [guidance starter](../../docs/examples/guidance-workspace/README.md); plugin manifests and installation are unfinished.
 
 From the repository root:
 

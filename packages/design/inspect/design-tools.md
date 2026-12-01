@@ -20,7 +20,7 @@ The Pale checkout supplies the commands under `tools/design-verification`. The c
 
 ## Read what the capture measured
 
-The capture verifies the applied viewport and preferences before reporting a cell. Check requested and final URLs after redirects. The main response and PNG have separate hashes. Use `--record-responses` to record observed same-origin HTTP GETs for comparison with the served build. A build label alone cannot show which response the browser read.
+Before reporting a cell, the capture checks that the browser applied the viewport and preferences it was asked for. Check requested and final URLs after redirects. The main response and the PNG have separate hashes. To tell which response the browser actually read, use `--record-responses` to record the observed same-origin HTTP GETs and compare them with the served build; a build label alone cannot show it.
 
 Use `--no-js` and `--forced-colors` for the supported capability paths. With `--scrub N`, the tool samples equally spaced offsets from both directions. Visit the authored holds separately. Use a live check for motion and for a cell whose measurements do not settle. Geometry findings are based on DOM boxes. Inspect actual hit areas, overlapping targets, and exclusions before deciding whether a control meets its target. For a crop, keep its parent capture and the viewport, preferences, platform and build that produced it.
 

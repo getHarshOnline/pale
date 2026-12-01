@@ -10,11 +10,11 @@ Load that set in a clean run of the actual tool. Exercise different uses of shar
 
 Substitute a known conflicting definition. Require rejection, or a behavioural mismatch if the tool permits shadowing. Where overrides are supported, include a control that builds successfully using the wrong definition. Recheck affected consumer routes. Report build completion and resolved behaviour separately from whether the underlying claim is correct.
 
-### Verify input provenance when outputs match
+### Check where each input came from when outputs match
 
 When an import can come from several locations, inspect ordered search roots and paths the tool actually resolved. Use dependency listings, read traces or another independent observation. Identify the source revision and input digest for each path, and retain command and tool version in existing build or test output. A dependency declaration, logical import name or output digest does not reveal which checkout supplied the definition.
 
-Run with the intended input, then place an equivalent copy in another permitted search root. Compare output and resolved inputs separately. Equal output may establish equivalence at that output while the wrong source still violates the required pin. Refuse or report the input source as unresolved if it cannot be identified. The project defines accepted roots and revisions.
+Run with the intended input, then place an equivalent copy in another permitted search root. Compare output and resolved inputs separately. Equal output may establish that the two inputs agree for that output. The wrong source still breaks the required pin. Refuse or report the input source as unresolved if it cannot be identified. The project defines accepted roots and revisions.
 
 ## Verify generated contracts at the consumer boundary
 
@@ -42,4 +42,4 @@ Test an approved inventory change and a negative control that silently drops or 
 
 ## Worked example
 
-Two profile builds produce equal output, but one resolved an older shared definition. Compare their actual input trees, load order and generator results. Remove a required validator from a test run and check that the result identifies the missing check even if code still emits.
+Two profile builds produce equal output, but one resolved an older shared definition. Compare their actual input trees, load order and generator results. Remove a required validator from a test run and check that the result identifies the missing check even if the generator still emits code.

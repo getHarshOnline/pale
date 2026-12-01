@@ -14,9 +14,9 @@ Collect accepted brand direction, representative flows and states, existing comp
 
 Define semantic purposes before implementation values: critical action, subdued text, raised surface, or warning state before a particular color, size, or token name. Promote a component only when its content, state, interaction, and accessibility contract recur. Document legitimate variation; reuse must not flatten differences that matter to the task.
 
-Read the original brief, corrections, selected references and their declared roles before deriving rules. A reference may establish identity, a particular interaction, construction technique or an exact reconstruction target. Its presence in a folder does not establish that it was studied or applied. Keep the intended qualities with the decisions they informed. An approved repair retains settled direction; a new design can explore alternatives where they answer the actual brief.
+Read the original brief, corrections, selected references and their declared roles before deriving rules. A reference may establish identity, a particular interaction, construction technique or an exact reconstruction target. A reference counts for the role it was given; one that only sits in the folder may never have been studied or applied. Keep each quality you took from a reference beside the decision it shaped. An approved repair retains settled direction; a new design can explore alternatives where they answer the actual brief.
 
-Separate the shared method from the project’s identity. Material, type voice, geometry, light, density and temporal character can distinguish related surfaces while focus, dismissal, keyboard behavior and truthful state retain their shared contracts. A palette swap alone does not establish a different identity. Conversely, useful shared construction need not be made different merely to produce a novelty score.
+Separate the shared method from the project’s identity. Material, type voice, geometry, light, density and temporal character can distinguish related surfaces while focus, dismissal, keyboard behavior and truthful state retain their shared contracts. A palette swap alone does not establish a different identity. Useful shared construction can stay shared; it need not change merely to produce a novelty score.
 
 ## Worked example
 

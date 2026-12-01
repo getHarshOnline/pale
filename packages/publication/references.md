@@ -7,13 +7,13 @@ see_also = [{ scope = "local", resource_id = "documentation" }]
 
 # Check a reference in editing and published output
 
-Identify the authored occurrence, source set and generation, target identity, and intended publication or document output. In the check result, distinguish inputs available to resolve references from outputs chosen for generation. A shared input can resolve a sibling publication's destination even when only the referring publication is built.
+A reference has to work in three places: the editor's jump to its target, the search for everything that points at that target, and the link the reader follows in the built output. Name the reference at the place it was written, the source set and its generation, the target it points to, and the publication or document output it is being built for. In the result, keep the inputs that were available for resolving references apart from the outputs chosen for generation. A shared input can resolve a sibling publication's destination even when only the referring publication is built.
 
 Check each route separately:
 
-- **Jump from the editor:** start at the actual occurrence and read back the target declaration or anchor with source identity and location. State the position convention and precision. A range covering a construct may locate it without identifying the editable token.
+- **Jump from the editor:** start at the actual occurrence, open the target declaration or anchor it resolves to, and note which source it is in and where. Say how positions are counted and how precise they are. A range covering a construct may locate it without identifying the editable token.
 - **Find affected references:** start at the resolved target and query incoming occurrences in the chosen corpus. State whether the declaration is included and preserve each source revision and range. Treat absence as a finding only when results are complete for that corpus. Stale, refused, partial or limit-exhausted queries leave the question open.
-- **Follow the reader's link:** use the actual build output and inspect the emitted address, target identity where available and fragment. Check how this output mode resolves aliases and base addresses. Where serving or interaction matters, follow the link in the intended presentation and observe the landing. Configuration, generated links and reachable destinations each need evidence.
+- **Follow the reader's link:** use the actual build output and inspect the emitted address, target identity where available and fragment. Check how this output mode resolves aliases and base addresses. Where serving or interaction matters, follow the link in the intended presentation and observe the landing. Check the configuration, the generated link and whether the destination can be reached, each on its own.
 
 Where the editor supports overlays, test a changed or missing target and stale source generation. Test a link with the correct label but wrong route or fragment. After a repair, repeat affected checks using the corrected inputs and keep editor, incoming-reference and output findings distinct. Use the owning tools for supported syntax and results. Editorial relationships, edit permissions and release approval stay with their owners.
 

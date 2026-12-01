@@ -16,7 +16,7 @@ outputs = ["In the reply: findings ordered by consequence, with the supporting c
 
 # Review a change
 
-Review the exact change against the requested outcome, the dependencies found during investigation, the guarantees it must keep and the checks claimed for it. Read the change and form your own conclusion. Check correctness, security and data protection before looking for unnecessary complexity. Keep the candidate unchanged during the review; the writer's conclusion does not substitute for checking the result.
+Review the exact change against the requested outcome, the dependencies found during investigation, the guarantees it must keep and the checks claimed for it. Read the change and form your own conclusion. Check correctness, security and data protection before looking for unnecessary complexity. Keep the change under review, called the candidate below, unchanged during the review; the writer's conclusion does not substitute for checking the result.
 
 ## Establish what is being reviewed
 
@@ -39,17 +39,17 @@ Before commissioning review, fix known defects and run the relevant checks withi
 
 For a local change, find the changed files from Git, then read the relevant source, callers, tests and conventions. If there is no change to review, say so. Return the findings and conclusion in the current reply; create a review file only if one was requested.
 
-For a named pull request, use the available code-host reader to establish intent, metadata, changed files and the exact patch. Read the files at that revision and run the repository's checks for the risks being changed, within their existing permission. A draft gets findings for its writer to address. Publish a review only when that action is authorised; otherwise return it locally.
+For a named pull request, use the available code-host reader to establish intent, metadata, changed files and the exact patch. Read the files at that revision and run the repository's checks for the risks this change carries, within existing permission. A draft gets findings for its writer to address. Publish a review only when that action is authorised; otherwise return it locally.
 
-If the code-host reader is unavailable, use an exact supplied diff or checkout of the target revision and say which metadata or files were unavailable. An unusually broad change still needs an explicit reading order and an honest account of coverage.
+If the code-host reader is unavailable, use an exact supplied diff or checkout of the target revision and say which metadata or files were unavailable.
 
 ## Check what recorded results establish
 
 When the candidate and its check results are already available, examine the claims against those results. Otherwise establish the local change or pull request first. Identify the candidate, baseline, acceptance claims and responsible owner. For each claim, read the original result: the subject tested, inputs, command, toolchain, output and coverage. Keep passed, failed, missing, unavailable and stale results distinct. A result from another candidate applies only if an explicit comparison establishes equivalence for that particular claim.
 
-Matching output bytes can establish that output is identical. Source identity, index freshness, a test result or permission must each be established for the candidate being reviewed. For example, a wire-format comparison may show equal descriptors while documentation and generated files still require their own checks.
+Matching output bytes show that the output is identical. The candidate's source identity, index freshness, test results and permission each need their own check. For example, a wire-format comparison may show equal descriptors while documentation and generated files still require their own checks.
 
-Keep the original result intact. State what each claim establishes, the evidence for carrying any narrower claim forward, and the smallest check needed to settle an open question. Leave an unrun check pending and acceptance with the responsible owner.
+Keep the original result intact. For each claim, say what it shows, the evidence that a narrower version of it still holds for this candidate, and the smallest check that would settle what is still open. Leave an unrun check pending, and leave acceptance with the responsible owner.
 
 ## Establish a finding before reporting it
 

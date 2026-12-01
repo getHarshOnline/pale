@@ -82,12 +82,6 @@ cargo bench --offline --locked -p pale-application \
 The source coordinate must bind current content, including uncommitted changes;
 HEAD alone does not identify a dirty-tree measurement.
 
-When neither mode is selected, the executable exits without reading Package
-source or running a measurement. This keeps ordinary all-target Cargo test
-discovery from fabricating characterization evidence.
+When neither mode is selected, the executable exits without reading Package source or running a measurement. This keeps an ordinary all-target Cargo test run from producing benchmark rows by accident.
 
-The benchmark writes a checksum-sealed TSV report to standard output and does
-not bless or retain results in the repository. It measures immutable Package
-text only. Mutable LSP editing, complete compiler/render/materialization paths,
-filesystem staging, and native-owner payload resolution require their own
-owner-native measurement seams and must not be inferred from these rows.
+The benchmark writes a checksum-sealed TSV report to standard output and does not bless or keep results in the repository. It measures immutable Package text only. Mutable LSP editing, the complete compiler, render and materialization paths, filesystem staging and native-owner payload resolution each need their own benchmark in the code that owns them, so nothing about them may be inferred from these rows.

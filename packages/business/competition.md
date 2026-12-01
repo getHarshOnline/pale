@@ -11,7 +11,7 @@ outputs = ["In the comparison: alternatives, inclusion and exclusion reasons, co
 
 # Compare the alternatives a customer can choose
 
-Start with the customer's choice and the decision the analysis must support. That determines which alternatives belong. Use market research when the market itself is unclear, then compare the evidence after choosing the set. Use current public evidence supplied through the task’s permitted research tools.
+Start with the customer's choice and the decision the analysis must support. That determines which alternatives belong. Choose the set first, using market research when the market itself is unclear. Then compare the evidence for each alternative in it. Use current public evidence supplied through the task’s permitted research tools.
 
 ## Define the customer's choice
 
@@ -44,7 +44,7 @@ Challenge the set in both directions. Weak, obsolete or distant alternatives can
 
 ## Keep the segment and time visible
 
-Use different sets where choices change by segment, occasion or geography. Give the comparison's as-of date and time horizon. Entry, exit, product retirement, ownership, regulation, channel access and pricing can all change the set while the method stays useful.
+Use different sets where choices change by segment, occasion or geography. Give the comparison's as-of date and time horizon. Entry, exit, product retirement, ownership, regulation, channel access and pricing can all change the set, so the set carries its date and the method is what you reuse.
 
 Use the smallest set that can test the decision. Add a candidate when it offers a different route to the outcome, challenges an assumption or could change the recommended action. More names alone add little evidence and can suggest comparisons that are not valid.
 
@@ -52,15 +52,17 @@ Use the smallest set that can test the decision. Add a candidate when it offers 
 
 In the comparison, give each candidate's identity, proposed relationship, segment and horizon, inclusion state, supporting and opposing evidence, confidence, need for current information and reason it could change the decision. Say where you searched and which blind spots remain.
 
-Finish when each material way of meeting the need is represented, contested exclusions have reasons, and another candidate is unlikely to change the comparison. Pass that set to the evidence-comparison stage. Scores, attribute claims and a winner need comparable evidence before they can be added.
+The set is ready when each material way of meeting the need is represented, contested exclusions have reasons, and another candidate is unlikely to change the comparison. Then compare its evidence, as the sections below describe; scores, attribute claims and a winner need that comparable evidence before they can be added.
 
-Rapid entry, opaque buyer behavior, segment differences or missing switching evidence may leave several plausible sets. Return those alternatives and show whether the decision changes between them. Leave the uncertainty visible even if the next stage expects one table.
+Rapid entry, opaque buyer behavior, segment differences or missing switching evidence may leave several plausible sets. Return those alternatives and show whether the decision changes between them. Keep that uncertainty visible through the evidence comparison, even if that comparison expects one table.
 
 ## Worked example
 
 A small team deciding whether to buy scheduling software used a shared calendar in its last two projects. Include the calendar as an alternative for that segment. A large vendor's tool is available only through a channel those teams cannot use this year. Keep it as a benchmark if a feature informs the product decision. Watch its channel launch if that would change what buyers can choose.
 
 ## Define each comparison before collecting claims
+
+With the set chosen, compare what could change the decision, keeping qualitative judgments distinct from measurements and the amount of published material distinct from product quality.
 
 Identify the decision and the hypotheses it depends on. Choose dimensions where a difference could change the action: eligibility, fit with the customer's work, total cost, switching cost, channel access, service limits or a credible direction of development. Easy-to-find data alone is a poor reason to add a dimension.
 
@@ -80,7 +82,7 @@ A company's claim can be relevant without being independent confirmation. Articl
 
 ## Put the claims on the same basis
 
-Carry the same comparison unit from the candidate list into the evidence for each claim. An analogous service in another channel may illustrate an idea while leaving open whether customers can substitute it today or whether it is deployed. When amounts, units, timing or conditions conflict, keep the mismatch visible and name the source or observation needed to resolve it.
+Carry the same comparison unit from the candidate list into the evidence for each claim. An analogous service in another channel can illustrate an idea. Whether customers can substitute it today, and whether it is deployed, need evidence of their own. When amounts, units, timing or conditions conflict, keep the mismatch visible and name the source or observation needed to resolve it.
 
 Align currency, tax treatment, contract duration, product version, geography, customer size, included services, usage limits and period. Distinguish list price from actual cost, feature availability from usability, announced from shipped capabilities, and one observation from persistent behavior. Show where comparisons would require unsupported assumptions.
 
@@ -88,7 +90,7 @@ Seek evidence against the emerging explanation. For each material dimension, sho
 
 ## Explain judgment without inventing precision
 
-Qualitative labels can make a review consistent. Define the labels, show their supporting claims and state confidence. Adding or averaging ordered labels, or weighting them as if measured, needs a defensible scale and aggregation model. A decisive constraint can outweigh many favourable observations without an artificial number.
+Qualitative labels can make a review consistent. Define the labels, show their supporting claims and state confidence. Adding or averaging ordered labels, or weighting them as if they were measurements, needs a defensible scale and a way of combining them that you can defend. A decisive constraint can outweigh many favourable observations without an artificial number.
 
 For each hypothesis, explain what the evidence supports, what it weakens, what remains unknown and what that means for the action. A rival's advantage might call for avoidance, differentiation, partnership, faster testing or no response.
 

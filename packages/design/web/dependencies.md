@@ -11,7 +11,7 @@ exposure = "internal"
 
 ## Deliver the chosen dependencies and resources
 
-Distinguish a source file, declared export, selected resource, emitted route, loaded module and executed behavior. Trace required input and import closure under the build's actual path bases. A file need not ship because it sits in an assets folder. A supported browser feature can still fail the build parser. Inspect emitted URLs and referenced files, including CSS and font references.
+A file in the source, a declared export, a selected resource, an emitted route, a loaded module and the behavior that runs are different things; keep them distinct. Follow every required input and its whole import closure, using the base paths the build actually applies. A file need not ship because it sits in an assets folder. A supported browser feature can still fail the build parser. Inspect emitted URLs and referenced files, including CSS and font references.
 
 Preserve shared module identity where required. A script tag beside an import can change execution or duplicate an independently bundled copy; inspect the actual resolution. Supporting renderers, controllers and passes can form one accountable stack. Several package names alone do not establish redundant engines. Follow [Use a view transition without losing navigation](navigation.md) when a dependency takes over links or introduces prefetching.
 
@@ -26,7 +26,7 @@ Take the lightest sufficient route and explain why a lighter one does not serve:
 
 Do not rebuild focus management, locale formatting, color conversion, text shaping or decoding merely to remove a package. Compare total code, correctness and maintenance. A second dependency costs more when it duplicates a clock, renderer or state owner; distinct supporting roles can remain justified.
 
-| Question | Evidence from the intended page |
+| Question | What to look at on the intended page |
 | --- | --- |
 | What does adoption replace or add? | The capability needed and the old path it supersedes, or the new capability when nothing is replaced. |
 | What ships? | Measured bundled bytes, transitive modules, decoders, shaders, fonts and other assets; not an advertised minimum. |

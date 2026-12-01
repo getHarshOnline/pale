@@ -1,8 +1,8 @@
 # Assess one operation involving personal data
 
-Use this method to assess one proposed handling of personal data against the authority and facts supplied. Assess an operation—collection, derivation, access, use, disclosure, transfer, retention, correction, restriction or deletion—rather than a product, database, policy or organisation in the abstract. Return findings for review. They are not legal advice, professional attestation, consent, a privacy notice, system configuration or permission to perform the operation.
+Use this method to assess one proposed handling of personal data against the authority and facts supplied. Assess an operation (collection, derivation, access, use, disclosure, transfer, retention, correction, restriction or deletion) rather than a product, database, policy or organisation in the abstract. Return findings for review. They are not legal advice, professional attestation, consent, a privacy notice, system configuration or permission to perform the operation.
 
-## Bind the operation before judging it
+## Define the operation before judging it
 
 Describe the smallest operation that can independently be allowed or stopped. Identify:
 
@@ -40,7 +40,7 @@ Pseudonymization, hashing, aggregation, encryption, removal from a primary table
 
 ## Scope reversible pseudonyms and check reconstruction at delivery
 
-Define where a token may remain linkable. Limit its mapping to the minimum necessary scope, such as owner or authenticated caller, conversation or case, purpose and destination. If mappings use keys or epochs, state how rotation affects lookup and replay. Verify that equal values correlate only across permitted scopes. Protect the reconstruction map and access credentials separately from tokenized records. Identify when the map may be read, when it expires or is revoked and where deletion must propagate.
+When the operation replaces personal values with reversible pseudonyms, define where each token may remain linkable. Limit its mapping to the minimum necessary scope, such as owner or authenticated caller, conversation or case, purpose and destination. If mappings use keys or epochs, state how rotation affects lookup and replay. Verify that equal values correlate only across permitted scopes. Protect the reconstruction map and access credentials separately from tokenized records. Identify when the map may be read, when it expires or is revoked and where deletion must propagate.
 
 Reconstruction is a new disclosure decision. At the actual delivery adapter, resolve recipient and destination from trusted request context. Before restoring a value, verify the delivery purpose, recipient, token scope and current mapping permission together. Withhold the affected fragment until a streamed token is complete. For altered, unknown, ambiguous or out-of-scope tokens, withhold reconstruction and follow the approved refusal or review path. Guessing can substitute another person's data. Check retries, queued deliveries, callbacks and errors against current permission.
 
@@ -88,19 +88,19 @@ Check controls against the actual risks and data path: validation at system boun
 
 Specify deletion scope. Distinguish primary records, replicas, caches, indexes, logs, exports, backups, derived profiles, trained artifacts and records retained under a separately established obligation or dispute hold. If immediate erasure is impossible, state restrictions on active use, remaining locations, expiry or review triggers and the authority for continued retention. Evidence about one copy cannot establish full deletion.
 
-## Make a bounded disposition
+## Give a result for this operation
 
 Return one state for the exact operation and scope assessed:
 
-- **supportable** — every condition and control critical to the decision is established for this scope and period;
-- **supportable with conditions** — specified controls or narrower scope are required before operation, with owners and verification evidence identified;
-- **unsupported** — evidence shows the operation exceeds its authority, purpose, necessity, role or lifecycle limits;
-- **unresolved** — critical facts, sources, roles, consent states or control evidence are missing or conflicting; or
-- **out of scope** — the request is not an assessment of a personal-data operation or requires another owner's authority.
+- **supportable**: every condition and control critical to the decision is established for this scope and period;
+- **supportable with conditions**: specified controls or narrower scope are required before operation, with owners and verification evidence identified;
+- **unsupported**: evidence shows the operation exceeds its authority, purpose, necessity, role or lifecycle limits;
+- **unresolved**: critical facts, sources, roles, consent states or control evidence are missing or conflicting; or
+- **out of scope**: the request is not an assessment of a personal-data operation or requires another owner's authority.
 
 “Low risk,” “common practice” and “probably compliant” are not assessment results. Conditions must be testable. They cannot postpone the core authority question until after collection or disclosure.
 
-## Produce the operation dossier
+## Return the assessment
 
 Include in the assessment result:
 

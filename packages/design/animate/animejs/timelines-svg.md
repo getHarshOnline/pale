@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Sequence steps and draw SVG with anime.js
 
-The anime.js 4 tools for ordered motion. Order must be information before any of them is used ([Show what happens first, “Order encodes causality”](../temporal-hierarchy.md#order-encodes-causality)). Shared role timing reads tokens ([Use tokens and reduced motion with anime.js](tokens-reduced-motion.md)); authored scene action follows its selected temporal treatment ([Compose and check a live visual region](../../figures.md)).
+These are the anime.js 4 tools for ordered motion; use them only when the order itself tells the reader something ([Show what happens first, “Order encodes causality”](../temporal-hierarchy.md#order-encodes-causality)). Shared role timing reads tokens ([Use tokens and reduced motion with anime.js](tokens-reduced-motion.md)); an authored scene follows its selected temporal treatment ([Compose and check a live visual region](../../figures.md)).
 
 ## Contents
 
@@ -32,7 +32,7 @@ const tl = createTimeline({ defaults: { ease }, autoplay: false })
 - Parameters: `defaults` (shared animation parameters for children), `delay`, `loop`, `alternate`, `autoplay`, `playbackEase`, callbacks.
 - Methods: `add(targets, params, position)` for animations or timers; `set(targets, props, position)` for instant values; `call(fn, position)` for a callback at a point; `label(name, position)`; `sync(animation, position)` to place another timeline or animation; `remove()`.
 - Set shared role defaults from tokens at construction. Select authored scene curves and property timing from the scene treatment; a timeline default does not choose every child's movement.
-- Timelines group coordinated work; their count does not measure expressive intensity. Separate components may own separate timelines. Judge page attention through [Choose a visual direction from the actual brief](../../art-direction.md) and film rhythm through the native composition, with one writer per animated property.
+- Timelines group coordinated work, and their number does not measure expressive intensity; separate components may own separate timelines. Judge page attention through [Choose a visual direction from the actual brief](../../art-direction.md) and film rhythm through the native composition, with one writer per animated property.
 
 ## 2. Time positions
 
@@ -95,8 +95,8 @@ tl.add(line, { draw: ["0 0", "0 1"], duration: step }, "edge");
 tl.add(shapeA, { d: svg.morphTo(shapeB), duration: step }, "result");
 ```
 
-- `svg.morphTo(target, precision)` animates `d` on paths or `points` on polylines and polygons; source and target are the same element type, both built by the island. State what the morph means: identity-preserving change, conceptual conversion or editorial transition. Factual data views must not imply unsupported values; authored illustration need not depict one object persisting through every transformation.
-- `svg.createMotionPath(path)` returns `translateX`, `translateY` and `rotate` tweens that follow a built path. A loop needs a selected temporal purpose and clock, not a fabricated live process ([Choose what advances the motion](../time-models.md)).
+- `svg.morphTo(target, precision)` animates `d` on paths or `points` on polylines and polygons; source and target are the same element type, both built by the island. Say what the morph means: the same thing changing, one idea turning into another, or an editorial transition. A morph in a factual data view must not suggest values the data does not hold; an authored illustration need not show one object persisting through every transformation.
+- `svg.createMotionPath(path)` returns `translateX`, `translateY` and `rotate` tweens that follow a built path. A loop needs a chosen temporal purpose and clock, and never pretends that a live process is running ([Choose what advances the motion](../time-models.md)).
 
 ## 6. Detection
 

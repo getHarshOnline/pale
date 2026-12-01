@@ -10,7 +10,7 @@ see_also = [{ scope = "local", resource_id = "recovery/containers" }]
 
 <a id="check"></a>
 
-Equal bytes may share storage without becoming the same record. For every occurrence preserve its record identity, original locator, revision, digest, length, custody, retention or hold, access scope and captured metadata. Include file kind, mode and timestamp precision when needed. Distinguish metadata restoration from metadata merely preserved as an observation. Separate captures with equal bytes remain separate events and records; equality alone does not establish independent observation.
+Equal bytes may share storage without becoming the same record. For every occurrence preserve its record identity, original locator, revision, digest, length, custody, retention or hold, access scope and captured metadata. Include file kind, mode and timestamp precision when needed. Say whether each metadata value was restored onto the file or only kept as a record of what was observed. Separate captures with equal bytes stay separate events and records. Matching bytes alone do not show that the captures were made independently.
 
 Share a body only where all occurrences are permitted and retain their access, availability and retention rules. Resolve permission through the requested occurrence before opening or revealing a body or alias. A digest proves content identity, not access permission, an independent replica or a retention decision. Keep sealed originals and required copies with their authorised holders.
 

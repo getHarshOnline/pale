@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Inspect the inputs and preserve the clocks
 
-Probe dimensions, rotation, duration, frame rate and timebase, audio streams and color interpretation. Do not infer camera role or HDR from resolution. Retain source selection and order instead of silently discarding an unusual format. Normalize only as the selected task needs. An HDR-to-SDR transform changes pixels; labeling untransformed HDR pixels as SDR is not that transform. Upscaling should remain visible as a delivery property, not claimed source detail.
+Probe dimensions, rotation, duration, frame rate and timebase, audio streams and color interpretation. Do not infer camera role or HDR from resolution. Retain source selection and order instead of silently discarding an unusual format. Normalize only as the selected task needs. An HDR-to-SDR transform changes pixels; labeling untransformed HDR pixels as SDR is not that transform. Record upscaling as a property of the delivery, so nobody mistakes it for detail the source had.
 
 When repeated native seeking needs dense keyframes, prepare them at the selected source or output scale. That need does not require every source to be upscaled or fitted to a landscape preset.
 
@@ -20,9 +20,9 @@ Transcription can propose cuts, but inspect takes against the source sound, foot
 
 For interface captures, retain input-event timing separately from the first visible response. Capture sampling, trimming and frame-rate conversion can move that response relative to the event. Place added marks against the actual decoded cut. For enlarged views, recapture at the density required while preserving the intended CSS viewport and state; record raster and viewport separately and inspect the closest encoded view.
 
-When compressing a wait, distinguish the initiating action, the cue that time is being compressed and the observed ready state. Compare spending the recovered time on the result. Added editorial motion must not look like evidence of progress the product did not show.
+When compressing a wait, distinguish the initiating action, the cue that time is being compressed and the observed ready state. Try spending the recovered time on the result, and compare the two cuts. Added editorial motion must not look like progress the product did not show.
 
-For a tutorial with separate presenter and screen tracks, measure their alignment and retain the source-to-playback offset. Click, screen-activity and transcript timelines can suggest where focus changes; the editor still chooses the subject. Remote editing is a separately selected route with its own access and effects, not a dependency of a local film.
+For a tutorial with separate presenter and screen tracks, measure their alignment and retain the source-to-playback offset. Click, screen-activity and transcript timelines can suggest where focus changes; the editor still chooses the subject. Remote editing is a separate route you choose, with its own access and effects; a local film does not depend on it.
 
 ## Worked example
 

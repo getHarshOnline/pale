@@ -12,9 +12,9 @@ Reduce work while keeping correctness and freshness within their limits. Precomp
 
 Before overload, define which work is admitted, how producers are slowed, timeouts, what is dropped first and which reduced result remains useful. Returning stale or incomplete data immediately is useful only if the task permits it; otherwise make unavailability explicit.
 
-In the reply or benchmark report, show where time is spent, measurements under representative load, the dominant cost, freshness trade-offs, capacity limit, overload response and remaining risk. Stop when the target is met, measurement cannot isolate the cause or the next change would break correctness or recovery.
-
 Compare before and after with the same representative workload and measurement method. Measure freshness, queueing and how producers are slowed alongside the response-time distribution.
+
+In the reply or benchmark report, show where time is spent, measurements under representative load, the dominant cost, freshness trade-offs, capacity limit, overload response and remaining risk. Stop when the target is met, measurement cannot isolate the cause or the next change would break correctness or recovery.
 
 ## Search waits for a worker
 

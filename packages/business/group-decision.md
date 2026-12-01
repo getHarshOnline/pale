@@ -20,7 +20,7 @@ Each participant first forms an independent position: assumptions, evidence, str
 
 ## Distinguish a blocking objection from advice
 
-A blocking objection identifies a permission, safety, evidence or irreversible-consequence condition that must be settled before proceeding. Separate a trade-off the accountable owner may accept from a prerequisite only another responsible party or a system check can satisfy. In the decision record, name who can settle each blocker and what evidence would do so. Keep the decision pending while that evidence is missing.
+A blocking objection names something that must be settled before proceeding: a question of permission, safety or evidence, or a consequence that cannot be undone. Separate a trade-off the accountable owner may accept from a prerequisite only another responsible party or a system check can satisfy. In the decision record, name who can settle each blocker and what evidence would do so. Keep the decision pending while that evidence is missing.
 
 An advisory objection preserves a plausible alternative and the circumstances that would make it preferable. It carries no veto. Keep both kinds of dissent visible instead of blending them into a consensus statement.
 

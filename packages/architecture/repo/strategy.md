@@ -36,7 +36,7 @@ Stop the affected action if ownership is unclear, status or graph cannot be insp
 
 Recover the problem the branch was meant to solve, later corrections and unresolved reviews. Read changes to the base since divergence, including replacements elsewhere, changed interfaces, schemas and ownership. Decide whether the solution still belongs in the current design, needs reworking or has been superseded. Resolving textual conflicts alone cannot answer that question. An obsolete proposal gets a recommendation with reasons; closing it still follows its owner's permission.
 
-Preserve unrelated edits and use an isolated worktree when adapting the branch would disturb them. Save the original commit reference in the existing review, compare the before-and-after series with `git range-diff` when useful, and exercise the retained behaviour. Keep original authorship distinct from the takeover's fixes. If rewriting a published branch is authorised, verify the remote head has not changed since the agreed starting point and use an explicit expected revision with `--force-with-lease`; a collaborator's new commit requires reconciliation.
+Preserve unrelated edits and use an isolated worktree when adapting the branch would disturb them. Save the original commit reference in the existing review, compare the before-and-after series with `git range-diff` when useful, and test the behaviour the branch keeps. Keep original authorship distinct from the takeover's fixes. If rewriting a published branch is authorised, verify the remote head has not changed since the agreed starting point and use an explicit expected revision with `--force-with-lease`; a collaborator's new commit requires reconciliation.
 
 ## Prepare the pull request for its readers
 

@@ -30,7 +30,7 @@ Check reactivity, lifecycle cleanup, component identity, asynchronous ordering, 
 
 Give the parent ownership of the applied filter and let the child emit a requested change. Use a computed value for the filtered rows. Change the parent's value and the child's input separately, then check the list and keyboard flow. Exercise the component through its real input and failure path.
 
-## Review Vue reactivity lifecycle and server rendering
+## Review Vue reactivity, lifecycle and server rendering
 
 Apply this role when Vue is selected. Add these risks to the shared review method:
 

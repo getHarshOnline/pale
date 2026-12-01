@@ -8,7 +8,7 @@ exposure = "internal"
 
 # Rebuild archive containers and shared storage
 
-Use these checks for archives, ordered streams and records sharing physical storage. Keep recovery cases in the owning tests and report which content, container and metadata claims they establish in the recovery review.
+Use these checks for archives, ordered streams and records sharing physical storage. Keep recovery cases in the owning tests, and say in the recovery review which claims each case establishes about the content, the container and the metadata.
 
 ## Choose the check
 

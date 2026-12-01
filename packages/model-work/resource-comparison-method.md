@@ -1,5 +1,7 @@
 # Compare models with the same resource budget
 
+Use this guide to compare model routes at the same resource budget, with the same required capabilities and a control for the mechanism being credited.
+
 ## Define the claim and comparison
 
 State the claim and decision it could change. Fix the cases, input and tool access, scoring rule, minimum required capability, baseline and alternatives before inspecting results. Choose a strong current method and a control that removes the mechanism being credited. A route that misses a critical capability requirement is ineligible even if it costs less.
@@ -16,7 +18,7 @@ Return the fixed comparison conditions, all attempted alternatives, which met ca
 
 ## Distinguish a direct contribution from choosing a route
 
-Identify where a component can change selection, routing weights, timing or fallback, and where its value can enter the final computation. Define the observable and where it is read. Inspect the executed path, including selected identities, order, weights and downstream conditions relevant to the claim. An activation, intermediate result or available connection establishes only what was observed.
+Identify where a component can change selection, routing weights, timing or fallback, and where its value can enter the final computation. Define the observable and where it is read. Inspect the executed path, including selected identities, order, weights and downstream conditions relevant to the claim. An activation, an intermediate result or an available connection establishes only what was observed.
 
 To test direct contribution, hold decisions and other inputs fixed, then vary or neutralise the value where it enters the output calculation. Use a permitted fixture that the system can actually reach, and state which choices were held constant. Fixing the chosen branch is insufficient if weights or fallback still change the result. Compare with a selection-only route, where the same signal chooses or weights a branch but contributes no direct output value. Include a sham and a sensitive positive control so rounded or saturated output cannot make a working connection appear absent.
 

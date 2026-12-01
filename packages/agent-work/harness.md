@@ -50,7 +50,7 @@ Put the decisions and effects, capability definitions, returned observations, re
 
 ## Worked example
 
-A draft-review tool can read a draft and append comments. Give it the draft identifier and a comment action limited to that draft. Keep sending and publication outside its permissions. Interrupt a comment request after submission and read back the comment ID before retrying. Drafting and review can remain usable while publishing is unavailable when their own requirements are still met.
+A draft-review tool can read a draft and append comments. Give it the draft identifier and a comment action limited to that draft. Keep sending and publication outside its permissions. Interrupt a comment request after submission and read back the comment ID before retrying. Drafting and review can keep working while publishing is unavailable, as long as their own requirements are met.
 
 ## Before handing off
 

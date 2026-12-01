@@ -30,5 +30,7 @@ For a local correction, identify what may change and compare what should stay af
 
 A still shows a labelled optical assembly. One invented mark appears on a finished panel. Mask just the mark and use the approved material as a reference. Inspect the same region at full size and verify the label, lighting and bolts elsewhere have not changed. For a poster crop, put the title on open ground. For a narrow page, put it below the image if putting it over the panel would obscure the assembly.
 
+## Sources
+
 - [OpenAI image generation and editing](https://platform.openai.com/docs/guides/image-generation)
 - [Gemini image generation and editing](https://ai.google.dev/gemini-api/docs/image-generation)

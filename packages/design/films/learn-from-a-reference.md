@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Learn the mechanism from the reference
 
-Distinguish inspiration, a selected reconstruction and source reuse. Retain the scoped fidelity of a reconstruction or reuse; inspiration does not make every camera move mandatory. Watch the selected passage at intended speed, then inspect its opening, action, joins, holds and ending. Read its source, prompt or worked construction where available. Missing source leaves the implementation uncertain, even when its appearance is observable.
+Distinguish inspiration, a selected reconstruction and source reuse. Keep a reconstruction or reuse as close to the source as its agreed scope asks; with inspiration, you choose which camera moves to take. Watch the selected passage at intended speed, then inspect its opening, action, joins, holds and ending. Read its source, prompt or worked construction where available. Missing source leaves the implementation uncertain, even when its appearance is observable.
 
 Notice what persists and what changes: subject, shape, container, viewpoint, environment, material, hierarchy or relation. Study attention, depth, occlusion, reading time, acceleration and sound, rather than reducing the reference to a mood adjective. A contact sheet supports frame inspection, not cadence. Automated cut, motion and lightness measurements locate passages to inspect; they cannot count good transitions or establish taste.
 

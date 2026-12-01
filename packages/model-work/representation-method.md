@@ -2,7 +2,7 @@
 
 Use this guide to compare internal representations, reconstruction or feature differences. A representation score alone cannot establish task quality, clinical usefulness or the cause of a training change. The study owns its hypotheses, exact models, experimental definitions, data permissions, thresholds and conclusions.
 
-Read `pale.evaluation:numerical-conformance` for checking the mathematical implementation and `pale.evaluation:candidate-comparison` for comparable alternatives, protected cases and intervention claims. During direct use, reach their source pages through the corpus guide; the operation combines them in a Pale profile.
+Read two Evaluation guides first: `pale.evaluation:numerical-conformance`, for the mathematical implementation, and `pale.evaluation:candidate-comparison`, for comparable alternatives, protected cases and intervention claims. Reading directly, reach their source pages through the corpus guide; in a Pale profile the operation combines them.
 
 ## Establish which observations are paired
 
@@ -24,7 +24,7 @@ For paired matrices X and Y, centre their columns to obtain Xc and Yc. The usual
 
 Feature dimensions may differ, but rows must describe the same samples. Linear CKA is unchanged by orthogonal coordinate transformations and positive uniform scaling, but generally changes under other invertible basis transformations. Test the estimator with identity, an orthogonal transform, uniform rescaling, changed pairing and zero-variance inputs. Declare a zero denominator undefined or refuse the calculation. High similarity alone cannot establish equivalent predictions or matching mechanisms. [Kornblith et al.](https://arxiv.org/abs/1905.00414v4)
 
-Treat whitened or otherwise transformed similarity as a separately defined diagnostic. Pin its covariance sample, regularisation and numerical domain. It can suppress meaningful dominant directions or amplify low-variance noise. Keep the untransformed result beside it and preserve the study's own variant definition; a local metric should remain identified as such.
+Treat whitened or otherwise transformed similarity as a separately defined diagnostic. Pin its covariance sample, regularisation and numerical domain. It can suppress meaningful dominant directions or amplify low-variance noise. Keep the untransformed result beside it, keep the study's own definition of its variant, and label a metric the study defined for itself as the study's own.
 
 ## Compare reconstruction at a stated sparsity
 
@@ -39,7 +39,7 @@ R=\frac{\sum_i\|x_i-\hat{x}_i\|_2^2}
         {\sum_i\|x_i-\mu_{ref}\|_2^2}.
 ```
 
-Call this the study's chosen normalised reconstruction score. The label FVU alone leaves mean, centring, weighting and reduction unspecified. Use consistent masks and normalisations across comparable alternatives. Test perfect reconstruction, a mean-only predictor, error worse than the reference and a zero denominator. Keep values above one visible. Report by model, layer and relevant sample class, with paired uncertainty calculated at the appropriate unit.
+Call this the study's chosen normalised reconstruction score. The label FVU (fraction of variance unexplained) alone leaves the mean, centring, weighting and reduction unspecified. Use consistent masks and normalisations across comparable alternatives. Test perfect reconstruction, a mean-only predictor, error worse than the reference and a zero denominator. Keep values above one visible. Report by model, layer and relevant sample class, with paired uncertainty calculated at the appropriate unit.
 
 Compare per-model, transferred and shared dictionaries where they answer the claim. Identify actual dictionary width, distribution of active latents, training exposure, compute and seeds. Larger capacity or a different token population can explain lower error without establishing better factorisation at the claimed resource match.
 

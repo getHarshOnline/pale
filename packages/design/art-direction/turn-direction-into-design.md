@@ -16,15 +16,15 @@ For a new direction, put the decisions needed for implementation in the existing
 - typography: voice, reading role, scale relationships, and fallback behavior;
 - color and material: semantic roles, contrast obligations, and where emphasis is deliberately scarce;
 - geometry: spacing rhythm, alignment, corner and border logic, and responsive reflow;
-- imagery and iconography: subject, treatment, provenance, consistency, and empty-state behavior;
+- imagery and iconography: subject, treatment, where each image comes from, consistency, and empty-state behavior;
 - motion: the state change it explains, reduced-motion alternative, interruption, and completion state; and
 - interaction: focus, hover, pressed, selected, loading, error, success, and disabled behavior.
 
 Reuse existing tokens and components when they can express the direction. Introduce a new token or primitive only when it names a repeated semantic decision. A one-off visual exception is not automatically a system.
 
-Plan attention across the visit as well as within one frame. Place emphasis where the subject's meaning concentrates, and design the opening and ending deliberately. Distinguish the owner's required presence from its permitted ceiling. A single focal peak, coordinated comparison and ambient composition can have different legitimate rhythms; apply the selected pattern rather than a universal peak count. Mobile use may require a different staging of the same information and next action. Keep reader-needed source order and access.
+Plan attention across the visit as well as within one frame. Place emphasis where the subject's meaning concentrates, and design the opening and ending deliberately. Separate the floor the owner requires at rest from the ceiling it permits; [Set the expressive range and pace of a page](expressive-scale.md) explains both. A single focal peak, a coordinated comparison and an ambient composition can each have their own rhythm, so apply the pattern the work selected and let it set the number of peaks. Mobile use may require a different staging of the same information and next action. Keep reader-needed source order and access.
 
-When feedback asks for more character, change the relevant identity axis instead of defaulting or removing it. When it asks for a quality without a device, preserve the quality through a different construction. A quieter treatment reduces competing expression before deleting information or flattening all hierarchy. A request to stop churn preserves settled meaning and contracts; it does not freeze prototype pixels. In an implementation pass, identify what changed visibly and whether still-open feedback survived.
+When feedback asks for more character, change the identity axis it concerns rather than resetting it to a default or removing it. When feedback wants a quality kept but a particular device gone, keep the quality and build it another way. A quieter treatment reduces competing expression before deleting information or flattening all hierarchy. A request to stop churn preserves settled meaning and contracts; it does not freeze prototype pixels. In an implementation pass, say what changed visibly and which feedback is still open.
 
 ## Worked example
 

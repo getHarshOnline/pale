@@ -4,7 +4,7 @@ Use an observed case to review an agent system or diagnose a run that stalled, l
 
 ## Establish one case
 
-In the diagnosis, identify the objective, permissions, input and configuration versions, Package and Pack inputs, route, model, context, tools, budgets, events, adapter results, output transformations, rendered result, saved state and evidence of external actions. Mark each as observed, reconstructed, inferred or unavailable. Without a repeatable case, report an architectural risk rather than claiming its cause is established.
+In the diagnosis, identify what the run worked with: its objective, permissions, input and configuration versions, Package and Pack inputs, route, model, context, tools and budgets. Then identify what it left behind: events, adapter results, output transformations, the rendered result, saved state and evidence of external actions. Mark each as observed, reconstructed, inferred or unavailable. Without a repeatable case, report an architectural risk rather than claiming its cause is established.
 
 Trace request interpretation, context choice, reasoning, tool choice, input preparation, execution, result interpretation, answer composition, rendering, continuity and reconciliation of external effects. These are questions for diagnosis; a system need not use this exact component layout. At each handoff, ask whether information was lost, stale material overrode the controlling source, untrusted content became an instruction, a schema expanded a permitted action, failure looked like success, private data crossed its allowed scope or the display diverged from saved state.
 
@@ -16,7 +16,7 @@ Distinguish missing data, denial, timeout, malformed input, provider failure, st
 
 If one missing observation would separate the remaining causes, request it with the case identifier, its owner and what each possible result would establish. Evidence outside the permitted scope, data never retained and an observation nobody collected need different recovery steps; say which is missing.
 
-Prefer replay of fixed inputs, contract inspection or changing one variable. Changing the prompt, model, tool and interface together obscures which correction mattered. An absent receipt is no reason to repeat an irreversible action.
+Prefer replay of fixed inputs, contract inspection or changing one variable. Changing the prompt, model, tool and interface together obscures which correction mattered. A missing record of an irreversible action is no reason to repeat it.
 
 ## Match recovery to what is known
 

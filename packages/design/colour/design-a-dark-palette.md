@@ -15,7 +15,7 @@ Compare each light and dark role side by side. Keep the reading order, material 
 
 An inversion flips the ramp while keeping its old chroma. Quiet color can glare, a warm stock can go slate, and every bright region can look lit. Choose the ground, reading ink and key light together. Give raised surfaces room above the ground. Pure black and white are valid for a chosen treatment, but examine glyph halation, lost depth and the contrast needed by thin type. For a reading surface, a near-neutral ink often carries more of the source character than white.
 
-Use smaller chroma on large areas when the same hue reads too loudly in dark. Keep enough chroma and lightness on small marks to recognize their role. A dark-first design can have a light counterpart with the same temperature and a signal in the same place. Give scene illumination, relation accents and operational state different jobs. Emission reads naturally in dark, so ration it where an active state needs to stand out.
+Use smaller chroma on large areas when the same hue reads too loudly in dark. Keep enough chroma and lightness on small marks to recognize their role. A dark-first design can have a light counterpart with the same temperature and a signal in the same place. Give scene light, the accents that mark relations, and the colors that show operational state different jobs. Emission reads naturally in dark, so ration it where an active state needs to stand out.
 
 ## Test the pair and the route into it
 
@@ -25,9 +25,9 @@ A host mode does not regrade its documentary photograph or encoded film. Use a s
 
 ## Derive each role in the dim room
 
-Decide dark ground, ink and the light that surrounds them together. A near-black floor can leave little space for depth steps. Pure white text can flare on it. Try a dark ground with room for raised surfaces, then a light, low-chroma reading ink whose temperature belongs to the material. Use small perceptual-lightness steps for depth. Reduce chroma on large dark fields and keep useful chroma in smaller marks. An accent may need a lighter value in dark to keep its character and remain legible.
+A near-black floor can leave little space for depth steps, and pure white text can flare on it. Try a dark ground with room for raised surfaces, then a light, low-chroma reading ink whose temperature belongs to the material. Use small perceptual-lightness steps for depth. An accent may need a lighter value in dark to keep its character and remain legible.
 
-Read hover, press and held values on their dark ground. A fixed mixing fraction can look much weaker there. Use the actual rest and state combinations to decide the mix and measure each against adjacent text and marks. Keep the state signal distinct from the accent that marks navigation or relation. Review the complete dark page with accent subdued. If type, geometry, material and composition disappear into the same gray treatment, the palette comparison has missed the main issue. Preserve a supplied photograph or film's intended grade while deriving the surrounding plate and label treatment.
+Read hover, press and held values on their dark ground. A fixed mixing fraction can look much weaker there. Use the actual rest and state combinations to decide the mix and measure each against adjacent text and marks. Keep the state signal distinct from the accent that marks navigation or relation. If, with accent suppressed as in the test above, type, geometry, material and composition disappear into the same gray treatment, the palette comparison has missed the main issue. Preserve a supplied photograph or film's intended grade while deriving the surrounding plate and label treatment.
 
 ## Worked example: dim a printed index
 

@@ -12,7 +12,7 @@ outputs = ["In the study review: paired inputs, supported similarity, reconstruc
 
 Use this guide to compare internal representations, reconstruction or feature differences. A representation score alone cannot establish task quality, clinical usefulness or the cause of a training change. The study owns its hypotheses, exact models, experimental definitions, data permissions, thresholds and conclusions.
 
-Use the required Evaluation guides for numerical conformance and candidate comparison. They check the mathematical implementation, comparable alternatives, protected cases and intervention claims; the Package index and generated Read first links lead to those methods.
+Use two required Evaluation guides: Check numerical results against independent references, and Compare changes separately and together. They check the mathematical implementation, comparable alternatives, protected cases and intervention claims. The Package index and generated Read first links lead to both.
 
 ## Establish which observations are paired
 
@@ -34,7 +34,7 @@ For paired matrices X and Y, centre their columns to obtain Xc and Yc. The usual
 
 Feature dimensions may differ, but rows must describe the same samples. Linear CKA is unchanged by orthogonal coordinate transformations and positive uniform scaling, but generally changes under other invertible basis transformations. Test the estimator with identity, an orthogonal transform, uniform rescaling, changed pairing and zero-variance inputs. Declare a zero denominator undefined or refuse the calculation. High similarity alone cannot establish equivalent predictions or matching mechanisms. [Kornblith et al.](https://arxiv.org/abs/1905.00414v4)
 
-Treat whitened or otherwise transformed similarity as a separately defined diagnostic. Pin its covariance sample, regularisation and numerical domain. It can suppress meaningful dominant directions or amplify low-variance noise. Keep the untransformed result beside it and preserve the study's own variant definition; a local metric should remain identified as such.
+Treat whitened or otherwise transformed similarity as a separately defined diagnostic. Pin its covariance sample, regularisation and numerical domain. It can suppress meaningful dominant directions or amplify low-variance noise. Keep the untransformed result beside it, keep the study's own definition of its variant, and label a metric the study defined for itself as the study's own.
 
 ## Compare reconstruction at a stated sparsity
 
@@ -49,7 +49,7 @@ R=\frac{\sum_i\|x_i-\hat{x}_i\|_2^2}
         {\sum_i\|x_i-\mu_{ref}\|_2^2}.
 ```
 
-Call this the study's chosen normalised reconstruction score. The label FVU alone leaves mean, centring, weighting and reduction unspecified. Use consistent masks and normalisations across comparable alternatives. Test perfect reconstruction, a mean-only predictor, error worse than the reference and a zero denominator. Keep values above one visible. Report by model, layer and relevant sample class, with paired uncertainty calculated at the appropriate unit.
+Call this the study's chosen normalised reconstruction score. The label FVU (fraction of variance unexplained) alone leaves the mean, centring, weighting and reduction unspecified. Use consistent masks and normalisations across comparable alternatives. Test perfect reconstruction, a mean-only predictor, error worse than the reference and a zero denominator. Keep values above one visible. Report by model, layer and relevant sample class, with paired uncertainty calculated at the appropriate unit.
 
 Compare per-model, transferred and shared dictionaries where they answer the claim. Identify actual dictionary width, distribution of active latents, training exposure, compute and seeds. Larger capacity or a different token population can explain lower error without establishing better factorisation at the claimed resource match.
 
@@ -57,13 +57,13 @@ Compare per-model, transferred and shared dictionaries where they answer the cla
 
 A decoder norm ratio can suggest model specificity but cannot establish it. A sparse objective may suppress one decoder while signal remains in its residual, or represent a shared concept through different latent combinations. Use an independently justified presence diagnostic, such as the chosen Latent Scaling procedure, and inspect residual and reconstruction evidence. Compare objectives or sparsity mechanisms relevant to this failure. Improvement on another model pair suggests a method to test, not a result for this study. [Minder et al.](https://arxiv.org/abs/2504.02922v4)
 
-Match features across seeds using declared evidence. Decoder direction, activation correlation and overlap of top examples answer different questions. Specify the matching algorithm, normalisation, thresholds and treatment of unmatched, split or merged features. Similar reconstruction can coexist with unstable individual latents. Support labels with positive and counterexamples, held-out behaviour and uncertainty. A plausible generated name is not evidence of a mechanism.
+When you match features across seeds, say which declared evidence the match rests on. Decoder direction, activation correlation and overlap of top examples answer different questions. Specify the matching algorithm, normalisation, thresholds and treatment of unmatched, split or merged features. Similar reconstruction can coexist with unstable individual latents. Support labels with positive and counterexamples, held-out behaviour and uncertainty. A plausible generated name is not evidence of a mechanism.
 
 For intervention claims, use the shared comparison method. Keep the hook, replacement, control, outcome and affected population clear. An ablation score alone does not establish causality. Distinguish an expert's review of a label from behavioural evidence in an experiment, and limit high-stakes claims to actual validation and permitted use.
 
 In the study review, return the paired inputs, mathematical definition and numerical controls, comparable reconstruction and sparsity results, feature stability and interpretation limits. Identify missing original artifacts. Extraction, training and computation use the actual library; model installation, trained artifacts and runtime connections need their own provision.
 
-For a review, read the original mathematical definitions and implementation, distinguishing a reported plot, saved source, reproducible calculation and independently supported interpretation. Identify the earliest unsupported step: artifact or training history, paired rows, preprocessing or use of a split, estimator, reconstruction denominator, resource match, feature matching, label or intervention. Return the supported scope, missing inputs, alternative explanations and the smallest check that could settle each material gap. A limited reproduction uses an authorised existing route; source inspection and synthetic mathematical controls remain separate from model execution. Dataset access, gated terms, downloads, training, deployment and publication keep their own permissions.
+For a review, read the original mathematical definitions and implementation, and tell apart what rests on a reported plot, on saved source, on a calculation you can reproduce and on an interpretation with independent support. Identify the earliest unsupported step: artifact or training history, paired rows, preprocessing or use of a split, estimator, reconstruction denominator, resource match, feature matching, label or intervention. Return the supported scope, missing inputs, alternative explanations and the smallest check that could settle each material gap. Use an authorised existing route for a limited reproduction. Keep source review and synthetic mathematical controls separate from running the model. Dataset access, accepting gated terms, downloads, training, deployment and publication each need their own permission.
 
 ## Before handing off
 

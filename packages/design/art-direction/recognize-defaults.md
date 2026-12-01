@@ -9,7 +9,7 @@ uses = [{ scope = "local", resource_id = "art-direction" }]
 
 Use this catalogue when a plan or rendered design feels generic, timid, excessive or unlike the chosen direction. A familiar technique is a lead to investigate. Establish what it does for this subject, reader and reference role before calling it a failure. A count of tells cannot decide the quality of a design.
 
-Name the page this category usually produces and its predictable opposite. If the proposal is one of those without a reason from the brief, changing the palette will not resolve it. Compare the opening, order of information, main object and interaction. Shared controls and useful templates can serve different subjects well; approved reconstruction can deliberately resemble its source.
+Name the page this kind of subject usually gets and its predictable opposite. If the proposal is one of those without a reason from the brief, changing the palette will not resolve it. Compare the opening, order of information, main object and interaction. Shared controls and useful templates can serve different subjects well; approved reconstruction can deliberately resemble its source.
 
 ## Give the finding a direction
 
@@ -59,7 +59,7 @@ In the existing review, name the location and state, what is visible, what the r
 | Three pricing columns with the middle one raised and badged | Compare the real scopes, prices and decision. Do not imply a preferred offer or invent tiers to fill the layout. |
 | Illustration presented as operational proof | A mock screen can explain a concept; it cannot establish a working capability. Keep its illustrative role clear and use actual evidence for factual claims. |
 | A blank wait or lone spinner followed by a layout jump | Show useful pending state and reserve the expected space. Choose a skeleton only when its shape helps explain what will arrive; do not invent progress. |
-| Missing privacy or terms route where the operation needs one | Establish the actual data handling, offer and responsible publisher. Reach the approved workspace-held legal text rather than generating legal authority from the design. |
+| Missing privacy or terms route where the operation needs one | Establish the actual data handling, offer and responsible publisher. Link the approved legal text the workspace holds instead of generating legal authority from the design. |
 | Generic or evasive interface copy | Replace “Submit” with the actual action where helpful; errors explain the state and remedy. Question automatic apologies, sales language in explanation, repeated “not X, but Y” reversals and dash-joined headlines. |
 
 A broken state, inaccessible destination, misleading capability claim or missing required legal route does not need a cluster of aesthetic tells to matter. Conversely, several familiar forms can be justified by their actual jobs. Compare the rendered result with the requested outcome.
@@ -98,13 +98,13 @@ A wordplay headline, novel control or unusual layout should make something clear
 
 ### Restraint answers a request for presence
 
-Compare the actual before and after. A display face called too familiar must not become an undesigned platform default; a request to stop churn must not strip the settled expression. When the response to “almost invisible” is another prohibition, the repair may already be moving the wrong way. Restore the missing quality within the selected design and check that it is visible on the real page.
+Compare the actual before and after. A display face called too familiar must not become an undesigned platform default; a request to stop churn must not strip the settled expression. When feedback says a quality is “almost invisible” and the response is another prohibition, the repair may already be moving the wrong way. Restore the missing quality within the selected design and check that it is visible on the real page.
 
 A specimen or specification proves neither adoption nor visibility. Trace where the material, light or motif reaches actual pages. A texture beneath an almost opaque wash is present in source and absent to the reader. Apply the decision where it belongs rather than writing another description of it.
 
 ### An addition remains separate from the work
 
-Set a new section or correction beside the existing page. Different naming systems, conflicting status labels or a correction pasted above unchanged content can expose an unfinished integration. Revise the affected composition into one coherent result. Deliberate contrast can have a job; accidental differences between revisions do not.
+Read a new section or correction against the existing page it joins. Different naming systems, conflicting status labels or a correction pasted above unchanged content can expose an unfinished integration. Revise the affected composition into one coherent result. Deliberate contrast can have a job; accidental differences between revisions do not.
 
 ### Apparatus, facts and internal commentary
 

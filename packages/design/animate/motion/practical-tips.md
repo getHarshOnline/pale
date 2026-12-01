@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Diagnose a Motion animation
 
-Field practice for writing Motion calls in an island. Tips are the entry point, read at the call they serve; each ends with a check to run in the browser or the source, and a **Read:** line to the reference that holds the rule. The call shapes live in [Use the Motion JavaScript API in a component](islands-api.md) and the token conversion in [Convert design tokens to Motion options](token-presets.md); whether anything moves, and how fast, is owned by [Design motion that helps people use the interface](../../animate.md). These tips never override either.
+Field practice for writing Motion calls in an island. Tips are the entry point, read at the call they serve; each ends with a check to run in the browser or the source, and a **Read:** line to the reference that holds the rule. The call shapes live in [Use the Motion JavaScript API in a component](islands-api.md) and the token conversion in [Convert design tokens to Motion options](token-presets.md); whether anything moves, and how fast, is owned by [Design motion that helps people use the interface](../../animate.md). These tips never override those pages.
 
 ## Contents
 
@@ -26,7 +26,7 @@ A one-property island with no spring, sequence or gesture runs on the Web Animat
 
 ### Read tokens from the island's own element
 
-Tokens read from the document root ignore the world and mode scope the island sits in, so an island inside an enclave moves like its host. Call `tweenSeconds(el, role)` and `springPreset(el, prefix)` with the island's element, once at mount and again only when the world, mode or motion setting changes. **Check:** switch the colour mode or motion setting and remount; the island picks up the new values, and no read happens inside an animation frame. **Read:** [Convert design tokens to Motion options, “1. Reading tokens at runtime”](token-presets.md#1-reading-tokens-at-runtime); [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy).
+Tokens read from the document root ignore the world and mode scope the island sits in, so an island inside a region with its own world or mode moves like the page around it. Call `tweenSeconds(el, role)` and `springPreset(el, prefix)` with the island's element, once at mount and again only when the world, mode or motion setting changes. **Check:** switch the colour mode or motion setting and remount; the island picks up the new values, and no read happens inside an animation frame. **Read:** [Convert design tokens to Motion options, “1. Reading tokens at runtime”](token-presets.md#1-reading-tokens-at-runtime); [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy).
 
 ## Moving things
 

@@ -1,6 +1,6 @@
 # Review Rust ownership errors and concurrent work
 
-Apply the inherited Rust guidance to the changed code, callers and relevant configured check results supplied by the requesting task. Investigate a failed check as part of reviewing the code.
+Apply [the Rust guidance](../rust.md) to the changed code, callers and relevant configured check results supplied by the requesting task. Investigate a failed check as part of reviewing the code.
 
 Look for reachable failures from:
 

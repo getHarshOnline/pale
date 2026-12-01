@@ -10,7 +10,7 @@ Separate observing source, advancing the mirror, integration review, updating th
 
 ## Inspect repository disclosure by revision and destination
 
-Identify the proposed destination, revision and refs whose reachable history may transfer. Inspect working files, ignore rules, index, selected tree and older reachable objects separately. Ignore rules can match tracked files. A clean tip can still expose an earlier version through a parent or another selected ref. Local tracking refs establish only their last observation; claims about current remote exposure require a permitted observation of that remote.
+Identify the proposed destination, revision and refs whose reachable history may transfer. Inspect working files, ignore rules, index, selected tree and older reachable objects separately. Ignore rules can match tracked files. A clean tip can still expose an earlier version through a parent or another selected ref. Local tracking refs establish the remote only as last observed; a claim about what the remote exposes now requires a permitted observation of that remote itself.
 
 Start with paths, modes, object IDs and reachability. Read content only within the permitted inspection and report only what the decision needs. Git stores a symlink's text and mode; opening its target is unnecessary to establish tree membership. Separately check whether the exporter follows links or includes submodules, extra refs or working files. Inspecting an artifact does not inspect history transferred with it.
 
@@ -20,7 +20,7 @@ Test an ignored-but-tracked path, a clean candidate with an affected ancestor, a
 
 Identify transport, advertised refs, prerequisite commits and the recipient baseline available for inspection. Inspect a tree archive through emitted members. For Git transfer, distinguish newly sent objects from everything reachable using the transfer plus the recipient's existing object store. Omitting an ancestor from an incremental transfer neither revokes access to it nor removes descendants' dependency on it.
 
-Rehearse the actual transfer into an empty destination and a disposable one containing the permitted prerequisite. Inspect received refs, prerequisite handling, reachable objects and affected paths at their historical trees. Include an object absent from the candidate tree and deliberately withheld from transfer, an incremental transfer sending no new copy of that object and an unselected ref or tag. Compare observations with transport results and package contents. If the actual recipient baseline is unknown, leave total exposure unresolved.
+Rehearse the actual transfer into an empty destination and a disposable one containing the permitted prerequisite. Inspect received refs, prerequisite handling, reachable objects and affected paths at their historical trees. Include three cases: an object absent from the candidate tree and deliberately withheld from the transfer; an incremental transfer that sends no new copy of that object; and a ref or tag you did not select. Compare observations with transport results and package contents. If the actual recipient baseline is unknown, leave total exposure unresolved.
 
 Report archive contents, newly sent objects, received refs, resulting reachable history and residual destination copies separately. The owner decides disclosure, retention and any later withdrawal or history change.
 

@@ -8,11 +8,13 @@ exposure = "internal"
 
 # Keep the task available when motion changes
 
+Use this when a product offers a system or explicit motion preference, to check that each route keeps the task usable.
+
 ## Choose the motion and task to check
 
-Keep feedback and meaningful end states available when movement is reduced. If the product offers system preference and explicit choice, verify each route, their declared precedence, first paint, navigation and a change during motion. Test blocked persistence honestly; do not silently claim a choice was remembered. The motion method owns choreography and interruption. Page animation, autoplay backgrounds, an authored film and the player's controls have different contracts; a reduced-motion preference is not permission to erase an encoded story.
+Keep feedback and meaningful end states available when movement is reduced. If the product offers system preference and explicit choice, verify each route, their declared precedence, first paint, navigation and a change during motion. When storage is blocked, check that the page says the choice will not be remembered. Choreography and interruption belong to [Design motion that helps people use the interface](../animate.md). Page animation, autoplay backgrounds, an authored film and the player's controls have different contracts; a reduced-motion preference is not permission to erase an encoded story.
 
-Choose observations from the affected task and the project's supported matrix. Use actual keyboard and assistive-technology interaction alongside a scan, naming the platform and versions. Source markup, emulated preferences and screenshots prove different things. A screenshot cannot establish an announcement, and a scan cannot establish that the task can be completed. Keep unrun paths visible. Use the project’s supported browsers, design values and conformance requirements.
+Choose observations from the affected task and the project's supported matrix. Use actual keyboard and assistive-technology interaction alongside a scan, naming the platform and versions. Source markup, emulated preferences and screenshots each answer a different question. A screenshot cannot show an announcement, and a scan cannot show that the task can be completed. Say which paths you did not run. Use the project’s supported browsers, design values and conformance requirements.
 
 ## Reduce movement and keep the relationship legible
 
@@ -30,7 +32,7 @@ Open and close a control rapidly, reverse it halfway through travel and inspect 
 
 If the page offers a remembered preference, navigate and reload under each setting and inspect the first paint for a flash of the other presentation. Block storage and check the stated fallback: a page-only choice should remain usable and the control should explain that it will not be remembered. Test the system route and explicit choice separately, including a change while motion runs, in each supported color mode.
 
-Screen expressive light and flicker across the actual frames, including loop seams, at the intended display size. Use the applicable flash thresholds; a quiet-looking sampled still cannot establish the safety of the sequence. Put the preference source, page, width, actual observations and unrun cases in the existing review or reply. Keep an automated regression in the maintained test suite where one can exercise the defect.
+Screen expressive light and flicker across the actual frames, including loop seams, at the intended display size. Use the applicable flash thresholds; as with the flash count above, a quiet-looking sampled still cannot establish the safety of the sequence. Put the preference source, page, width, actual observations and unrun cases in the existing review or reply. Keep an automated regression in the maintained test suite where one can exercise the defect.
 
 [Animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) explains disabling interaction-triggered motion. [The reduced-motion media feature](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) explains the system preference, and [Web Storage](https://html.spec.whatwg.org/multipage/webstorage.html) describes unavailable storage and its errors.
 

@@ -7,15 +7,17 @@ outputs = ["In the release review: claim-to-declaration mapping, proof checks an
 
 # Check that a formal proof supports the written claim
 
+Use this when a release presents claims as formally proved. Check that each formal statement supports the written claim it is mapped to, and keep proof checks apart from evidence about any implementation.
+
 ## Identify claims and proof inputs
 
-Fix the prose or specification, formal sources, dependency lock, checker, proof engine and options. In the release's existing claim map, identify every claim presented as proved, give it a stable location and map it to fully qualified declarations that prove it. Record definitions and assumptions using versions actually resolved by the proof engine. Mark open, deferred and intentionally informal claims. The text owner decides which claims the release includes.
+Pin the prose or specification, formal sources, dependency lock, checker, proof engine and options. In the release's existing claim map, identify every claim presented as proved, give it a stable location and map it to fully qualified declarations that prove it. Record definitions and assumptions using versions actually resolved by the proof engine. Mark open, deferred and intentionally informal claims. The text owner decides which claims the release includes.
 
 ## Run proof and coverage checks
 
 Build the chosen sources with the pinned toolchain. Resolve and inspect declarations and their transitive axiom dependencies. Check them against project-approved assumptions; reject proof placeholders and unapproved assumptions. Where the owner requires matching coverage in both directions, trace claims to declarations and declarations back to claims. A file existing, a build passing and a declaration name resolving establish different facts.
 
-Test the checker with a missing or stale declaration, an unmapped or excluded claim and an unapproved axiom. Run both the normal development check and actual release-coverage check. In the review, distinguish expected open obligations from unexpected failures. Passing a partial check leaves strict release requirements open. Preserve outstanding obligations, and keep checking the checker's regressions separate from reviewing the mathematics.
+Test the checker with a missing or stale declaration, an unmapped or excluded claim and an unapproved axiom. Run both the normal development check and actual release-coverage check. In the review, distinguish expected open obligations from unexpected failures. Passing a partial check leaves strict release requirements open. Keep the outstanding obligations listed, and keep regression tests of the checker separate from the review of the mathematics.
 
 ## Compare the meaning of each statement
 

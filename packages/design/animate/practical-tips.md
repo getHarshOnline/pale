@@ -59,7 +59,7 @@ Perceived speed follows motion speed: the same wait feels shorter when the motio
 
 ### Drive it from the keyboard at key-repeat speed
 
-Keyboard actions repeat hundreds of times; any motion on them turns speed into waiting. Hold an arrow key through a result list and fire the shell chord repeatedly. **Check:** the highlight never trails the key repeat, result content never animates, and the shell is present on the first frame when summoned by chord. **Read:** [Keep repeated and pending responses useful, “3. Frequency rule”](frequency-and-pending.md#3-frequency-rule); [Design controls that work through the whole task](../controls.md).
+Keyboard actions repeat hundreds of times; any motion on them turns speed into waiting. Hold an arrow key through a result list, then press the command shortcut that opens the shell again and again. **Check:** the highlight never trails the key repeat, result content never animates, and the shell is present on the first frame when summoned by chord. **Read:** [Keep repeated and pending responses useful, “3. Frequency rule”](frequency-and-pending.md#3-frequency-rule); [Design controls that work through the whole task](../controls.md).
 
 ### Use it many times before keeping a hover motion
 

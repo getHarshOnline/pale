@@ -22,7 +22,7 @@ Identify the attempt, intended outputs and destination of its completion record.
 
 Test a concurrent reader during record publication, changed output and a collision at the final identity. A new record must become visible complete. A collision must preserve the competing record and its supporting material. If rollback is promised, inspect the restored state and ensure cleanup affects only the failed attempt. For uncertain commit status, retain the evidence and reconcile that attempt before retrying or removing residue.
 
-Report visibility, any crash-durability claim and independent inspection separately in the release review. Transaction and storage mechanisms, recovery policy and release permission remain with their owners.
+In the release review, report separately whether the record became visible complete, any claim that it survives a crash, and what independent inspection found. Transaction and storage mechanisms, recovery policy and release permission stay with their owners.
 
 ## Worked example
 

@@ -1,10 +1,12 @@
 # Check reference answers and fix dataset membership
 
+Check each reference answer: who accepted it and for what use, and whether it is eligible for each split. Then fix the membership of the dataset that holds it, and recheck the reference's version and permission whenever it is used.
+
 ## Bind the case, assessment and question
 
 Identify the exact case and input version, observation or attempt, review question and scoring definition. Keep the original output, observed annotation, proposed correction, adjudication and accepted reference answer separately identifiable. The same annotation delivered through another screen, file or API is still one judgment. A correction needs a new revision linked to its predecessor. Keep conflicts visible until the accountable reviewer settles the exact question.
 
-## Record admission for the declared use
+## Record who accepted the answer and for which use
 
 Identify who accepted the answer, its accepted revision, the policy, permitted purpose and evidence of source-use rights. Completed review or successful import cannot replace missing acceptance or broaden permitted use. A label valid for one question or population cannot fill a different reference set. Keep unreviewed, deferred, conflicting, denied and withdrawn items outside the accepted set, retaining their status. Recheck eligibility when consuming data whose rights can expire or be withdrawn.
 
@@ -24,13 +26,13 @@ Hold source cases and candidate outputs fixed while comparing rules. Use indepen
 
 Keep every original answer and guideline revision. An accepted equivalence mapping may support a separately identified derived comparison. Changed meaning or evidence requirements need fresh review under the new guideline before a reference can be accepted for it. If re-review is unavailable, report the coverage gap. Keep old comparisons reproducible and tie new membership and downstream claims to the new revision.
 
-## Freeze the comparison frontier
+## Fix dataset membership for the comparison
 
-Fix item identities and revisions, input and reference digests, membership and partition assignments. Identify dataset and schema revisions separately. Group related cases by source, subject or derivation where information could leak between partitions. Hold out whole groups when the claim requires independent generalization. Include prior tuning, threshold selection and prompt examples in that check. A renamed item, duplicate capture or corrected version may still belong to the same group.
+Fix item identities and revisions, input and reference digests (hashes of their exact bytes), membership and partition assignments. Identify dataset and schema revisions separately. Group related cases by source, subject or derivation where information could leak between partitions. Hold out whole groups when the claim requires independent generalization. Include prior tuning, threshold selection and prompt examples in that check. A renamed item, duplicate capture or corrected version may still belong to the same group.
 
 Keep a comparison's fixed inputs unchanged when a reference is later corrected. Identify the successor version and reopen affected conclusions only with its exact inputs and membership. An unavailable or ineligible item leaves a coverage gap; it cannot silently be replaced. Return case and label histories, statuses, split and eligibility evidence, fixed membership and unresolved items. The owning system accepts, creates or writes the dataset and authorises its use.
 
-## Verify use at the consumer boundary
+## Check version and permission before using an external reference
 
 Before using an external reference, verify its exact version and digest, current status and permission for the consumer, purpose, data scope, destination, model use and time. Proposal, curator acceptance and creation of a dataset version are different steps. A use grant establishes eligibility; a use receipt identifies the version actually consumed by that run. When both owners record a handoff, match the source's use receipt with the consumer's fixed input and run identity.
 

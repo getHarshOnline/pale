@@ -7,7 +7,7 @@ Look for:
 - workspace or site configuration changing domain selection, ownership, routing, taxonomies or output beyond its authority;
 - content or front matter breaking the declared content format, placing presentation policy in authored data or relying on a filename convention absent from configuration;
 - templates, shortcodes, macros or assets bypassing intended overrides or expecting context their callers do not supply;
-- Tera inheritance, escaping, filters or `safe` changing meaning, trust or failure behaviour without support from the engine's pinned template semantics; and
+- Tera inheritance, escaping, filters or `safe` changing what a template means, what it trusts or how it fails, in a way the pinned engine's template semantics do not support; and
 - source assets, compiled assets, static copies or generated output being confused with each other, including rendered output treated as authoritative source.
 
 Report the broken ownership rule or rendered behaviour and its consequence. Static-site preferences alone do not establish a defect.

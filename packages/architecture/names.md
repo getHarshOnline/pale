@@ -11,7 +11,7 @@ see_also = [{ scope = "local", resource_id = "contracts/identities" }]
 
 Identify the canonical ID and its owner's namespace separately from labels, filenames, URLs or generated invocation names. Use the producer's declared mapping or returned address. Consumers must resolve it to the intended identity and verify the referenced records, rather than reconstructing an address from display text.
 
-Test in the destination's namespace. Choose distinct inputs that could collide after separator folding, case or Unicode normalisation, escaping or shortening. Test each alone, then together. Require distinct destinations or refusal before a conflicting write. Inspect lookup and stored results to confirm the intended record. After a location changes, test the promised historical reading route and collision handling with existing records. The owners determine compatibility periods, permissions and destination mechanics.
+Test in the destination's namespace. Choose distinct inputs that could collide after separator folding, case or Unicode normalisation, escaping or shortening. Test each alone, then together. Require distinct destinations or refusal before a conflicting write. Inspect lookup and stored results to confirm the intended record. After a location changes, test the old reading route that was promised to keep working, and test collisions with the records already there. The owners determine compatibility periods, permissions and destination mechanics.
 
 ## Before handing off
 

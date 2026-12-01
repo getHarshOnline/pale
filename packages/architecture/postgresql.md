@@ -30,7 +30,7 @@ Claims that a join or planner cost makes a model unsuitable need measurement on 
 
 ## Plan enforcement and replay separately
 
-For the PostgreSQL version examined here, foreign-key and check constraints support `NOT VALID`: defer checking existing rows while enforcing later writes. Validation must then scan and accept historical data before the constraint can be relied on for every row. Check each step's actual lock and commit behaviour. This is neither lock-free nor a recipe for all constraint kinds. Dropping and adding a constraint can change enforcement and dependencies; preserve the required rule throughout the transition.
+In PostgreSQL 15, foreign-key and check constraints support `NOT VALID`: defer checking existing rows while enforcing later writes. Validation must then scan and accept historical data before the constraint can be relied on for every row. Check each step's actual lock and commit behaviour. This is neither lock-free nor a recipe for all constraint kinds. Dropping and adding a constraint can change enforcement and dependencies; preserve the required rule throughout the transition.
 
 `CREATE TABLE IF NOT EXISTS` and `CREATE INDEX IF NOT EXISTS` may accept an existing name with a different definition. Inspect actual objects, keys, predicates, constraints and privileges required by the change. A successful rerun or skipped statement does not prove the intended schema exists.
 
@@ -43,11 +43,11 @@ For the PostgreSQL version examined here, foreign-key and check constraints supp
 - [PostgreSQL 15 existing-table handling](https://www.postgresql.org/docs/15/sql-createtable.html)
 - [PostgreSQL 15 existing-index handling](https://www.postgresql.org/docs/15/sql-createindex.html)
 
-These references qualify the examined semantics, including the version floor for `NULLS NOT DISTINCT`; the adopter resolves its actual server and extensions.
+These PostgreSQL 15 pages are the source for the rules above, including the version from which `NULLS NOT DISTINCT` is available. Check those rules against the server version and extensions the project actually runs.
 
 ## Worked example
 
-A worker claims one ready row with `SELECT … FOR UPDATE SKIP LOCKED` and updates its lease in the same transaction. Run two workers against the fixture and verify each claims a different row. Keep retries and expired leases separate from the lock itself.
+A worker claims one ready row with `SELECT … FOR UPDATE SKIP LOCKED` and updates its lease in the same transaction. Run two workers against a test fixture and verify each claims a different row. Keep retries and expired leases separate from the lock itself.
 
 ## Before handing off
 

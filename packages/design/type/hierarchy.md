@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Build hierarchy with relationships
 
-Use the established scale and role tokens. Diagnose an unclear level through size, weight, face, case and spacing before adding more variables. Keep few distinguishable steps. Two visually indistinguishable levels may need merging or a meaningful second distinction. A heading already expressed through size, weight, color and tracking may need fewer competing signals. If a needed size falls outside the scale, choose an appropriate existing step or deliberately extend the shared scale and check its consumers.
+Use the established scale and role tokens. Diagnose an unclear level through size, weight, face, case and spacing before adding more variables. Keep few distinguishable steps. When two levels look the same, they may need merging or a meaningful second distinction. When a heading is already carried by size, weight, color and tracking, it may need fewer competing signals. If a needed size falls outside the scale, choose an appropriate existing step or deliberately extend the shared scale and check its consumers.
 
 Address crowding through grouping, order, measure and disclosure before shrinking reading text. Keep qualifiers and necessary metadata legible. Put headings closer to what they introduce, connect captions to figures and distinguish label/value spacing from the space between unrelated groups. A dense page needs a clear first read as well as accessible detail.
 
@@ -22,7 +22,7 @@ Give each weight and size a job in the hierarchy. Weight can distinguish small l
 
 Leading belongs to the role and size step; a paragraph needs enough to track the next line. Large, short display lines can often sit closer than sustained reading, but their shapes and script must fit. Relate block spacing to that rhythm. Choose paragraph spacing or first-line indentation for a passage; do not double-mark the same paragraph boundary without a reason. Check paragraphs of the same role for accidental differences in leading.
 
-Under dark conditions, inspect each voice and its fine strokes at native size; a passing contrast ratio does not establish equivalent optical weight. A supported `GRAD` axis can adjust weight while preserving widths. Verify that the consuming renderer applies it and that line breaks remain stable. An ordinary weight step that reflows the page is not an equivalent correction. Keep a missing or unmeasured grade setting open with the owning system instead of introducing an unexplained component override.
+Under dark conditions, inspect each voice and its fine strokes at native size; a passing contrast ratio does not establish equivalent optical weight. A supported `GRAD` axis can adjust weight while preserving widths. Verify that the consuming renderer applies it and that line breaks remain stable. An ordinary weight step that reflows the page is not an equivalent correction. If a grade setting is missing or unmeasured, raise it with the system that owns it instead of adding an unexplained override to one component.
 
 ## Separate the outline from the scale
 

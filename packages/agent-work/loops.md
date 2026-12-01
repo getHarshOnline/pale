@@ -13,7 +13,7 @@ Use a loop when repeated observation and action can reach a defined objective mo
 
 ## Establish why another iteration helps
 
-Require an observable target state, a permitted evidence source, a defined set of actions, limits on their effects and a reason another iteration can use new evidence. Reject repetition whose only completion test is open-ended taste, whose progress is self-reported activity, or whose next attempt repeats the same unsupported hypothesis.
+Require a target state you can observe, a source of evidence the loop is allowed to read, a defined set of actions, limits on what those actions affect and a reason the next iteration will have new evidence to use. Reject repetition whose only completion test is open-ended taste, whose progress is self-reported activity, or whose next attempt repeats the same unsupported hypothesis.
 
 Choose the simplest form that fits:
 
@@ -30,14 +30,14 @@ Check worker availability, sessions, queues, durable state and dispatch in the a
 
 A cycle observes the state, compares it with the completion condition, chooses one permitted action, asks the owning system to perform it, reconciles the result, then stops or forms the next attempt. Give attempts, time, cost, rate, concurrency, stored state and effects separate budgets.
 
-Test whether the loop moves toward completion and whether its progress measure still represents the goal. Check shared mistakes between generation and judgment, duplicate work, safe replay and containment of effects. Define a no-progress rule, stale-work detection, who can intervene, a safe final state and where recovery can resume. Stop on an exhausted budget, lost permission, an uncertain action that cannot safely be repeated, or repeated failure from the same cause.
+Test whether the loop moves toward completion and whether its progress measure still represents the goal. Check whether the step that produces the work and the step that judges it can make the same mistake, whether work gets duplicated, whether replay is safe and whether effects stay contained. Define a no-progress rule, stale-work detection, who can intervene, a safe final state and where recovery can resume. Stop on an exhausted budget, lost permission, an uncertain action that cannot safely be repeated, or repeated failure from the same cause.
 
-Verify a claimed wait through the current job, process or session handle and the system that observes it. An old record or timeout cannot establish whether work is still running. Compare progress with the objective and actual state, allowing for a verified wait. Reconsider retries against the unresolved cause, side effects and scope. Reconcile actions with unknown outcomes before treating them as safe to repeat.
+When a loop says it is waiting, check the current job, process or session handle and the system that observes it. An old record or a timeout cannot tell you whether the work is still running. Compare progress with the objective and the actual state, allowing for a wait you have checked. Reconsider retries against the unresolved cause, side effects and scope. Reconcile actions with unknown outcomes before treating them as safe to repeat.
 
 For a proposed loop, recommend allowing, redesigning or rejecting it. For a running loop, recommend continuing, intervening, stopping or leaving the decision unresolved. Return the review with its form, state changes, progress evidence, budgets, stopping and intervention rules, fallback and evidence needed to resume. Use execution records to establish whether a loop exists or ran.
 
 ## Before handing off
 
 - [ ] Can the chosen signal distinguish useful progress?
-- [ ] Have repeated failure, budget exhaustion and interruption been exercised?
+- [ ] Have repeated failure, budget exhaustion and interruption been tested?
 - [ ] Can the loop stop without losing required state?

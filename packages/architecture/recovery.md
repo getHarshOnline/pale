@@ -1,6 +1,6 @@
 # Plan and check a restore
 
-Identify the owner, backup, actual restore target, tool, recovery unit and every input the restore will read. Use a fresh isolated target. Inspect schema, data, checkpoint and journal tail separately. A successful restore establishes recoverability; the owner separately decides whether that state may return to service.
+This method checks that a restore really works, from a known backup to a known checkpoint. Identify the owner, backup, actual restore target, tool, recovery unit and every input the restore will read. Use a fresh isolated target. Inspect schema, data, checkpoint and journal tail separately. A successful restore establishes recoverability; the owner separately decides whether that state may return to service.
 
 Follow the verified-input method to ensure the restore consumes the bytes that were checked. Select other tests for the actual backup, history, store and cutover. Confirm that a failed input or stage leaves the previous valid state available. Return the rehearsal plan or findings in the task's plan or review reply, stating what was read back and what remains untested. The owner decides activation, responsibility for restored records and retirement of old copies.
 

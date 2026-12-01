@@ -24,7 +24,7 @@ If the controlling source is missing, unreadable, too old for this decision or u
 
 ## Worked example
 
-A release note says a change is live, while the release owner approved a draft. The approval identifies the accepted draft. The deployment record identifies what is serving. If it shows the prior version, report the draft as approved and that prior version as live. Ask the release owner only if which version should be live remains unresolved.
+A release note says a change is live, while the release owner approved a draft. The approval identifies the accepted draft. The deployment record identifies what is serving. If it shows the prior version, report the draft as approved and that prior version as live. Ask the release owner only when it is unclear which version should be live.
 
 ## Before handing off
 

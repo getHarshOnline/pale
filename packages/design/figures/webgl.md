@@ -11,7 +11,7 @@ exposure = "internal"
 
 # Run and recover a WebGL drawing region
 
-Start when the region is near use, after its text and controls are usable. Choose alpha, antialiasing and color settings for the composition. Size the drawing buffer from the observed region and the supported pixel ratio, rounded to whole pixels. Observe the element’s resize. A window resize event alone misses layout changes within a viewport. Use the region size rather than the full window.
+Initialize WebGL when the region is close to being used, after its text and controls already work. Choose alpha, antialiasing and color settings for the composition. Size the drawing buffer from the observed region and the supported pixel ratio, rounded to whole pixels. Observe the element’s resize. A window resize event alone misses layout changes within a viewport. Use the region size rather than the full window.
 
 Cap the drawing buffer’s pixel ratio according to the project’s measured quality budget instead of multiplying blindly by a high device ratio. Compare the lowest supported buffer size with the intended composition. For distance-based shader edges, blend a small band with `smoothstep` instead of a hard `step` where the softer edge preserves the design. Inspect that edge at the lowest quality setting; more pixels cannot compensate for an incorrectly drawn threshold.
 
@@ -35,7 +35,7 @@ canvas.addEventListener("webglcontextrestored", () => {
 });
 ```
 
-The renderer owns the helper calls, including a failed rebuild that keeps the still. After restoration recreate shaders, geometry, textures and framebuffers. Treat the old GL objects as invalid. Use `WEBGL_lose_context` for a controlled check where available. Allocate once where possible, dispose owned objects on teardown and keep shared assets alive while any consumer uses them.
+The renderer supplies `stopDrawing`, `showComposedStill`, `rebuildResources` and the other helpers; when `rebuildResources` fails, the composed still stays in place. After restoration recreate shaders, geometry, textures and framebuffers. Treat the old GL objects as invalid. Use `WEBGL_lose_context` for a controlled check where available. Allocate once where possible, dispose owned objects on teardown and keep shared assets alive while any consumer uses them.
 
 Track passes, resolution, live textures and main-thread work. A smaller target can serve a blurred pass. Follow the real clock’s timestamp: fixed increments per frame differ at 60 and 120 Hz. Stop or coalesce drawing when nothing the reader can see changes. Distinguish texture color space and renderer output before regrading a washed-out image. Check a matched still and the first live frame. Keep the reading and input paths in the surrounding interface.
 

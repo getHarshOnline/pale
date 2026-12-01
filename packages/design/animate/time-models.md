@@ -9,11 +9,11 @@ exposure = "internal"
 
 # Choose what advances the motion
 
-Decide what advances each moving part.
+Every moving part runs on a clock: an input, the scroll or pointer position, a film’s timeline, elapsed time or a real process. Decide which one advances each part.
 
 ## Time models
 
-Choose a row for each moving part before choosing a tool. A supplied reconstruction follows [Choose a visual direction from the actual brief](../art-direction.md); a generic restraint never silently changes its chosen time model.
+Choose a row for each moving part before choosing a tool. A reconstruction of a supplied reference follows [Choose a visual direction from the actual brief](../art-direction.md), and a general rule of restraint never silently changes the time model chosen for it.
 
 | Model | What advances | What must remain true |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Choose a row for each moving part before choosing a tool. A supplied reconstruct
 
 Input response may use a short settling motion using the project’s tokens toward the current target. It retargets on reversal, reaches the same settled picture, then stops; this catch-up is not autonomous playback. Name the response role and verify it in both directions. If that role is unavailable, tell the token owner which role is missing; never claim a weaker direct or zoned substitute preserves the behavior in the brief.
 
-Give anything that moves on its own a job. An ambient film or field can carry atmosphere. The controls beside it can stay still. On a page, follow its design direction and access requirements ([Make the browser task accessible](../access/web.md)), a designed reduced form and [Pause work and resume from the same state](pause-and-resume.md). Verify the chosen clock in motion, including the pause, resume and input behavior that model supports; a still capture proves none of those behaviors. Offscreen suspension applies to live page work, not an offline film render.
+Give anything that moves on its own a job. An ambient film or field can carry atmosphere. The controls beside it can stay still. On a page, follow its design direction and access requirements ([Make the browser task accessible](../access/web.md)), give that motion a designed reduced form, and pause and resume it as [Pause work and resume from the same state](pause-and-resume.md) describes. Verify the chosen clock in motion, including the pause, resume and input behavior that model supports; a still capture proves none of those behaviors. Offscreen suspension applies to live page work, not an offline film render.
 
 ## Worked example: keep a field and its camera separate
 

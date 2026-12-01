@@ -25,8 +25,10 @@ A workspace selects entries from this family for the duties its people and agent
   Form an audience and message hypothesis from a defined sample of discovery evidence.
 - [Judge what research evidence supports](<evidence.md>) · `evidence` · `doctrine`
   Judge what sources support and research a defined question, with uncertainty and reconsideration conditions.
+  Read as needed: [Find the evidence a question still needs](<sources.md>).
 - [Research a market for a decision](<market.md>) · `market` · `doctrine`
   Research a market choice using comparable estimates and alternative explanations.
+  Read as needed: [Judge what research evidence supports](<evidence.md>).
 - [Review how a draft depends on its sources](<source-expression.md>) · `source-expression` · `doctrine`
   Review a draft’s dependence on source wording, structure and examples, and identify its independent contribution.
   Read as needed: [Check the evidence for a proposed source use](<source-rights.md>).

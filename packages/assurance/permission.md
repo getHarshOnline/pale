@@ -9,7 +9,7 @@ outputs = ["Exact permission scope and evidence state.", "Gaps in withdrawal pro
 
 # Check consent evidence and withdrawal
 
-Use this method after another assessment establishes that consent matters to a specific operation. Check whether the evidence supports usable consent for that exact use and what withdrawal changes. The consent owner manages notices, choice records, propagation, actions and inspection of the resulting state. This method does not select consent as the basis for authority, write notices, collect or revoke consent, manage a consent platform, erase data or attest legal validity.
+Use this method after another assessment establishes that consent matters to a specific operation. Check whether the evidence supports usable consent for that exact use and what withdrawal changes. The consent owner manages notices and choice records, passes choices and withdrawals on to the systems and providers that rely on them, takes the actions that follow and inspects the resulting state. This method does not select consent as the basis for authority, write notices, collect or revoke consent, manage a consent platform, erase data or attest legal validity.
 
 ## Define the exact permission
 
@@ -76,7 +76,7 @@ Return one of these evidence states for the exact permission scope:
 
 This state informs another operation's assessment. It does not instruct anyone to collect, publish, retain, delete or make contact.
 
-## Treat withdrawal as a forward control with a lifecycle
+## Follow withdrawal forward from when it takes effect
 
 Identify the person, permission scope, attributable withdrawal act, receipt time, effective time and responsible owner. Make withdrawal no harder than the relevant grant path permits. Do not require an unrelated account, explanation or new disclosure merely to express withdrawal.
 
@@ -93,9 +93,9 @@ Later permission can make future operations eligible only within its new scope a
 
 ## Reconcile withdrawal across owners
 
-If a relying system keeps its own view of permission or permits downstream use, identify each affected owner and operation. Fix the permission revision, affected scope, withdrawal's effective time and authoritative revision recording it. Distinguish the owner's record, each delivery attempt, recipient acknowledgement and inspection of recipient state. An acknowledgement establishes only the stage it records. Confirm reconciliation only when the recipient's observed state covers the exact permission, scope and effective revision. Show missing, stale and unknown recipients.
+If a relying system keeps its own view of permission or permits downstream use, identify each affected owner and operation. Pin down the permission revision, the affected scope, the withdrawal's effective time and the authoritative revision that records it. Distinguish the owner's record, each delivery attempt, recipient acknowledgement and inspection of recipient state. An acknowledgement establishes only the stage it records. Confirm reconciliation only when the recipient's observed state covers the exact permission, scope and effective revision. Show missing, stale and unknown recipients.
 
-For systems that restore earlier state, verify that a stale view cannot reopen withdrawn use. Before permitting use, compare restored state with current authority or an independently retained record of applicable revocations. If current authority cannot be established, hold the affected use. Preserve earlier use receipts as history. Proof that access stopped differs from proof that copies or derivatives were erased. A new grant needs its own scope and authority before future use may proceed.
+For systems that restore earlier state, verify that a stale view cannot reopen withdrawn use. Before permitting use, compare restored state with current authority or an independently retained record of applicable revocations. If current authority cannot be established, hold the affected use. Keep the records of earlier use as history. Proof that access stopped differs from proof that copies or derivatives were erased. A new grant needs its own scope and authority before future use may proceed.
 
 ## Keep dependent use stopped without usable consent
 

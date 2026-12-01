@@ -10,13 +10,13 @@ extends = [{ scope = "local", resource_id = "spring" }]
 role_uses = [{ scope = "local", resource_id = "spring-statemachine" }]
 +++
 
-# Check state-machine transitions completion and recovery
+# Check state-machine transitions, completion and recovery
 
-Apply this guidance when Spring Statemachine is selected, after Spring, Java and the common method. Identify the actual library, graph builder, machine factory, regions and dispatcher. Select persistence and workflow or effect methods separately when needed; an in-memory state machine supplies no durable workflow on its own.
+Apply this guidance when Spring Statemachine is selected, after [Change code so it fits](change.md), [Model Java states and dependencies explicitly](java.md) and [Check the Spring service that actually runs](spring.md). Identify the actual library, graph builder, machine factory, regions and dispatcher. Select persistence and workflow or effect methods separately when needed; an in-memory state machine supplies no durable workflow on its own.
 
 ## Inspect the graph that was built
 
-Inspect actual states, edges, guards and bound actions. In the examined 4.0.1 external-transition DSL, assigning a second source, target and event on one mutable configurer replaces its edge instead of adding one. Check the intended edge set, overlapping triggers, guard results, priority, hierarchy and recovery routes in the built graph. A declaration-order result from one flat graph does not establish every conflict-resolution policy.
+Inspect actual states, edges, guards and bound actions. In the 4.0.1 external-transition DSL, assigning a second source, target and event on one mutable configurer replaces its edge instead of adding one. Check the intended edge set, overlapping triggers, guard results, priority, hierarchy and recovery routes in the built graph. A declaration-order result from one flat graph does not establish every conflict-resolution policy.
 
 Distinguish transition actions, entry and exit work, and state-do work. An internal self-transition can run its transition action while skipping entry hooks; choose the kind that supplies the required re-entry behaviour. Trace chained events against machine state at dispatch, including deferred and queued work. Establish factory startup and context before accepting events. Check database commits and completed outside effects separately from entry into a target state.
 
@@ -32,7 +32,7 @@ Bind machine identity, graph revision, the durable state source, pending event a
 
 Keep the aggregate's mutation guard, scheduler claim, outside attempt and accepted review decision distinct. Recheck state, revision and current authority where the protected transition or effect happens. Coordinate transactions with persistence and recovery, including work on other threads. Do not hold network work inside a lock merely to make the diagram appear atomic. The owners retain the business graph, review policy, repeat-safety rules, checkpoint schema and native tools.
 
-Exercise changed edges, false guards, entry versus transition hooks, asynchronous completion, cancellation, failure diagnostics, restart and concurrent or stale work where affected. A controlled library fixture establishes the semantics it exercises; test the application's graph assembly, persistence and outcomes through the repository's permitted native paths.
+Exercise changed edges, false guards, entry versus transition hooks, asynchronous completion, cancellation, failure diagnostics, restart and concurrent or stale work where affected. A controlled library fixture shows the library behaviour it exercises; test the application's own graph assembly, persistence and outcomes through the routes the repository permits.
 
 ## Restore a saved order
 
@@ -43,4 +43,4 @@ A guarded transition moves a saved order from `draft` to `submitted`. Exercise a
 - [Spring Statemachine 4.0.1 reference](https://docs.spring.io/spring-statemachine/docs/4.0.1/reference/)
 - [Spring Statemachine 4.0.1 event-result API](https://docs.spring.io/spring-statemachine/docs/4.0.1/api/org/springframework/statemachine/StateMachineEventResult.html)
 
-These describe the examined version. Resolve the consuming project's actual library, configuration and execution path.
+These links describe version 4.0.1. Resolve the consuming project's actual library, configuration and execution path.

@@ -31,16 +31,16 @@ The composed still is the test: the reduced state never leaves an element at an 
 
 ## The peak without travel
 
-If motion carries a page’s strongest moment, preserve that emphasis through composition, tone, light or material. A brief in-place change can retain the identity’s brisk, latched or damped character where it remains comfortable; a composed still may be the better choice. Compare the reduced capture with the brief: the important region should remain distinct without requiring travel.
+If motion carries a page’s strongest moment, preserve that emphasis through composition, tone, light or material. A brief in-place change can keep the identity’s brisk, latched or damped character where it stays comfortable; a composed still may be the better choice. Compare the reduced capture with the brief: the important region should remain distinct without requiring travel.
 
 ## Rules
 
 1. **Choose each alternative.** A control may change immediately, another may use a brief opacity step, and a figure may show its finished geometry. Put reusable choices in the project’s reduced-motion roles. Removing durations globally is insufficient when start styles, callbacks or travel remain.
 2. **Keep the information.** Give a relationship, sequence or result a visible form that does not depend on movement alone.
-3. **Judge the result in every supported mode.** Where the product supports light and dark modes, inspect both reduced versions beside their full-motion versions as finished compositions. Use the [Make the browser task accessible](../access/web.md) and keep their results in the existing review.
+3. **Judge the result in every supported mode.** Where the product supports light and dark modes, inspect both reduced versions beside their full-motion versions as finished compositions. Run the tests in [Make the browser task accessible](../access/web.md) and keep their results in the existing review.
 4. **Check platform effects.** Test the view transitions and smooth scrolling the project uses; do not assume they apply the preference. Compare full and reduced states with browser emulation or an existing preference control, without adding a product control solely for a review.
 
-If the page uses an animation-end event to release a lock or finish cleanup, check that cleanup on the reduced path too. Slower travel can make a demonstration easier to inspect. The reduced version serves a different job. Keep film playback and autoplay controls available as the host requires.
+If the page uses an animation-end event to release a lock or finish cleanup, check that cleanup on the reduced path too. Slowed travel can help you inspect a demonstration; the reduced version has a different job. Keep film playback and autoplay controls available as the host requires.
 
 ## Worked example: preserve the peak without travel
 

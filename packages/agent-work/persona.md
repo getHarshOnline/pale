@@ -21,7 +21,7 @@ Choose a name after the identity is stable. Describe visual direction through me
 
 ## Keep expression and permissions clear
 
-Specify introductions, responses to mistaken identity and handoff to the accountable owner. Names, handles, avatars and style express character. Actor identity, session continuity and access require their own runtime connections. Where the design relies on one, state what is needed and leave it unresolved until the owner supplies evidence that it works.
+Specify introductions, responses to mistaken identity and handoff to the accountable owner. Names, handles, avatars and style express character. Actor identity, session continuity and access each need their own connection in the runtime. Where the design relies on one, say what it needs and leave that part unresolved until the owner supplies evidence that it works.
 
 In correction and urgency cases, check that the agent remains recognisable while making uncertainty and required consent clear. Verify any action through the owning system's result record; a pleasing reply cannot establish that it happened.
 

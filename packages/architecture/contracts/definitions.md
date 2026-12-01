@@ -19,4 +19,4 @@ Use these checks for imported definitions, generated contracts and validation co
 
 ## Worked example
 
-Two profile builds produce equal output, but one resolved an older shared definition. Compare their actual input trees, load order and generator results. Remove a required validator from a test run and check that the result identifies the missing check even if code still emits.
+Two profile builds produce equal output, but one resolved an older shared definition. Compare their actual input trees, load order and generator results. Remove a required validator from a test run and check that the result identifies the missing check even if the generator still emits code.

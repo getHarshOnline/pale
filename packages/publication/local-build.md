@@ -18,7 +18,7 @@ Name the request, destination, authored source, asset revisions, configuration, 
 
 Run the supported local route on the candidate you will inspect. When that route cannot run, report the blocked check. Record the input inventory, the publications built and the output each result refers to. Read the actual output and rerun the previously failing route against it. If two clients disagree, compare their requests, tool registration, executable, workspace and sessions before trying again.
 
-When a single publication is expected, require a complete result for that one publication. In a multi-publication result, check the requested member against its own inputs and output. A passing sibling cannot supply a missing result. Use the local-render result check for the status, input inventory and output digest. Open and inspect the artifact separately. The renderer still owns its stage reports. Report the compile and read-back findings separately. Browser behaviour needs a browser check; the publisher decides release, including rights, destination and approval.
+When a single publication is expected, require a complete result for that one publication. In a multi-publication result, check the requested member against its own inputs and output. A passing sibling cannot supply a missing result. Use the local-render result check for the status, input inventory and output digest. Open and inspect the artifact separately. Take the stage reports from the renderer itself. Report what the compile produced and what you found reading the output, separately. Browser behaviour needs a browser check; the publisher decides release, including rights, destination and approval.
 
 | If you need to check this | Read this |
 | --- | --- |

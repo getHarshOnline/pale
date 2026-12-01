@@ -1,6 +1,6 @@
 # Gazette integration
 
-Convert Gazette's native render result into the receipt used by Pale's publication checks. The adapter checks that the report belongs to the request you made and keeps the original report bytes with the receipt. It does not render a site, reopen the output tree or install a Pale provider.
+Convert Gazette's native render result into the receipt Pale's publication checks read: a record of what was rendered for which request. The adapter checks that the report belongs to the request you made and keeps the original report bytes with the receipt. It does not render a site, reopen the output tree or install a Pale provider.
 
 To create a publication, use [Gazette's first-publication guide](https://rawthoughts.in/gazette/first-publication/). This guide is for an application that already invokes Gazette and needs to verify its result.
 
@@ -61,7 +61,7 @@ export function verifyStagedPublication({
 :::step "Inspect the output before using it"
 The receipt keeps the inventory, directory, request digest and original JSON with its SHA-256. Its `build_selection` is the single requested site. Open or inspect the staged tree and compare its complete membership and bytes with the original inventory.
 
-The adapter verifies the report, not the current files on disk. A successful check here cannot establish that an output file was not changed later.
+The adapter verifies the report, not the current files on disk, so it cannot tell you whether an output file changed later.
 :::
 ::::
 
@@ -73,7 +73,7 @@ Use `localRenderReceipt` only when that set contains one site and your caller ex
 
 ## Keep native bytes and limits distinct
 
-The original JSON text is preserved even after parsing. A neutral receipt projection refuses integers JavaScript cannot represent safely; a parsed number must not silently replace exact native evidence. The set inspector can still preserve the original report for another consumer.
+The original JSON text is preserved even after parsing. A neutral receipt projection refuses integers JavaScript cannot represent safely, so a parsed number must never silently replace the exact number in the native report. The set inspector can still preserve the original report for another consumer.
 
 The report-size limit is separate from Gazette's rendering limits. For example, `directory_bytes` limits the returned path, while output budgets limit rendered data. The native request also decides source reads, staging and math or diagram execution.
 

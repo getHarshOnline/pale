@@ -18,6 +18,7 @@ A workspace selects entries from this family for the duties its people and agent
   Reconcile dated register claims, obligations and movements with their controlling records.
 - [Research which rules apply to a proposed act](<rules.md>) · `rules` · `doctrine`
   Research which rules apply to a proposed act and identify the conditions still unresolved.
+  Read as needed: [Check a calculation request and its authority](<calculation.md>), [Verify the evidence for proposed rules](<rule-proposal.md>).
 - [Verify the evidence for proposed rules](<rule-proposal.md>) · `rule-proposal` · `doctrine`
   Check proposed rules against their sources, predecessor, examples and rights before owner review.
 
@@ -35,8 +36,9 @@ A workspace selects entries from this family for the duties its people and agent
 - [Research which rules apply to a proposed act](<rules.md>) · `rules` · `operation`
   Research which rules apply to a proposed act and identify the conditions still unresolved.
   Read first: [Judge what research evidence supports](<../research/evidence.md>).
+  Read as needed: [Check a calculation request and its authority](<calculation.md>), [Verify the evidence for proposed rules](<rule-proposal.md>).
 - [Review governance evidence](<governance.md>) · `governance` · `operation`
   Check approval, execution and filing claims separately against their original records.
-  Read as needed: [Research which rules apply to a proposed act](<rules.md>).
+  Read as needed: [Reconcile a register with its controlling records](<register.md>), [Research which rules apply to a proposed act](<rules.md>).
 - [Verify the evidence for proposed rules](<rule-proposal.md>) · `rule-proposal` · `operation`
   Check proposed rules against their sources, predecessor, examples and rights before owner review.

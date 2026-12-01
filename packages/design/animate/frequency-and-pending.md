@@ -24,7 +24,7 @@ Frequency describes the action, not a device class. Activating a visible button 
 
 ## 4. Loading and pending
 
-Show that the specific request is pending as soon as its input is accepted. A separate delayed indicator needs a justified notice threshold from the product. Show measured progress only when the operation supplies it. Preserve the expected layout when its shape is known so arriving content does not displace the reader; remove the placeholder when the content arrives.
+Show that the specific request is pending as soon as its input is accepted. A separate indicator that appears only after a delay needs the product to set that delay and say why. Show measured progress only when the operation supplies it. Preserve the expected layout when its shape is known so arriving content does not displace the reader; remove the placeholder when the content arrives.
 
 For a long wait, provide the supported cancel, retry or recovery path. Stop an activity indicator on completion, cancellation or failure. An indefinite spinner cannot stand in for an unknown result. Keep unrelated work usable and the prior committed choice visible when it still holds.
 

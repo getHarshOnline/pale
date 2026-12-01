@@ -48,13 +48,24 @@ Use fast local tests for local rules, integration tests for boundaries and a few
 
 ## Cover durable state and consequential effects
 
-When a change owns durable state or an effect that cannot be taken back, a passing happy path says little about recovery. Test, as applicable, that the state commits before anything is notified or acted on; duplicate delivery and idempotency; concurrent writers, attempt generations and fencing; cursor continuity, gaps, replay and rebuild; a restart at every point where state becomes durable; timeouts and cleanup of the whole process group; cancellation races and late results; the case where the owner commits but the acknowledgement fails; an uncertain effect, recorded as unknown instead of guessed; and migration, downgrade and removal.
+When a change owns durable state or an effect that cannot be taken back, a passing happy path says little about recovery. Test the cases that apply:
+
+- the state commits before anything is notified or acted on;
+- duplicate delivery and idempotency;
+- concurrent writers, attempt generations and fencing;
+- cursor continuity, gaps, replay and rebuild;
+- a restart at every point where state becomes durable;
+- timeouts and cleanup of the whole process group;
+- cancellation races and late results;
+- the owner commits but the acknowledgement fails;
+- an uncertain effect, recorded as unknown instead of guessed; and
+- migration, downgrade and removal.
 
 ## Confirm the named check ran
 
-Check the selected suite, filter and resolved test targets, then read which required assertions ran and their outcomes. Keep executed, failed, skipped and filtered tests distinct. A green command with no relevant tests may establish compilation while leaving the behaviour unchecked. Keep that claim open until its check runs or the responsible owner accepts a narrower claim.
+Check the selected suite, filter and resolved test targets, then read which required assertions ran and their outcomes. Keep executed, failed, skipped and filtered tests distinct. A green command that ran no relevant tests shows at most that the code compiles. Treat the behaviour as unchecked until its check runs or the responsible owner accepts a narrower claim.
 
-For a new test selector or CI check, try a matching test, a deliberately nonmatching filter and a planted failure where practical. Confirm that its completion rule distinguishes all three. Report this with the test outcome, rather than creating a separate account of the run.
+For a new test selector or CI check, try a matching test, a deliberately nonmatching filter and a planted failure where practical. Confirm that its completion rule distinguishes all three. Report the result with the test outcome, rather than creating a separate account of the run.
 
 For generated agent instructions, check compilation, writing the output, the host making it available, invoking the tool and using its result separately. Start a fresh session to observe that route. Open links from the generated file and confirm they reach the named sections. Where a procedure claims to catch a missing input or a wrong tool route, deliberately introduce that failure in a safe test and check the response.
 
@@ -64,7 +75,7 @@ As the independent reviewer, trace each requirement to its test boundary, fixtur
 
 Remove vanity checks that compare source text without testing a required behaviour. Keep literal-output assertions when that output is itself the contract. Parameterise repeated cases and share fixtures where they express the same rule, while preserving the distinct failure each case must catch. Reducing test machinery must retain the checks that establish correctness.
 
-Distinguish a product defect, a test defect, a harness failure, an uncertain environment, an unavailable capability and a check that was not run, so the finding points to the right repair. Return findings tied to the affected requirement, the missing checks and what the available results support. The requesting task owns test design, source edits, execution and any output files; this review supplies its judgment to that task.
+Distinguish a product defect, a test defect, a harness failure, an uncertain environment, an unavailable capability and a check that was not run, so the finding points to the right repair. Return findings tied to the affected requirement, the missing checks and what the available results support. Return your judgment to the task that asked for the review; that task owns test design, source edits, execution and any output files.
 
 ## Explain the result and its limits
 

@@ -11,7 +11,7 @@ Use an agent when a task needs judgment across changing evidence or conditional 
 
 Compare how much inputs vary, how completion can be observed, the cost of an error, required permissions, available tools, context needed, reversibility, independent verification and coordination effort. Choose an agent only when the outcome and stopping point are clear, the tools it needs actually work, success can be distinguished from a plausible answer, and recovery suits the possible effects.
 
-Split the work where dependencies, context, risks or checks differ. A specialist should contribute a distinct judgment; a loop should gain evidence that can support progress. Keep mechanical rules in deterministic components and use model judgment where ambiguity remains. Match evaluation to the consequences and recurrence of the behaviour. Self-review is useful advice; important results need an independent check.
+Split the work where dependencies, context, risks or checks differ. A specialist should contribute a distinct judgment; each round of a loop should bring new evidence that can support progress. Keep mechanical rules in deterministic components and use model judgment where ambiguity remains. Match evaluation to the consequences and recurrence of the behaviour. Self-review is useful advice; important results need an independent check.
 
 In the proposed plan or reply, name the chosen approach and why, the capabilities and checks it needs, how the work divides, decisions that need a person, risks and facts needed to resume. Use the invocation's actual model, provider, session, tools, observations and actions when assessing what ran.
 
@@ -20,9 +20,9 @@ In the proposed plan or reply, name the chosen approach and why, the capabilitie
 | If you are doing this | Read this |
 | --- | --- |
 | Give an agent tools or control of a repeatable job | [Design the tools and controls around an agent](harness.md) |
-| Check whether an instruction or tool change fixes a recurring failure | [Regression checks for AI-assisted systems](regression.md) |
+| Check whether an instruction or tool change fixes a recurring failure | [Check recurring behaviour after an AI-assisted change](regression.md) |
 
-For work that resumes across sessions or owners, use **Plan work that can continue across sessions** from this family’s index.
+For work that resumes across sessions or owners, use [Plan work that can continue across sessions](plan.md).
 
 ## Worked example
 

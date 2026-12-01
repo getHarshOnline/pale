@@ -2,7 +2,7 @@
 
 Use this guidance when the project builds with Vite. Read its configuration and the applicable official documentation for plugin APIs, environment prefixes, server rendering and output behaviour.
 
-Configuration and plugins execute code in the build. Identify who owns each transformation, which files enter the module graph and which values become visible to browsers during compilation. An environment prefix controls disclosure as well as naming.
+Configuration and plugins execute code in the build. Identify who owns each transformation, which files enter the module graph and which values become visible to browsers during compilation. An environment prefix decides which values reach the browser, as well as how they are named.
 
 Compare development and production behaviour. Aliases, proxies, asset URLs, module conditions, dynamic imports and server/client entry points can differ even when hot module replacement appears to work. HMR must invalidate state affected by a module's changed meaning. Preserving stale singletons or application state can hide a failure until a full reload.
 

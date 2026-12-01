@@ -2,7 +2,7 @@
 
 `@rtepl/pale-wasm` is the WebAssembly SDK. Use it from JavaScript or TypeScript to inspect contracts, validate documents, and compile supplied workspace sources. It runs the portable operations of the canonical Rust SDK in WebAssembly.
 
-This is the portable, effect-free subset of `pale-sdk`, not the full native API. It cannot read repository files, start processes, contact the resident or providers, or install, activate, or apply changes. Callers supply source bytes; successful compilation does not prove that a machine or provider is ready.
+This is the portable, effect-free subset of `pale-sdk`, not the full native API. It cannot read repository files, start processes, contact the resident or providers, or install, activate, or apply changes. Callers supply source bytes, and successful compilation checks those bytes only, not whether a machine or provider is ready.
 
 ## Build the local package
 
@@ -12,7 +12,7 @@ Use Rust 1.94 or later, `wasm-pack`, and Node.js 22 or later. From `sdk/wasm` in
 npm run build
 ```
 
-The build produces `dist/` in wasm-bindgen's **bundler** format. It may download Rust or WebAssembly build dependencies. A consumer also needs the matching local [`@rtepl/pale-contracts` package](../js/contracts/README.md#validate-a-document). The Contracts and package checks section below describes its ownership and freshness checks. These private `0.0.1` packages are not a promise of registry availability. Building them does not activate Pale.
+The build produces `dist/` in wasm-bindgen's **bundler** format. It may download Rust or WebAssembly build dependencies. A consumer also needs the matching local [`@rtepl/pale-contracts` package](../js/contracts/README.md#validate-a-document). The Contracts and package checks section below describes its ownership and freshness checks. These private `0.0.1` packages carry no promise of registry availability, and building them does not activate Pale.
 
 ## Prepare a local consumer
 
@@ -89,7 +89,7 @@ Expect `schema: "diagnostic.v1"` and its build-specific hash on standard output,
 
 A rejected workspace can also supply `authoringCorrections` and an `authoringLocation`. Corrections contain the exact expected text, replacement, source path, and compiler evidence for a proposed edit. The array is empty when no correction is proved; the location is `undefined` when unavailable. These values do not change diagnostic bytes or apply an edit. Check each value's native class before using it, and release its WebAssembly handle when finished.
 
-Methods run synchronously. Release returned WebAssembly handles with `free()` when finished, and do not reuse handles after freeing or consuming them. The generated [API reference](https://docs.rawthoughts.in/pale/reference/wasm/gazette-page-index) describes method arguments, results, and available getters. For example, `compilePortableWorkspace` consumes its request; do not reuse or free that request afterward. `api.capabilityIdsJson()` lists the operations selected for this build; absence is not permission to recreate them in the host.
+Methods run synchronously. Release returned WebAssembly handles with `free()` when finished, and do not reuse handles after freeing or consuming them. The generated [API reference](https://docs.rawthoughts.in/pale/reference/wasm/gazette-page-index) describes method arguments, results, and available getters. For example, `compilePortableWorkspace` consumes its request; do not reuse or free that request afterward. `api.capabilityIdsJson()` lists the operations selected for this build; an absent operation gives no permission to recreate it in the host.
 
 For a browser or extension, verify the example through your actual bundler and run compilation in a worker so it does not block the UI. A desktop editor already using the native LSP does not need a second WASM compiler for the same work.
 
@@ -157,4 +157,4 @@ npm test -- --contracts /absolute/path/rtepl-pale-contracts-0.0.1.tgz \
   --typescript /absolute/path/typescript/bin/tsc
 ```
 
-`npm run test:package --` accepts the same arguments for the focused gate. It builds the bundler distribution, packs this package, and installs only those two local artifacts into an isolated temporary consumer, offline and without install scripts. Strict TypeScript compilation and an actual package-name import check the canonical diagnostic and embedded/contract-package identity join, including rejection of a mismatched set coordinate.
+`npm run test:package --` accepts the same arguments for the focused gate. It builds the bundler distribution, packs this package, and installs only those two local artifacts into an isolated temporary consumer, offline and without install scripts. Strict TypeScript compilation and a real import by package name check the canonical diagnostic and that the embedded identity matches the contract package's identity, including rejection of a mismatched set coordinate.

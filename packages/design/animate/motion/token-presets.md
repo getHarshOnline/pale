@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Convert design tokens to Motion options
 
-How motion tokens reach Motion calls in an island. The rule for shared design-role values, how islands read them and the spring policy live in [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy); the meaning of each role in [Choose feedback roles and timing, “1. The role contract”](../feedback-roles.md#1-the-role-contract); values in the consuming project’s token source. The CSS spring pattern is [Carry a design through the web build](../../web.md). This file covers the conversion to Motion options.
+This page converts motion tokens into the options of a Motion call in an island. The rule for shared design-role values, how islands read them and the spring policy live in [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy); the meaning of each role in [Choose feedback roles and timing, “1. The role contract”](../feedback-roles.md#1-the-role-contract); values in the consuming project’s token source. The CSS spring pattern is [Carry a design through the web build](../../web.md).
 
 The names, custom-property output, `data-motion` attribute and `motion-preference` event below belong to one worked theme. Adapt them to the project’s declared interface. These helpers assume nonempty, valid CSS times and cubic-bezier values; validate token output at its source and handle missing values before calling the library. They are conversion examples, not a general CSS parser.
 
@@ -92,7 +92,7 @@ The reduced state takes the second scale for the same reason the full state take
 
 ## 3. Reduced motion
 
-The reduced state is one of the four presentation states an island renders, authored like the full one: each role plays its reduced equivalent from the map above, with its own keyframes, with the final state and cleanup explicit even when the alternative is immediate. What each form is: [Design the reduced-motion alternative, “Translate, don't delete”](../reduced-motion.md#translate-dont-delete); its floor: [Make the browser task accessible](../../access/web.md). The code reads the motion preference; the attribute and the `motion-preference` event are the project’s stylesheet and token guide.
+The reduced state is one of the four presentation states an island renders, authored like the full one: each role plays its reduced equivalent from the map above, with its own keyframes, with the final state and cleanup explicit even when the alternative is immediate. [Design the reduced-motion alternative, “Translate, don't delete”](../reduced-motion.md#translate-dont-delete) says what each reduced form is, and [Make the browser task accessible](../../access/web.md) sets the minimum it must meet. The code reads the motion preference; the project’s stylesheet and token guide defines the `data-motion` attribute and the `motion-preference` event.
 
 ```js
 const root = document.documentElement;
@@ -124,7 +124,7 @@ const arrive = (el) =>
       );
 ```
 
-- Use `complete()` when the animation end is the intended reduced state; otherwise set that state explicitly. The island then returns to its still or plays the reduced presets (the project’s module loading and mount guide: the mount stays in place when the preference changes).
+- Use `complete()` when the animation end is the intended reduced state; otherwise set that state explicitly. The island then returns to its still or plays the reduced presets. The mount stays in place when the preference changes, as the project’s module loading and mount guide sets out.
 - Stylesheet transitions in the reduced state follow [Carry a design through the web build](../../web.md).
 
 The component supplies `running`, `rebuild` and the animation import. Call `dispose()` when it leaves the page and restore the intended still if the host stays mounted.

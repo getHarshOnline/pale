@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Shape sound to the selected treatment
 
-Select silence, effects, music, narration or a mix from the brief. No voiceover does not imply silence; every click need not receive an effect. Stage sonic hierarchy alongside visual attention. Align an effect's audible onset or peak to its intended cause, not merely its file start. Compare the decoded mix with retained stems and a gain-matched source when diagnosing a quiet effect.
+Select silence, effects, music, narration or a mix from the brief. A film without voiceover still chooses among effects, music and silence, and not every click needs an effect. Decide which sound leads at each moment, in step with where the viewer is looking. Align an effect's audible onset or peak to its intended cause, not merely its file start. Compare the decoded mix with retained stems and a gain-matched source when diagnosing a quiet effect.
 
 Inspect speech, music bed, peaks and meaningful dynamic contrast separately. A plausible compressor setting can make the bed inaudible. A waveform or loudness number cannot establish a good mix; listen with the picture. Choose delivery targets from the actual destination rather than one channel's preset. At a held result, consider when picture, speech and caption settle and when the next sound and picture arrive. A shorter hold or sound leading a cut can improve flow while preserving reading time and intentional silence.
 

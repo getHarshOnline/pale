@@ -1,6 +1,6 @@
 # Develop and test an agent persona
 
-Establish the intended relationship, interaction qualities and governing limits, then use the persona guide. In the proposed specification, settle the central identity before developing its voice, defining tension, behavioural limits, name, safe identifier and visual direction. Test correction, refusal, ambiguity, urgency and repeated use; identify contradictions to revise. Rendering, acceptance into a Pack or configuration, file creation, installation and activation are separate steps for their owners.
+Establish the intended relationship, interaction qualities and governing limits, then use the persona guide. In the proposed specification, settle the central identity before developing its voice, the tension that makes it distinctive, its behavioural limits, name, safe identifier and visual direction. Test correction, refusal, ambiguity, urgency and repeated use; identify contradictions to revise. Rendering, acceptance into a Pack or configuration, file creation, installation and activation are separate steps for their owners.
 
 ## Before handing off
 

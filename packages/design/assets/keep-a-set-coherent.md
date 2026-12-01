@@ -21,7 +21,7 @@ Turn the direction board into a style board by choosing the few images that best
 | Lighting logic and limits on change | Intended change in lighting, if the shot calls for one |
 | Standing exclusions and any text-placement rules | Needed reading space, labels and shot-specific exclusions |
 
-Where exploration remains open, use a few low-cost territories that differ on named qualities. Reuse an accepted direction within its scope. Once the team agrees on the shared treatment, keep it in one source and point the requests to it. A changed treatment calls for checking the affected assets again. The tool, model and version belong to the run. They are ways to make the treatment, while the treatment names what should survive a tool change.
+While exploration is open, compare a few low-cost territories, rough studies of directions that differ on named qualities. Reuse an accepted direction within its scope. Once the team agrees on the shared treatment, keep it in one source and point the requests to it. A changed treatment calls for checking the affected assets again. The tool, model and version belong to the run. They are ways to make the treatment, while the treatment names what should survive a tool change.
 
 A production sheet can connect decisions, recurring references, beats, variants, masters, derivatives and checks when a set needs them. Store the assets in their source library and reference them by role and revision. Link the authored film's existing timeline or specification where it already contains the shot and pacing decisions.
 

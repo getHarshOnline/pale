@@ -10,7 +10,7 @@ exposure = "internal"
 
 Give the ordinary reading state a visible character. Set a floor for the materials, type and held states that should be present at rest. Set a ceiling for where and how far expression may rise. The ceiling gives room to express an important event. A page need only rise as far as its subject calls for. Keep focus, reading and basic control behavior consistent as intensity changes. If a project has a named scale or a single-peak rule, follow its published design. Do not copy another project's mode names or thresholds into an unrelated work.
 
-Distinguish the declared range from the observed page: record the required baseline, permitted peak, actual baseline and strongest rendered region with its location. A permitted high peak does not require spending all that permission. Falling below a declared floor is a different defect from exceeding the ceiling. Where the identity has an expressive envelope, read its actual adjustments at the owner; the envelope limits emphasis and does not replace the identity's material, type and behavior.
+Distinguish the declared range from the observed page: record the declared floor and ceiling, then the page's actual resting level and its strongest rendered region with its location. A page can stay below a high ceiling. Falling below a declared floor is a different defect from exceeding the ceiling. Where the identity has an expressive envelope, read its actual adjustments at the owner; the envelope limits emphasis and does not replace the identity's material, type and behavior.
 
 Sketch three to five beats such as `arrival → orientation → substance → consequence → exit`. Name what the reader should feel and understand at each one. If every section can swap places and keeps the same effect, the hierarchy has probably not reached the page. A strong opening still has to orient. Give the last screen a settled close or a next step within reach. Alternate dense and open passages by their content. Try space, type, and a material shift before reaching for lines, boxes or repeated bands.
 
@@ -20,7 +20,7 @@ Across a site, a visit can move from recognition to curiosity to discovery to fl
 
 ## Preserve a minimum presence and put the strongest moment where it earns attention
 
-Set the floor for the identity at rest and the strongest expression the page can carry. The floor is the material, type, geometry and visible state a reader can still recognize without hovering. A floor at one level and a ceiling at another leave room for rest and a peak. If the source asks for greater presence, identify the missing treatment and restore it in a form that fits the task.
+The floor is the material, type, geometry and visible state a reader can still recognize without hovering. With the ceiling set above it, the page has room for rest and a peak. If the source asks for greater presence, identify the missing treatment and restore it in a form that fits the task.
 
 | Expression | What changes |
 | --- | --- |
@@ -32,7 +32,7 @@ Set the floor for the identity at rest and the strongest expression the page can
 
 Use the local project's permitted range. A reference or retrieval page may need the first two treatments. A narrative can spend more where it carries the subject. Orient the reader, develop the selected hierarchy of moments, then settle and give a useful next step. A rest is a composed frame with enough information and character to read. When a capability is absent, remove the expensive expressive behavior first and keep the information and action.
 
-If a region competes with reading, first reduce its light, motion or framing while retaining meaningful state. Then adjust the surrounding baseline within its declared floor. Consider removing an element only after those changes, preserving content and access. In the other direction, recover missing presence within the existing ceiling before proposing a higher one. A reduced-motion or dark presentation needs an intentional carrier of the same emphasis; capability failure may need a simpler rendition that still communicates the information and held state. Judge a narrow recomposition from the result: less travel can preserve the peak, while a page that loses its main idea has not merely become smaller.
+If a region competes with reading, first reduce its light, motion or framing while retaining meaningful state. Then adjust the surrounding baseline within its declared floor. Consider removing an element only after those changes, preserving content and access. In the other direction, recover missing presence within the existing ceiling before proposing a higher one. In reduced motion or a dark presentation, give the same emphasis a deliberate form of its own. Where the device cannot run the effect, the page may need a simpler version that still shows the information and the held state. Judge a narrow layout by its result: less movement can keep the peak, and a page that loses its main idea has lost more than size.
 
 | Observation | Check and response |
 | --- | --- |

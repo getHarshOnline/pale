@@ -103,7 +103,7 @@ Return a candidate with explicit unresolved items only if its permitted use tole
 
 ## Fetch to propose, never to evaluate
 
-Preserve these semantics exactly:
+Hold to these four rules exactly:
 
 - mutable retrieval may propose;
 - retrieval cannot attest;

@@ -8,7 +8,7 @@ exposure = "internal"
 
 # Keep meaning and effects through translation
 
-Use these checks when consumers interpret a contract, intermediaries rewrite records or an export selects part of a source. Keep repeatable checks in the owning tests and report results and unresolved mappings in the review.
+Use these checks when consumers interpret a contract, intermediaries rewrite records or an export selects part of a source. Keep repeatable checks in the owning system's tests and report results and unresolved mappings in the review.
 
 ## Choose the check
 

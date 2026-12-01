@@ -77,11 +77,7 @@ console.log(candidate.canonicalJson);
 console.log(Object.isFrozen(candidate.value));
 ```
 
-This prints `{"capability_bindings":{}}` and `true`. It is a usable empty
-capability document to extend, not an installed provider or a runnable operation.
-Changing `source` later leaves the retained candidate unchanged. A consumer
-that needs an actual tool must supply its real provider binding before passing
-that declaration to Pale for semantic checks.
+This prints `{"capability_bindings":{}}` and `true`. It is a usable empty capability document to extend, not an installed provider or a runnable operation. Changing `source` later leaves the retained candidate unchanged. A consumer that needs an actual tool must supply its real provider binding before passing that declaration to Pale for semantic checks.
 
 ## Keep the generated contracts current
 
@@ -91,10 +87,7 @@ exact registry, generator, dependency lock, behavior options, and ordered
 output set. This lets the package check freshness from exact inputs instead of
 guessing from a version number.
 
-Run `npm test` to compile the checked-in projection, replay the JCS vectors, and
-exercise validation and builder confinement. Source freshness is a separate
-composition-root check because this independent package does not assume a
-parent checkout:
+Run `npm test` to compile the checked-in projection, replay the JCS vectors, and exercise validation and builder confinement. Source freshness is a separate composition-root check, run against the bundle directory you pass, because this independent package does not assume a parent checkout:
 
 ```sh
 npm run check:fresh -- --bundle <canonical-agent-surface.v1-directory>

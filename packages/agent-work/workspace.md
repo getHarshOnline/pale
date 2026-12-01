@@ -8,7 +8,7 @@ outputs = ["In the review: the configuration and plan examined, ownership confli
 
 # Review a workspace configuration change
 
-Identify the current and proposed workspace declarations, pinned Package releases, project, execution scope, machine connection and target system. In the review, state the owner's requested change and the candidate being considered. Keep portable choices separate from machine paths and credentials. Establish permission and tool availability before planning an action.
+A workspace's declarations describe its people, projects, responsibilities and the systems they use. Reviewing a change to them means checking both what the declarations say and what the host actually does afterwards. A file, a listing or matching content shows what was configured, and only the host shows what runs. Start by identifying the current and proposed workspace declarations, pinned Package releases, project, execution scope, machine connection and target system. In the review, state the owner's requested change and the candidate being considered. Keep portable choices separate from machine paths and credentials. Establish permission and tool availability before planning an action.
 
 When an approved tool provides a structured review, give it the same captured version of the owner's inputs. Send only documents it may receive. Keep the preview's full identity through impact inspection and the review result. If an evidence page is incomplete, continue through the review tool's saved result or state the remaining gap. A favourable review and permission to apply are separate decisions.
 
@@ -18,7 +18,7 @@ Distinguish the Package release available to a project from the resources chosen
 
 Choose a stack project-wide when it applies across the relevant repositories; use repository membership for a narrower need. To remove guidance, find and remove the selections or other permitted dependency paths that actually bring it in. Check the rendered guidance and confirm it is absent from repositories where it should not apply. Keep the stack, operation, tool recipe and actual command connection distinguishable. Stack guidance grants neither tool permission nor runtime availability.
 
-Exercise a project with two different repository stacks, a project-wide stack reaching both, a duplicate exact selection and a removal. Compare CLI and MCP plans and read back each host's generated instructions. Keep an independently chosen operation and tool request in the control case so their continued presence cannot be mistaken for a stack-selection effect.
+Test a project with two different repository stacks, a project-wide stack reaching both, a duplicate exact selection and a removal. Compare CLI and MCP plans and read back the instructions each host generated. Keep an independently chosen operation and tool request in the control case so their continued presence cannot be mistaken for a stack-selection effect.
 
 ## Check ownership before taking over or retiring generated content
 
@@ -26,17 +26,17 @@ Compare current and proposed selections. Inspect the system's plan for files or 
 
 Taking over unowned content needs the owner's explicit permission for the target, observed baseline and proposed plan. Before the first change, recheck the baseline, including metadata used by the plan. Changed premises need a new review. For a managed block, check its beginning and end and preserve surrounding content. For a whole file, preserve the original bytes separately when recovery needs them.
 
-The authorised operator applies the reviewed plan through the owning system and keeps its result records. Independently read back the target and ownership. Distinguish planned, written, active and invoked states. If application or recording of the result fails, check restored bytes and ownership before retrying. A successful retry needs its own evidence.
+The authorised operator applies the reviewed plan through the owning system and keeps its result records. Then read back the target and its ownership independently. Distinguish planned, written, active and invoked states. If applying the plan or recording its result fails, check the restored bytes and ownership before retrying. Check a successful retry afresh, as you checked the first attempt.
 
-For retirement, distinguish removing the owned content from separately permitted restoration of the original state. Establish what is removed, what user content remains and who owns recovery. Exercise fresh installation, matching unowned bytes, explicit takeover, baseline changes and removal. If rollback can race an owner edit, check that it preserves the edit and identify any unresolved restoration by path in the review.
+For retirement, distinguish removing the owned content from separately permitted restoration of the original state. Establish what is removed, what user content remains and who owns recovery. Test fresh installation, matching unowned bytes, explicit takeover, baseline changes and removal. If rollback can race an owner edit, check that it preserves the edit and identify any unresolved restoration by path in the review.
 
 ### Rehearse removal of an older launcher
 
 Find every place the host can start the predecessor, including hooks, tool-server entries and entry-page references. Compare observed bytes and metadata with saved plans and ownership records. Give the owner each mismatch against the observed baseline to resolve. A valid successor plan can leave an older marker or launcher behind; inspect effective host configuration for both generations.
 
-On disposable copies, remove only the approved entries or marker span. Preserve unrelated matchers, servers, settings and surrounding text. Check the before and after configurations independently, then rehearse restoration of the exact original bytes and metadata. A change after either baseline stops the corresponding removal or restoration. Keep the changed path in the review.
+On disposable copies, remove only the approved entries or marker span. Preserve unrelated matchers, servers, settings and surrounding text. Check the before and after configurations independently, then rehearse restoring the exact original bytes and metadata. A change after either baseline stops the corresponding removal or restoration. Keep the changed path in the review.
 
-For each retired entry, name its duty, successor or separately accepted end, and the proof needed at the actual host. Reading back a generated file does not establish host trust, session acceptance, tool invocation or completion of the action. The rehearsal informs the operator's decision; live retirement still needs the owner's permission and proof that replacement duties work.
+For each retired entry, name its duty, successor or separately accepted end, and the proof needed at the actual host. A generated file shows only what was written. Host trust, session acceptance, tool invocation and the completed action each have to be observed at the host. The rehearsal informs the operator's decision; live retirement still needs the owner's permission and proof that replacement duties work.
 
 ### Distinguish launchers, permissions and history
 
@@ -58,13 +58,13 @@ Treat stale trust as an owner decision during replacement. Identify the record t
 
 Trace the host entry through shims and wrappers to the platform package, executable and required runtime. Establish their source identities and the locations the resolver may search. Identical launcher bytes and reported versions can still select different implementations. Inspect cache, download, update and cleanup behaviour separately from tool invocation.
 
-In a disposable cache, test an absent selected package with an empty cache and with a same-version substitute. Require refusal before an unapproved implementation runs or cache maintenance changes state. An approved fallback needs its own identified implementation and checks. Preserve evidence of the original failure, and read back the implementation and state actually used by each control case.
+In a disposable cache, test an absent selected package with an empty cache and with a same-version substitute. Require refusal before an unapproved implementation runs or cache maintenance changes state. An approved fallback needs its own identified implementation and checks. Preserve evidence of the original failure, and read back the implementation and state each control case actually used.
 
 ### Check that the tool server uses the chosen catalog
 
 Associate the permitted launch with its repository, profile, resolved instance, exact catalog and schema, and executable. Compare the effective host entry and actual startup arguments with that configuration. A sealed catalog beside a launch command cannot restrict a process that never reads it.
 
-For repository-level server registration, identify the config file, server key, accepted executable and argument list. Generated output may contain only a request to attach the server. Review the actual registration edit separately, applying the ownership and baseline checks above. Reparse the edited file and check both the chosen entry and unrelated servers and settings. Exercise installation, unchanged reapplication, removal and preservation of owner edits before judging effective host invocation.
+For repository-level server registration, identify the config file, server key, accepted executable and argument list. Generated output may contain only a request to attach the server. Review the actual registration edit separately, applying the ownership and baseline checks above. Reparse the edited file and check both the chosen entry and unrelated servers and settings. Test installation, unchanged reapplication, removal and preservation of owner edits before judging effective host invocation.
 
 Take expected roots, context and digests from the accepted launch configuration. Read regular files within those roots, with size limits and without following redirects. Register tools from verified catalog bytes and establish that the launched executable is the one checked. Test changed bytes and a symbolic link to matching bytes separately. If several hosts share a repository catalog, check the actions exposed to each host.
 

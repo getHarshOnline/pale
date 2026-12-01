@@ -6,7 +6,7 @@ Start from an accepted need for learning. At each stage, establish what permits 
 
 Specify the observation unit, target, prediction time, population, feature availability, data sources, permissions, quality checks, splits and leakage risks. Identify the code, configuration, dependencies, data revisions, seeds, relevant hardware and experiment. Another permitted run should be able to reconstruct the claimed result within a stated tolerance; stochastic output need not be bit-for-bit identical.
 
-Begin training when the data requirements and baseline can disprove the proposed approach. Evaluate on held-out data that was not used to choose features, tune thresholds or select checkpoints. Declare primary metrics, critical subgroups, uncertainty method, cost and latency limits, and blocking regressions before examining results. Preserve failed trials and account for testing multiple alternatives.
+Begin training when the data requirements and baseline can disprove the proposed approach. Evaluate on held-out data that was not used to choose features, tune thresholds or select checkpoints. Declare primary metrics, critical subgroups, uncertainty method, cost and latency limits, and blocking regressions before examining results. Keep failed trials, and account for the number of alternatives tested.
 
 ## Prepare and judge a release candidate
 

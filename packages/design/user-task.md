@@ -9,7 +9,7 @@ uses = [{ scope = "local", resource_id = "design" }]
 
 Use an end-to-end check when the claim depends on several parts of the product working together. Before choosing automation, define who performs the task, the starting state, ordered actions, expected visible or application result, outcomes that must not occur, cleanup and the exact environment.
 
-Give each scenario repeatable setup and independent state. Wait for an observable change instead of sleeping for an arbitrary interval. Hide unstable interface mechanics behind a helper only when it preserves the user's intent and makes failures easy to locate; every journey does not need a page-object hierarchy.
+Give each scenario repeatable setup and independent state. Wait for an observable change instead of sleeping for an arbitrary interval. Hide unstable interface mechanics behind a helper only when it preserves the user's intent and makes failures easy to locate; use a page-object hierarchy only for the journeys that need one.
 
 Collect only the logs, traces, screenshots or state read-back needed to locate a failed transition, and handle them under the project's privacy rules. Distinguish product failure, a stale locator or adapter, a timing race, an unavailable dependency and an environment defect.
 

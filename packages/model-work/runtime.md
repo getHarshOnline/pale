@@ -1,6 +1,6 @@
 # Review a model runtime comparison
 
-Identify the decision and exact runtime configurations being compared. Apply the hardware comparison guide and evaluation-history requirements to the same cases and measurement scope. Return the identities and workload, joint quality and resource results, failed or missing requirements, and whether to retain the baseline. Limit conclusions to what the observed target supports.
+Identify the decision and exact runtime configurations being compared. Apply two guides to the same cases and measurement scope: Compare a model's full runtime on its intended hardware, and Evaluation's Trace evaluation inputs and compare runs. Return the exact versions and workload, quality and resource results measured together, the requirements that failed or went unmeasured, and whether to keep the baseline. Limit conclusions to what the observed target supports.
 
 ## Before handing off
 

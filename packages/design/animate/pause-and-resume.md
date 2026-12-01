@@ -16,7 +16,7 @@ Suspend work when it goes offscreen or the reader pauses it.
 - An animation runs only while something is actually changing. Detect any infinite loop whose purpose is attention (pulsing dots, breathing buttons, shimmering text, idle floats); remove it.
 - A live process may show continuous activity only while it runs and only if the indicator reflects that process; it stops when the process stops or fails.
 - State-bearing light holds steadily while state holds; it does not throb (see [Choose what material and light communicate](../surfaces.md)).
-- Judge repetition by the [Choose what advances the motion](time-models.md), not by the presence of a loop alone. A moving field or film does not justify pulsing controls beside it; each motion retains its own purpose and access contract.
+- Judge repetition by the clock chosen in [Choose what advances the motion](time-models.md), not by the presence of a loop alone. A moving field or film does not justify pulsing controls beside it; each motion keeps its own purpose and access contract.
 
 ## Suspend offscreen and hidden
 

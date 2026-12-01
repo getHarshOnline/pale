@@ -14,9 +14,9 @@ extends = [{ scope = "local", resource_id = "web" }]
 role_uses = [{ scope = "local", resource_id = "react" }]
 +++
 
-# Give React state effects and async work clear owners
+# Give React state, effects and async work clear owners
 
-Apply this guidance when React is selected, after the common and browser methods. Establish the exact framework, renderer, router and server-runtime behaviour from the repository and current official sources.
+Apply this guidance when React is selected, after [Change code so it fits](change.md) and [Build web interfaces around browser behaviour](web.md). Establish the exact framework, renderer, router and server-runtime behaviour from the repository and current official sources.
 
 ## Keep rendering and state understandable
 
@@ -42,7 +42,7 @@ Exercise rendered behaviour through names, roles and interactions a person can p
 
 For example, keep the active filter with the component that owns the result list and derive visible results during render. If a lookup is asynchronous, ignore obsolete responses after the query changes. Exercise rapid edits and a failed lookup through the actual field.
 
-## Review React lifecycle identity and interaction failures
+## Review React lifecycle, identity and interaction failures
 
 Apply this role when React is selected. Add these risks to the shared review method:
 

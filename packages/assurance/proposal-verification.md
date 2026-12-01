@@ -2,7 +2,7 @@
 
 Use this method to turn completed applicability research into a proposed change to a Pack of governing rules that its owner can review. Research must first establish the questions, scope and source chain. This method stops before professional attestation, acceptance or activation of the Pack, and execution of an evaluation.
 
-## Inputs and proposal boundary
+## Start from the research and exact candidate
 
 Require:
 
@@ -25,7 +25,7 @@ The lifecycle is:
 
 Package guidance may structure and test the proposal. It cannot certify law, provide professional attestation, accept a candidate for the Pack owner, activate immutable bytes, authorise a calculation engine or permit an external action.
 
-## Build an atomic assertion ledger
+## Make each assertion independently reviewable
 
 Within the proposal, separate assertions that can be accepted, rejected, corrected or replaced independently. For each, state:
 
@@ -86,13 +86,13 @@ Identify permitted evaluation, derivative, disclosure and publication uses to th
 
 Define how a candidate may be corrected, withdrawn, rejected or replaced. Link a successor to the affected assertion and effective period. Withdrawal must preserve evidence needed to explain earlier evaluations; correction must not silently rewrite an immutable predecessor.
 
-## Fail-closed verification behavior
+## Say whether the candidate is ready for review
 
 Return “not ready to propose” if a material assertion lacks reproducible evidence, applicability conditions remain unresolved, the source chain is incomplete, units or periods conflict, a predecessor cannot be identified, rights are unclear for the intended use or the required independent review cannot be specified.
 
 Return a candidate with explicit unresolved items only if its permitted use tolerates them and no consumer can mistake them for accepted truth. Do not fill gaps with a plausible rate, deadline, classification, formula, authority or interpretation.
 
-## Fetch-to-propose law
+## Fetch to propose, never to evaluate
 
 Preserve these semantics exactly:
 

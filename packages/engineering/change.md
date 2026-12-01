@@ -30,9 +30,9 @@ For repair and hardening work, first establish a deployable path through the who
 
 ## Find the owner and the real callers
 
-Locate the definition that gives a concept its meaning, its implementation, generated forms and consumers. Duplicated enums, schema copies, canonicalizers and separate command-line and runtime validation paths drift even when their names agree. Generate necessary projections from their owner. One source of meaning can span cohesive files; it need not become one giant file or store.
+Locate the definition that gives a concept its meaning, its implementation, generated forms and consumers. Duplicated enums, schema copies, canonicalizers and separate command-line and runtime validation paths drift even when their names agree. Generate the necessary projections from the definition that owns them. One source of meaning can span cohesive files; it need not become one giant file or store.
 
-When CodeGraph is available, anchor a query to the repository, file and symbol you have read. Confirm that a result is the intended definition, not a namesake, and check index scope and freshness. Trace representations, adapters, callers that make decisions and tests of those boundaries. A quiet query establishes no absence: check source, registrations, generated code and dynamic callers before removing anything. If the index is unavailable, use source search and say which relationships you could not establish.
+When CodeGraph is available, anchor a query to the repository, file and symbol you have read. Confirm that a result is the intended definition, not a namesake, and check index scope and freshness. Trace representations, adapters, callers that make decisions and tests of those boundaries. An empty query result can still miss a caller: check source, registrations, generated code and dynamic callers before removing anything. If the index is unavailable, use source search and say which relationships you could not establish.
 
 After the change, inspect the same paths for a second definition or validation path, stale callers or docs, public symbols without consumers, test-only structure entering production, or a provider dependency entering the core. Finish when the changed relationships and checks are understood; do not expand this into unrelated cleanup.
 
@@ -68,9 +68,9 @@ Put all required behaviour and reasons in the new home, move its callers, then r
 
 ## Check the behaviour a user or attacker would notice
 
-Arrange the input and state, act through the relevant entry point, then assert the observable result. A path validator should reject traversal and a symlink escape without changing the protected file. A failed update should leave the promised bytes and permissions intact. A stale or forged request should fail before any effect. For identity derived from input, change a meaningful input and check that the identity changes; a hard-coded digest alone can agree with the same mistake twice.
+Arrange the input and state, act through the relevant entry point, then assert the observable result. A path validator should reject traversal and a symlink escape without changing the protected file. A failed update should leave the promised bytes and permissions intact. A stale or forged request should fail before any effect. For identity derived from input, change a meaningful input and check that the identity changes; a hard-coded expected hash alone can agree with the same mistake twice.
 
-Use pure tests for local transformations, representation vectors for persisted or cross-language formats, shared contract tests for adapters, integration tests for process and storage boundaries, restart and failure injection for durable state, and read-back from the real system for claimed effects. Choose the levels the change needs. Exercise the same promised behaviour locally and in each supported environment; keep timing, order and fixtures deterministic where possible. A shared fixture is data kept once behind a shared loader; a one-off parser input can stay beside its test. An architecture test earns its place when the dependency rule itself protects required behaviour.
+Use pure tests for local transformations, fixed test vectors for persisted or cross-language formats, shared contract tests for adapters, integration tests for process and storage boundaries, restart and failure injection for durable state, and read-back from the real system for claimed effects. Choose the levels the change needs. Exercise the same promised behaviour locally and in each supported environment; keep timing, order and fixtures deterministic where possible. A shared fixture is data kept once behind a shared loader; a one-off parser input can stay beside its test. An architecture test earns its place when the dependency rule itself protects required behaviour.
 
 Improve assertions and failure cases before adding tests. Avoid tests that mirror implementation, assert trivia or pass despite the defect. Fix the code when a valid test fails; change the test only when its requirement or setup is wrong. A mechanical edit may need only the existing focused check. Follow the repository's formatter, lint and type checks, and report what ran and any remaining gap in the reply; none replaces examining the behaviour.
 
@@ -80,9 +80,9 @@ Give authentication, authorisation, external input, secrets, new endpoints, paym
 
 | If you are doing this | Read this |
 | --- | --- |
-| Design a retry, fallback or response to partial state | [Failure semantics](error-handling.md) |
-| Decide whether a deadline, queue or cache change helps | [Latency and freshness](response-time.md) |
-| Check access to a protected path or artifact | [Security review](security.md) |
+| Design a retry, fallback or response to partial state | [Make failures useful to the caller](error-handling.md) |
+| Decide whether a deadline, queue or cache change helps | [Keep responses timely and data fresh](response-time.md) |
+| Check access to a protected path or artifact | [Trace a security risk to the action it can reach](security.md) |
 
 ## Before handing off
 

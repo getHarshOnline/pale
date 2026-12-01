@@ -9,11 +9,11 @@ description = "Check numerical results against independent references, boundary 
 
 To claim numerical agreement, fix the governing formula or algorithm, input domain, units, arithmetic and order of reduction where it matters. Identify the profile, implementation, entry point and reference revision. Decide which fields must match exactly or in order and which permit numerical error. Choose and justify absolute, relative or scale-aware error bounds for each quantity. Test the acceptance boundary, including values near zero where relative error alone is insufficient. Keep implementation tolerance separate from measurement uncertainty and decision margins.
 
-## Bind the quantity before comparing values
+## Say what each value measures before comparing values
 
 State what each value measures: subject and coverage, period, units, scale and measurement basis. For a rate, ratio or weighted result, identify numerator and denominator, the counted unit and exclusions. For money, state the currency and whether fees or taxes are included. Identical labels or numbers can describe different quantities. Give blank or unavailable inputs their own result.
 
-Compare values only after these properties match or a permitted conversion makes them comparable. Identify the conversion's source, direction, inputs and effective period. Preserve source values and material intermediate values. Changing scale changes representation. Converting gross to net, a unit rate to a total or one currency to another needs the governing inputs. Aggregate rates with their required weights and a reconciled denominator. Leave values incomparable when conversions are missing or matches unsupported.
+Compare values only after these properties match or a permitted conversion makes them comparable. Identify the conversion's source, direction, inputs and effective period. Preserve source values and material intermediate values. Changing scale changes only how a value is written. Converting gross to net, a unit rate to a total or one currency to another needs the governing inputs. Aggregate rates with their required weights and a reconciled denominator. Leave values incomparable when conversions are missing or matches unsupported.
 
 Apply tolerance only after establishing comparability. Test an equivalent scale change, equal digits with incompatible bases, a missing conversion input and a weighted aggregate that differs from an unweighted average. Inspect the original value, normalized value and comparison result separately.
 
@@ -47,7 +47,7 @@ Parse source decimal amounts into whole-number units at a declared scale or an e
 
 Preserve exact intermediate amounts. Round at the steps the governing rule requires, distinguishing line-item rounding from final-total or display rounding. For an illustrative two-decimal display, three exact amounts of one-third sum to 1.00; rounding each first to 0.33 produces 0.99. Neither policy may silently replace the other. Record any allocation of a remainder under its accepted rule.
 
-Test zero amounts, negative values where permitted, half-way rounding, large values and a zero denominator. A zero rate remains zero; a missing rate stays missing. Bind reviewed values and source citations to the accepted formula and input revision. Changed inputs require the appropriate review again. Exact calculation cannot establish that an extracted value is correct, choose between disputed commercial terms or grant permission to pay.
+Test zero amounts, negative values where permitted, half-way rounding, large values and a zero denominator. A zero rate remains zero; a missing rate stays missing. Tie reviewed values and source citations to the accepted formula and input revision, and repeat the appropriate review when the inputs change. Exact calculation cannot establish that an extracted value is correct, choose between disputed commercial terms or grant permission to pay.
 
 ## Before handing off
 

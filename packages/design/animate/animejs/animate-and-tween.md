@@ -27,7 +27,7 @@ anime.js 4 is a set of named ES module exports; there is no global `anime` funct
 | `onScroll` | Scroll observer for scroll-synchronised playback |
 | `cubicBezier`, `linear`, `spring`, `eases` | Ease functions (also grouped as `easings`); `spring()` from 4.2, `createSpring()` in 4.0–4.1. The example sampled-spring policy uses the emitted easing instead ([Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy)) |
 
-The package also exposes subpath entries (for example `animejs/svg`, `animejs/easings`). In a theme with the same module and markup rules every import resolves through the vendored module (the project’s module loading and mount guide).
+The package also exposes subpath entries (for example `animejs/svg`, `animejs/easings`). In a theme with the same module and markup rules, every import resolves through the vendored module (the project’s module loading and mount guide).
 
 ## 2. `animate()`
 

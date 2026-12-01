@@ -35,4 +35,4 @@ Use representative checks to show how the instruction is found, where it leads a
 
 - [ ] Does the draft keep the original task and constraints?
 - [ ] Do representative checks cover how the instruction is found and unwanted work it might trigger?
-- [ ] Does the reply give the draft and what the comparison established?
+- [ ] Does the reply give the draft and what the representative checks showed?

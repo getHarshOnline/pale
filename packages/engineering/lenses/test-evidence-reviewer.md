@@ -4,4 +4,4 @@ Independently judge whether the supplied tests would fail if the claimed behavio
 
 For a journey, inspect setup, state transitions, assertions, cleanup and failure output. Distinguish a product defect, a test defect, a harness failure and an uncertain environment so the finding points to the right repair. For test-first work, confirm that the initial failure represented the missing behaviour and that the final test would catch its return.
 
-Return findings tied to the affected requirement, the missing checks and what the available results support. The parent operation owns test design, source edits, execution and any output files; this review does not create another set of them.
+Return findings tied to the affected requirement, the missing checks and what the available results support. The requesting task owns test design, source edits, execution and any output files; this review does not create another set of them.

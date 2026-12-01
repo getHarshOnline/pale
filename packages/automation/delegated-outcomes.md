@@ -1,5 +1,7 @@
 # Check delegated work across independently owned systems
 
+Use this when one owner's system hands work to another's and a later decision depends on what each owner reports back.
+
 Identify the originating owner and record, accepted handoff, exact execution attempt and owner of every later decision. Draw the required order as dependencies between records. Specify which receipts are needed before dispatch, which event establishes the child's result, and which later commands require their own permission checks.
 
 Before dispatch, check the selected handoff's prerequisites through their owning systems: identity, scope, revision and expiry. Test missing and substituted acceptance receipts. A variant with fewer inputs needs its own authority and every receipt required for that variant. Verify that a refused assisted launch creates no child effect.
@@ -8,7 +10,7 @@ Before dispatch, check the selected handoff's prerequisites through their owning
 
 ## Check each side of a service exchange
 
-Identify the provider, consumer, direction, service-contract revision and permissions for the request, disclosed evidence and returned result. Record the originating offer, destination's acceptance of the request, provider completion, provider acceptance, consumer acceptance, actual outcome and settlement where the chosen contract requires them. Identify each record's owner, revision and dependencies. Provider completion establishes its own result; a delivery acknowledgement establishes receipt within its stated scope. Each later decision needs its own owner's evidence and authority.
+Identify the provider, consumer, direction, service-contract revision and permissions for the request, disclosed evidence and returned result. Where the chosen contract requires them, record the originating offer, the destination's acceptance of the request, the provider's completion, the provider's acceptance, the consumer's acceptance, the actual outcome and the settlement. Identify each record's owner, revision and dependencies. Provider completion establishes its own result; a delivery acknowledgement establishes receipt within its stated scope. Each later decision needs its own owner's evidence and authority.
 
 Test accepted and refused offers, reading both owners before and after each decision. Receiving an authenticated message or recognising its subject must not cause the destination to accept an unsolicited local command. Provider state must reflect only its authorised actions. Substitute the consumer, reverse the direction and use an earlier contract revision; verify neither side gains an unapproved effect. Replay the exact offer or result to test duplicate protection. A different direction, scope or attempt requires separate acceptance.
 
@@ -20,13 +22,13 @@ Where settlement requires both sides, read their results and acceptances indepen
 
 Before opening a provisional record, identify its issuing system and namespace, execution identity, reservation and the generation guard that excludes superseded attempts. A parent work item, delivery receipt or short run ID cannot identify the issuer by itself. Specify which facts belong on the provisional record and which arrive with the accepted handoff. A lookup must not create provisional state without a separate request to open it.
 
-Commit the opening, request identity and original receipt together. Make competing openings for the same native identity contend for that one record. Before binding a handoff, verify the exact predecessor revision and digest and current permission. Bind the selected handoff and evidence once, committing the binding and receipt together. Later updates preserve these facts and add only permitted evidence.
+Commit the opening, request identity and original receipt together. When several requests try to open a record for the same native identity, make them compete for that one record, so only one opening wins. Before binding a handoff, verify the exact predecessor revision and digest and current permission. Bind the selected handoff and evidence once, committing the binding and receipt together. Later updates preserve these facts and add only permitted evidence.
 
 Test two issuers using the same run ID, competing openings and a binding with the right revision but wrong digest. Reject changed bytes under a reused request identity. Replay the exact opening and binding after the record advances; verify the original outcomes return without creating new state. Offer a final result to a provisional record and to one bound to another handoff. Inspect each current revision, receipt, dependent effect count and accepted final evidence separately. The owner defines record types, signatures, retention and acceptance rules.
 
 ## Reconcile the owner attempt with its execution artifacts
 
-Before resuming, replacing or cleaning up an interrupted attempt, read its committed launch, current generation guard and final outcome from the execution owner. Separately inspect its worker, checkout, spool or output and the exact branch, checkpoint or artifact receipt the owner expects. Distinguish an unavailable read from confirmed absence. A process, familiar path, reusable holder name or plausible output cannot establish the current attempt.
+Before resuming, replacing or cleaning up an interrupted attempt, read its committed launch, current generation guard and final outcome from the execution owner. Separately inspect its worker, checkout, spool or output and the exact branch, checkpoint or artifact receipt the owner expects. Distinguish an unavailable read from confirmed absence. A process, a familiar path, a reusable holder name or output that looks right cannot identify the current attempt.
 
 | What the owner and artifact reads show | Required check |
 | --- | --- |
@@ -35,7 +37,7 @@ Before resuming, replacing or cleaning up an interrupted attempt, read its commi
 | Artifact exists and the attempt is absent, stale or mismatched | Preserve the artifact under its owner's control. Verify it supplies neither a new claim nor a final result. Establish its origin, checkpoint and dependent effects before separately authorised cleanup. |
 | A required read is unavailable or ambiguous | Hold affected effects and report the missing owner observation. Preserve independent duties and evidence. |
 
-Test both asymmetric losses, a mismatched generation at a reused location, and interruption after launch but before its observation is recorded. Reconcile that launch before starting another. Inspect claim, artifact, checkpoint, owner outcome and effect count separately. Cleanup, replacement and acceptance each need their own owner decision.
+Test both one-sided losses from the table (the attempt without its artifact, and the artifact without its attempt), a mismatched generation at a reused location, and an interruption after launch but before its observation is recorded. Reconcile that launch before starting another. Inspect claim, artifact, checkpoint, owner outcome and effect count separately. Cleanup, replacement and acceptance each need their own owner decision.
 
 <a id="qualify-replacement-against-the-exact-predecessor-attempt"></a>
 

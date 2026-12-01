@@ -30,7 +30,7 @@ Match the map and its model to the base model family and workflow. A weight trai
 | Tile | Coarse layout and colour | Fine detail, which the model redraws | The source frame |
 | Inpaint | A region selected for change | The masked content | Frame and mask |
 
-These are intended constraints, not exact-pixel guarantees. Inpainting still needs an outside-mask comparison or compositing when untouched pixels must remain identical. Tile redraws detail; treat its result as a new image to inspect, not a faithful enlargement of a flawed original. A pose map leaves clothing freer than an outline does. For a building, straight lines or depth avoid preserving unwanted signage and weathering. Choose the least structure that keeps the invariant; increasing strength cannot make a wrong map type carry the right one. The [ControlNet 1.1 reference](https://github.com/lllyasviel/ControlNet-v1-1-nightly) describes the expected inputs and limits of its individual types.
+These are intended constraints, not exact-pixel guarantees. Inpainting still needs an outside-mask comparison or compositing when untouched pixels must remain identical. Tile redraws detail; treat its result as a new image to inspect, not a faithful enlargement of a flawed original. A pose map leaves clothing freer than an outline does. For a building, straight lines or depth avoid preserving unwanted signage and weathering. Choose the least structure that keeps what must stay; increasing strength cannot make a wrong map type carry the right structure. The [ControlNet 1.1 reference](https://github.com/lllyasviel/ControlNet-v1-1-nightly) describes the expected inputs and limits of its individual types.
 
 ## Match the control's form to the model and loader
 
@@ -49,7 +49,7 @@ A research checkout can explain training and detectors without being the selecte
 
 ## Author, retain and check the map
 
-Make a map from an authorised reference, an approved frame, a storyboard, a compatible authored pose or a 3D depth, normal or outline pass. A public download does not establish rights for every transformation or likeness use. Keep the map as a reusable source asset with its path, hash and making record in the project's existing library; do not generate it inside a run and discard it.
+Make a map from an authorised reference, an approved frame, a storyboard, a compatible authored pose or a 3D depth, normal or outline pass. A public download does not establish rights for every transformation or likeness use. Keep the map as a reusable source asset in the project's existing library, with its path, hash and a note of how it was made, rather than generating it inside a run and throwing it away.
 
 Make it at the exact working width and height of the pass it controls, in the size step required by the selected model and node. A wide and a tall variant are different compositions: re-author rather than stretch one map. Record detector identity, resolution and thresholds. Remove unwanted lettering, logos, ornament and stray texture; keep a required text area clear only when the shot calls for it. Retain both the detector output and cleaned derivative, with the edit and its reason.
 
@@ -69,7 +69,7 @@ The [InstantX model card](https://huggingface.co/InstantX/Qwen-Image-ControlNet-
 
 Compare a traced or flattened result with a lower strength or earlier release. Full-range control is valid when it preserves both the intended structure and material. Compare drifting structure with map alignment, detector compatibility and earlier or stronger control before blaming the seed. If combining maps, give each its own node, intended preserved feature and supported schedule. Set the union map type explicitly where the node offers it. Test each contribution and the complete stack; record a reason and check continuity when changing a schedule across a set.
 
-Complementary maps may constrain the same subject. Use regional masks when separate subjects need separate controls; overlap alone is not a failure. For example, depth can establish the room early while pose holds a figure longer. Align, mask or remove a conflicting contribution and retest the whole stack. Similar strengths in one documented regional example are not a universal balancing rule. Keep every node and setting in the submitted graph rather than describing an unrecorded stack in prose.
+Complementary maps may constrain the same subject. Use regional masks when separate subjects need separate controls; overlap alone is not a failure. For example, depth can establish the room early while pose holds a figure longer. Align, mask or remove a conflicting contribution and retest the whole stack. Set each strength for this stack, even where a documented regional example gives the maps similar strengths. Keep every node and setting in the submitted graph rather than describing an unrecorded stack in prose.
 
 ## Worked example: hold camera depth and change surface texture
 

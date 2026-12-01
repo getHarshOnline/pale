@@ -15,7 +15,7 @@ role_uses = [{ scope = "local", resource_id = "cpp" }]
 
 # Keep C++ ownership and lifetimes explicit
 
-Apply the common coding method after identifying the repository's C++ standard, compiler, build, warnings and analysis settings.
+Apply the [common coding method](change.md) after identifying the repository's C++ standard, compiler, build, warnings and analysis settings.
 
 Prefer values and containers whose lifetime follows their scope. Use smart pointers where ownership really transfers or is shared. For raw pointers and references, establish lifetime and whether absence is permitted. Make copy, move and destruction follow the resource's actual ownership, including what happens when an exception interrupts the operation.
 

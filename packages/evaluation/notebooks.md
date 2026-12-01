@@ -14,8 +14,8 @@ For each substantive section, state the question, compute the result from the de
 
 | If you are doing this | Read this |
 | --- | --- |
-| Run or export a Jupyter notebook | [Notebook execution and artifact checks](jupyter-practice.md) |
-| Check that two runs used comparable inputs | [Evaluation lineage and comparability](lineage.md) |
+| Run or export a Jupyter notebook | [Check notebook execution and exported results](jupyter-practice.md) |
+| Check that two runs used comparable inputs | [Trace evaluation inputs and compare runs](lineage.md) |
 
 ## Worked example
 

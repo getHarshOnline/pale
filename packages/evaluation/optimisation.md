@@ -11,6 +11,8 @@ outputs = ["Exact candidate, independent replay and evidence that hard constrain
 
 # Check the candidate an optimiser produces
 
+Check the exact candidate the solver emitted, whether it is feasible and what the search actually proves.
+
 ## Freeze the optimisation problem
 
 Fix the base state, profile and rule versions, objective and whether to minimise or maximise it, decision variables, locked values, domains, units and tolerances. Distinguish hard constraints from preferences used to rank results. A penalty can guide search, but each hard constraint needs independent verification before a result can be called feasible. Test boundaries and branch changes under the selected profile. State and justify the limits of any approximation.

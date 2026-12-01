@@ -1,6 +1,6 @@
 # Compare saved workflow and application exports
 
-Select the exact planned artifact and the capture retained from the system that owns it. Record the environment, revision, capture method and time. Keep the original artifacts and their identities. If moving between environments requires an intentional translation, retain that translation and the derived input identities alongside the originals.
+This task compares the n8n workflow or Appsmith application you planned with the copy saved in the system that owns it. Select the exact planned artifact and the capture retained from that system, and record the environment, revision, capture method and time. Keep the original artifacts and their identities. If moving between environments requires an intentional translation, retain that translation and the derived input identities alongside the originals.
 
 Choose the mode supported by the available evidence.
 
@@ -10,7 +10,7 @@ Choose the mode supported by the available evidence.
 | `appsmith-export` | Planned and retained complete unpublished application exports | Layouts, page routing, selected action configuration and bindings, collection bodies and variables, plugin identity, and datasource agreement. |
 | `appsmith-saved` | Exact planned application source, saved import and reload receipt, and the owner's accepted deployment states | Import and reload for the expected source digest, plus lint evidence for each expected page. |
 
-Appsmith export mode needs a nonempty unpublished page inventory and layout DSL for every page on both sides. Action, collection and datasource inventories must be explicit, though each may be empty. Every action needs a configuration object. Every collection needs a body string and a variable array, which may be empty. Missing or malformed required evidence leaves the comparison open even if both inputs omit it. Saved mode needs a nonempty planned page inventory and lint evidence for each page; it does not require layouts or execution payloads.
+Appsmith export mode needs a nonempty unpublished page inventory and layout DSL for every page on both sides. Action, collection and datasource inventories must be explicit, though each may be empty. Every action needs a configuration object. Every collection needs a body string and a variable array, which may be empty. If required data is missing or malformed, the comparison is unresolved, even when both inputs leave it out. Saved mode needs a nonempty planned page inventory and lint evidence for each page; it does not require layouts or execution payloads.
 
 ## Verify retained Appsmith action placement and binding
 
@@ -22,7 +22,7 @@ Check the application's ordered page references separately from page definitions
 
 A list present on only one side is a page difference. If both captures omit it, page definitions can still be compared, while application navigation remains unchecked. Published page lists and the live landing page need their own source-system observations and browser checks.
 
-## Verify the retained n8n graph and behavior
+## Verify the retained n8n graph and behaviour
 
 Require explicit node inventories and connection maps on both sides; an explicitly empty graph is valid. Two missing maps cannot establish agreement. Every node needs a nonblank type and a parameter object, which may be empty. Resolve connection endpoints against that export's own inventory. Each output slot may be null or an edge array; each edge needs a destination input type and a nonnegative integer index. Preserve slot positions. Matching malformed nodes or connections still leave the comparison unresolved. Settings and pinned data may be omitted, but must be maps if supplied.
 
@@ -44,7 +44,7 @@ Compare every supplied setting after documented normalization. An absent setting
 
 Use the configured local verifier when available. Inspect input digests, coverage, match status and findings. If comparing directly, use the same mode and read the same evidence from the owning system. Preserve the command's nonzero result. Missing input, an incomplete capture or tool failure leaves the affected comparison open.
 
-Apply the selected guidance for recording native execution evidence. Identify the imported comparison module and exact artifact digests as well as the launcher and runtime. Preserve the complete report and exit status. A command name or contract version does not identify the comparison module's bytes.
+Record what actually ran, following the selected guidance on native execution evidence: the imported comparison module and the exact artifact digests, as well as the launcher and runtime. Preserve the complete report and exit status. A command name or contract version does not identify the comparison module's bytes.
 
 For a batch, keep every selected artifact's identity and evidence state. Compare acquired captures; mark missing native captures unavailable and exclude them from difference findings. If a required member is unavailable, the aggregate stays incomplete and returns nonzero. An intentionally empty exported workflow is still a captured artifact with its own identity.
 
@@ -62,7 +62,7 @@ An invalid invocation or invalid evidence makes the shared command exit two. Rea
 
 ### Check that the host reports command failure
 
-Run a match and a known difference through the same selected command. Match the model-visible tool to its native event name, session, invocation, working directory and exact command. Preserve the host's returned result separately from its native event class. Conversation status and response text cannot supply a missing execution outcome.
+Run a match and a known difference through the same selected command. Match the tool the model sees to the host's own record of the call: its native event name, session, invocation, working directory and exact command. Keep the result the host returned apart from the class of native event it logged. Conversation status and response text cannot supply a missing execution outcome.
 
 If the operation requires the host to block further work on failure, verify that the selected route distinguishes failed execution from success. When both native events have the same shape and no trusted status, leave that route unapproved for this purpose. A direct comparison may still establish the artifact result through its own route. Test any replacement route with the same negative case before relying on it to block work.
 

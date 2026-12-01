@@ -6,7 +6,7 @@ For one change, compare the new candidate with the current one while holding eve
 
 Identify who or what generated candidates and rewards, who evaluated them, and any models, data, prompts or reviewers those steps share. If a generator or reward scorer supplies acceptance evidence, require a separately tested check using protected evidence. Renaming a scorer, calling it again on the same tuned cases or copying its judgment adds no independence. Keep generation scores, independent observations, unresolved criteria and the owner's decision distinct. A strong aggregate or joint score cannot settle a blocking failure or replace a required check.
 
-## Bind what a simulation comparison can establish
+## Say what a simulation comparison can show
 
 Before running a set of simulations, state the quantity and unit being estimated. Identify the simulator, provider or model revision, scenario, origins of parameters, sampling and seed schedule, and execution and replay mode. Keep cached replays distinct from fresh draws. Say which runs share a scenario, seed, model or input, and account for that dependence or pairing in the comparison.
 
@@ -32,9 +32,9 @@ Keep each historical observation with its evaluator, rubric, metric, schema, cas
 
 Hold the evaluator and rubric fixed to compare candidate outputs. Hold outputs fixed to compare evaluators against an independent reference. If both change and their interaction matters, score both candidates with both evaluators and compare within each fixed configuration. Compute a joint difference only on a justified common measure. Retain each evaluator's own scores and findings beside the comparison.
 
-Test a changed rubric with the same score label, changed case coverage and an unavailable historical output. Keep the original denominator and disclose incomplete pairs. Limit a matched-subset result to that subset. If the common measure, coverage or replay inputs remain unresolved, retain the original findings and leave the broader comparison open.
+Test a changed rubric with the same score label, changed case coverage and an unavailable historical output. Keep the original denominator and disclose incomplete pairs. Limit a matched-subset result to that subset. If the common measure, coverage or replay inputs are not settled, keep each original finding as it stands and make no broader comparison.
 
-## Verify what could influence the candidate
+## Check what the candidate saw before calling a score held out
 
 Fix the protected case set and decide which related cases must stay together to prevent leakage for this claim. Group repeated captures and derived variants by source, subject, time or other shared origin as needed. A new row identity, digest or seed does not make a related case independent. Keep the owner's membership and rights evidence with the declared split.
 
@@ -48,6 +48,6 @@ Distinguish a proxy signal, a measured difference between intervention and contr
 
 Explain what allows the design to identify the effect, including relevant assumptions about confounding, assignment, measurement and interference. Show how the baseline and counterfactual were constructed, what stayed fixed and how leakage and contamination were checked. Exercise a sham or negative control and plausible rival explanations where the design permits. Name the uncertainty method and its independent or paired unit. Before interpreting multiple tests, declare the family of comparisons, error criterion and any correction. Show missing configurations and failed controls beside the estimate.
 
-Test a bare difference after removing a component, a proxy, a significant result with an unresolved identification assumption, and a result whose sign changes under a plausible alternative specification. Label each with the strength of evidence it actually provides. Evidence for A to B and B to C leaves A to C unresolved. A closure or ranking calculation must show its assumptions and inferred edges separately from direct observations.
+Test a bare difference after removing a component, a proxy, a significant result with an unresolved identification assumption, and a result whose sign changes under a plausible alternative specification. Label each with the strength of evidence it actually provides. Evidence of an effect from A to B and from B to C leaves the effect of A on C to be shown on its own. A calculation that chains or ranks such effects must show its assumptions, and show the links it inferred separately from the ones observed directly.
 
 Return the measured differences, supported claim and scope, findings about controls and assumptions, uncertainty, limitations and exact evidence needed for a stronger claim. The study owner defines the protocol, acceptance thresholds, formal meaning and permitted downstream uses.

@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Edit a reader-driven sequence
 
-A scrubbed sequence shows the same settled picture at a position reached from above or below. A short catch-up may approach that target after input stops. It cannot travel past it. Compare the approach and the settled frame separately. Once settled, the image is a composed still and drawing can sleep. Ambient playback and a linear film have [Choose a sequence clock and placement](choose-the-clock.md).
+A scrubbed sequence shows the same settled picture at a position reached from above or below. A short catch-up may approach that target after input stops. It cannot travel past it. Compare the approach and the settled frame separately. Once settled, the image is a composed still and drawing can sleep. For ambient playback and a linear film, use [Choose a sequence clock and placement](choose-the-clock.md).
 
 Write a pacing table as data for the sequence. Use the page's scroll distance rather than a changing mobile viewport height. Start with scroll proportional to travel. If one passage needs different density, give that row its own reason. Put words on held frames. Bring the words into the reading area during the hold so distance does useful work. Between scenes, give the eye a resting frame. Compose the final frame to lead to the next step.
 

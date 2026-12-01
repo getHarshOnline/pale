@@ -10,7 +10,7 @@ Assess locks, transaction duration, index construction, write amplification, rep
 
 In the migration plan, explain the meaning that changes, supported reader/writer combinations, phases and state owner per phase, lock and other risks, reconciliation, recovery, acceptance checks, abort conditions and when the old form can retire. The owning database and operator still execute the migration.
 
-Identify the migration file revision separately from the resulting schema and data. Verify all three through their owning tools. Rehearse on an isolated copy of the actual predecessor and retain before-and-after observations in the existing migration test results. A matching header does not prove tables, indexes, triggers or views are unchanged; inspect actual state. Data can change while the schema remains identical. Neither check substitutes for the other. Recover failed or interrupted runs through the database's own procedure.
+Identify the migration file revision separately from the resulting schema and data. Verify all three through their owning tools. Rehearse on an isolated copy of the actual predecessor and retain before-and-after observations in the existing migration test results. A matching header does not prove tables, indexes, triggers or views are unchanged; inspect actual state. Data can change while the schema remains identical, so check the schema and the data separately. Recover failed or interrupted runs through the database's own procedure.
 
 | If you need to do this | Read this |
 | --- | --- |
@@ -21,4 +21,4 @@ Identify the migration file revision separately from the resulting schema and da
 
 - [ ] List the old and new readers and writers that coexist.
 - [ ] Check resumable backfill and recovery before the irreversible step.
-- [ ] Read back data and compatibility after the change.
+- [ ] Read back the stored data and check compatibility after the change.

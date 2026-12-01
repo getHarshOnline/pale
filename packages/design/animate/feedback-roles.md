@@ -24,7 +24,7 @@ Give each interaction a reason to move, a response to interruption and a useful 
 | Disclosure or ordered expansion | Expansion role; stagger only where order carries information | Disclosure or sequence-part activation | Content expands from its trigger; current part gains emphasis | Reversible; retain the reading anchor and usable controls | Open in place; a cascade appears together in its final order |
 | Action result | Feedback role | Commit, error or completion | Text, form or light on the affected control or field | Never outlast the state it reports | Immediate state change |
 
-Acknowledgement answers the input; result feedback reports what happened. They may share a timing role without becoming the same state. The project defines which feedback duration is its shortest useful one. A press may transform a visual child, but must keep the target and surrounding layout stable. The [Give expressive motion a purpose, “The material event contract”](expressive-motion.md#the-material-event-contract) uses the same trigger, drawing, interruption and reduced-form questions for its different purpose.
+Acknowledgement answers the input; result feedback reports what happened. They may share a timing role without becoming the same state. The project defines which feedback duration is its shortest useful one. A press may transform a visual child, but must keep the target and surrounding layout stable. Expressive motion asks the same trigger, drawing, interruption and reduced-form questions for its own purpose; see [Give expressive motion a purpose, “The material event contract”](expressive-motion.md#the-material-event-contract).
 
 ## 2. Rules
 
@@ -33,7 +33,7 @@ Acknowledgement answers the input; result feedback reports what happened. They m
 3. **Allow use at arrival.** Focus, typing and scrolling must work when the interaction makes the destination available. Presentation settling must not defer them until animation end.
 4. **Keep the page and target stable.** Opening an overlay should preserve the underlying scroll and layout. A hover or press must not move the target away or disturb incidental prose.
 5. **Choose properties for the meaning.** Transform and opacity often suit movement and arrival; color, emphasis or light can show state. Prefer the less expensive construction that preserves the selected change, then profile it. A transform is not proof of compositor-only work.
-6. **Make every press visible.** An actionable control answers pointer-down and keyboard activation promptly, independently of network or computation. Commit the action through its normal activation path so an abandoned press can cancel. The useful rule is that every interaction is implemented, precise and visible when pressed; timing alone cannot establish it.
+6. **Make every press visible.** An actionable control answers pointer-down and keyboard activation promptly, independently of network or computation. Commit the action through its normal activation path so an abandoned press can cancel. Check that every interaction is implemented, precise and visible when pressed; the right duration is only one part of that.
 7. **Match hover to capability.** Use hover effects where the pointer can hover. Preserve the same meaning at rest, on focus or through an explicit touch path.
 8. **Keep destinations available.** A sequence must not delay navigation or hide the only route to content.
 

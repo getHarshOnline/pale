@@ -20,7 +20,7 @@ Test removal of every optional input, removal of one required source, a referenc
 
 Associate the handoff with the chosen revision and exact delivered bytes. Follow the source owner's rules for freshness and permission, including purpose, expiry, dependencies and revocation. Recheck at use when work can wait or permission can change after acceptance. An earlier read establishes what was delivered then; current use needs current permission and sufficiently fresh inputs.
 
-If context becomes unavailable or invalid, stop the dependent use or use a separately permitted narrower variant. A refresh that changes the evidence needs a newly accepted association with the task before work resumes. Keep the original handoff and earlier use records according to the owner's retention policy. Reconcile any action or disclosure that already occurred through its owner.
+If context becomes unavailable or invalid, stop the dependent use or use a separately permitted narrower variant. If a refresh changes the evidence, it needs a newly accepted association with the task before work resumes. Keep the original handoff and earlier use records according to the owner's retention policy. Reconcile any action or disclosure that already occurred through its owner.
 
 Rehearse a handoff delayed past expiry or revocation, one still valid, and a refresh producing new bytes. Check that the old handoff cannot silently acquire replacement bytes, that the newly accepted handoff can proceed, and that each use identifies its actual content and permission.
 
@@ -30,7 +30,7 @@ For each handoff variant, name its required context, the policy permitting it an
 
 An owner may permit a reduced task that omits a named source under stated conditions. It must still obtain and check every acceptance record that this variant requires. If a supporting service cannot issue one, stop that path. Partial content still needs its ordinary read and task-association checks, with its reduced coverage visible.
 
-A task variant that needs no context from that service must be explicitly classified and permitted on its own. Failure of the assisted path cannot grant that permission. Check that the valid independent path runs without contacting the unavailable service.
+A task variant that needs no context from that service must be classified and permitted explicitly, on its own. Failure of the assisted path cannot grant that permission. Check that the valid independent path runs without contacting the unavailable service.
 
 Test the full and allowed reduced variants separately. Remove a source while the acceptance service is available, then withhold each required acceptance record. Try a record from another handoff or an expired generation. In the review, say where dispatch stopped, which narrower result could proceed, and whether a later use record was actually required. Keep preparation, acceptance, dispatch and observed use distinct.
 

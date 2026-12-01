@@ -19,11 +19,11 @@ Report mechanical and semantic results at the same pinned versions. An unresolve
 
 ### Check a change in the selected semantic profile
 
-Preserve the historical profile, source, contracts, evaluator and result schema behind each judgment. Identify the proposed profile and dependencies the actual consumer resolves separately. List downstream uses by claim, including type-only, wire, numerical and formal uses. A consumer can use types from a pinned historical profile without adopting its successor or that successor's claims.
+Keep the historical profile, source, contracts, evaluator and result schema behind each earlier conclusion. Identify the proposed profile and dependencies the actual consumer resolves separately. List downstream uses by claim, including type-only, wire, numerical and formal uses. A consumer can use types from a pinned historical profile without adopting its successor or that successor's claims.
 
-Recheck interpretations affected by changed assumptions, domains, units, error rules or relationships. Classify each result as portable under a proved mapping, needing recheck, not portable, incomparable or unresolved. Keep the old judgment and profile readable. A compatible build, unchanged descriptor or equal result on an ordinary input cannot upgrade a historical judgment.
+Recheck interpretations affected by changed assumptions, domains, units, error rules or relationships. Classify each result by whether it carries over to the proposed profile: portable under a proved mapping, needing recheck, not portable, incomparable or unresolved. Keep the earlier conclusions and the old profile readable. A compatible build, unchanged descriptor or equal result on an ordinary input cannot carry an earlier conclusion over to the proposed profile.
 
-For a proposed translation, state direction, input class, preserved obligations, excluded cases and version. Exercise old and proposed profiles with the same consumer and an input that distinguishes them at a limit or exception. Include unchanged consumer code resolving a different source and a mapping that compiles while changing meaning. Report resolved dependencies, observed behaviour and required formal or domain evidence separately.
+For a proposed translation, state its direction, the inputs it covers, what it must keep true, the cases it excludes and its version. Exercise old and proposed profiles with the same consumer and an input that distinguishes them at a limit or exception. Include unchanged consumer code resolving a different source and a mapping that compiles while changing meaning. Report resolved dependencies, observed behaviour and required formal or domain evidence separately.
 
 Recommend a pinned version, verified adapter, deliberate migration, historical use or hold for each consumer. Test a mismatched profile and inspect affected readers. Owners decide cutover order, acceptance and which historical results may inform new decisions.
 

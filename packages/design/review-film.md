@@ -9,6 +9,8 @@ outputs = ["Story and timing judgment, planned runtime and its source, encode me
 
 # Review the story and timing of one film
 
+Use this to review one film cut, from its plan to the delivered encode. The critic judges the story, pacing and sound, and the verifier measures the exact encode against its delivery brief.
+
 ## Identify this cut and what sets its length
 
 Identify the audience, purpose, planned cut, selected placement, applicable delivery limits, owner corrections and source roles. Treat a reference timing as evidence about how that edit works. Keep study durations and social variants with their own edits. Apply a duration limit only when the current brief or verified requirements of the selected placement supply it. If no limit is set, derive the runtime from the visible actions, reading holds and handoffs. If a real limit prevents comprehension, narrow the scope with the owner. Adapt a later variant from the same supported claims under its own brief.
@@ -21,7 +23,7 @@ Give the independent critic an animatic or sequence at intended pacing. For the 
 
 Send the verifier the qualified plan, source revision, exact encode and native render receipt. Compare measured video duration and any audio or container tail with the planned master and its declared tolerance. Explain frame rounding, meaningful gaps and changed holds. Verify playback and transitions across the exact encode and inspect relevant captions and controls in the intended player. Keep an alternate cut, a passing render and a passing technical playback separate from the critic's judgment on pacing and sound. Keep unobserved presentation and delivery checks open.
 
-### Carry complete sound-on evidence into a fresh delivery
+### Hear the whole cut with sound on before each delivery
 
 For a delivery with sound, review the exact encode at real-time playback speed with its mix enabled throughout, including intentional silence. Cover the complete timeline. In the existing playback review, record for every reviewed interval that sound was enabled and cite the observation tied to that encode. Keep muted timing runs, audio-stream checks, captions and transcripts as separately scoped evidence. A playback declaration records the conditions of the review. Independent listening establishes how the mix and picture work together.
 
@@ -29,9 +31,9 @@ Read historical receipts at their recorded scope. A new selection runs the curre
 
 ### Resolve flash candidates at the intended presentation
 
-Screen the exact encode across its decoded timeline. In the existing delivery review, record the method, frame coverage, presentation dimensions and any applicable loop seam. Report whether screening found no candidates, candidates remain open, or each candidate has a supported disposition. A diagnostic window is a lead for inspection. A zero count under another grouping rule describes that diagnostic run alone.
+Screen the exact encode across its decoded timeline. In the existing delivery review, record the method, frame coverage, presentation dimensions and any applicable loop seam. Report one of three results: screening found no candidates, some candidates are still unresolved, or each candidate has a supported disposition. A window that a diagnostic tool flags tells you where to look. A zero count from a run that groups flashes by another rule speaks only for that diagnostic run.
 
-When threshold analysis is required, retain separate linked results for general and red flash under the applicable presentation and criterion. Keep delivery open when a disposition is missing, unresolved or unsupported. A receiver can check the completeness of the declaration. The reviewer still establishes the measurements and judgment for the exact encode and placement. [W3C flash analysis technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G15)
+When threshold analysis is required, retain separate linked results for general and red flash under the applicable presentation and criterion. Keep delivery open when a disposition is missing, unresolved or unsupported. A receiver can check that the declaration is complete; the measurements and the judgment for the exact encode and placement still come from the reviewer. [W3C flash analysis technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G15)
 
 In the existing delivery record or review, return what sets the timing, the planned duration, encode measurements, review scope, outstanding findings and next owner decision. The native owner chooses the composition, renderer, player and release route.
 

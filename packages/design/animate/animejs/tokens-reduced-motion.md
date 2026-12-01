@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Use tokens and reduced motion with anime.js
 
-How motion tokens become anime.js parameters, how reduced motion reaches an island, and how it cleans up. The rule for shared design-role values and the spring policy live in [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy); the meaning of each role in [Choose feedback roles and timing, “1. The role contract”](../feedback-roles.md#1-the-role-contract); values in the consuming project’s token source. The role-to-token map is shared with Motion islands: [Convert design tokens to Motion options, “2. Role to token map”](../motion/token-presets.md#2-role-to-token-map).
+This page shows how motion tokens become anime.js parameters, how reduced motion reaches an island, and how the island cleans up. [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy) holds the rule for shared design-role values and the spring policy, [Choose feedback roles and timing, “1. The role contract”](../feedback-roles.md#1-the-role-contract) holds the meaning of each role, and the consuming project’s token source holds the values. The role-to-token map is shared with Motion islands: [Convert design tokens to Motion options, “2. Role to token map”](../motion/token-presets.md#2-role-to-token-map).
 
 The names, custom-property output, `data-motion` attribute and `motion-preference` event below belong to one worked theme. Adapt them to the project’s declared interface. These helpers assume nonempty, valid CSS times and cubic-bezier values; validate token output at its source and handle missing values before calling the library. They are conversion examples, not a general CSS parser.
 
@@ -43,7 +43,7 @@ export const tweenMs = (el, role, easing = "easing-productive") => ({
 - `cubicBezier()` is a function export; passing `'cubicBezier(…)'` as a string is a deprecated form.
 - The expressive role multiplies `duration-expressive` by `world-motion-expressive-scale` and takes `world-motion-expressive-easing`; productive roles never read `world-motion-*`.
 - Its reduced form is the same shape one layer down: `motion-reduced-expressive` multiplied by `world-motion-reduced-expressive-scale`, on `world-motion-reduced-expressive-easing`. A reduced expressive moment built on a productive reduced value is the defect [Profile and repair motion in the browser, “5. Detection rules”](../profile-a-frame.md#5-detection-rules) names, because the world's character goes with it.
-- Stagger intervals read `delay-stagger`: as read for a productive stagger, multiplied by `world-motion-expressive-scale` for an expressive one. That scale multiplication is the composition used by this example (the spring policy section named above); other shared role values are used as read after unit conversion.
+- Stagger intervals read `delay-stagger`: as read for a productive stagger, multiplied by `world-motion-expressive-scale` for an expressive one. Multiplying by that scale is this example’s own scheme, set out in the spring policy section named above; other shared role values are used as read, after unit conversion.
 - The multiplication by 1000 is a unit change, not a design value. An empty read is a token gap to report, never a place to type a number.
 - Helper names carry the unit (`tweenMs`); the [Build a page animation with Motion](../motion/guide.md) helpers carry seconds (`tweenSeconds`), so a helper copied between engines cannot pass the wrong unit silently.
 
@@ -70,7 +70,7 @@ export const springPreset = (el, prefix) => ({
 
 ## 3. Reduced motion through a scope
 
-The reduced state is one of the four presentation states an island renders, so it gets its own timeline, built with the same care as the full one: the same labels and order, with drawing and travel re-expressed as the finished geometry arriving by opacity, and order carried by the figure's own numbering or position. What each form is: [Design the reduced-motion alternative, “Translate, don't delete”](../reduced-motion.md#translate-dont-delete); its floor: [Make the browser task accessible](../../access/web.md). The code reads the motion preference and rebuilds on either change; the attribute and the `motion-preference` event are the project’s stylesheet and token guide.
+The reduced state is one of the four presentation states an island renders, so it gets its own timeline, built with the same care as the full one: the same labels and order, with drawing and travel re-expressed as the finished geometry arriving by opacity, and order carried by the figure's own numbering or position. [Design the reduced-motion alternative, “Translate, don't delete”](../reduced-motion.md#translate-dont-delete) says what each reduced form is, and [Make the browser task accessible](../../access/web.md) sets the minimum it must meet. The code reads the motion preference and rebuilds on either change; the project’s stylesheet and token guide defines the `data-motion` attribute and the `motion-preference` event.
 
 ```js
 const root = document.documentElement;

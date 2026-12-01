@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Diagnose a scroll effect or arrival
 
-Field practice for gating, writing and verifying anything that moves as the reader scrolls. Tips are the entry point, read at the decision they serve; each ends with a check to run in the browser or the source, and a **Read:** line to the reference that holds the rule. The gate lives in this skill's [Build a scroll-linked effect or one-time arrival](guide.md), the mechanisms in [Use browser scroll timelines and arrival observers](native-scroll.md) and [Keep an AOS reveal accessible and usable](aos.md); whether a moment may move at all is owned by [Design motion that helps people use the interface](../../animate.md) and [Choose a visual direction from the actual brief](../../art-direction.md). These tips never override them.
+Field practice for gating, writing and verifying anything that moves as the reader scrolls. Tips are the entry point, read at the decision they serve; each ends with a check to run in the browser or the source, and a **Read:** line to the reference that holds the rule. [Build a scroll-linked effect or one-time arrival](guide.md) decides whether a reveal goes in, and [Use browser scroll timelines and arrival observers](native-scroll.md) and [Keep an AOS reveal accessible and usable](aos.md) hold the mechanisms; [Design motion that helps people use the interface](../../animate.md) and [Choose a visual direction from the actual brief](../../art-direction.md) decide whether a moment may move at all. These tips never override them.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Field practice for gating, writing and verifying anything that moves as the read
 
 ### Mark the one region, not the page
 
-A reveal on every section is the same-entrance tell, and it makes a reading page perform. Follow the brief’s expressive range and mark the regions whose arrival helps the content with `data-reveal`. **Check:** in the rendered page, count the `data-reveal` regions; they are the few the plan named, never most sections. **Read:** [Build a scroll-linked effect or one-time arrival, “Before writing”](guide.md#before-writing); [Choose a visual direction from the actual brief](../../art-direction.md); [Inspect an interface in its rendered context](../../inspect.md).
+A reveal on every section gives every section the same entrance, and it makes a reading page perform. Follow the brief’s expressive range and mark the regions whose arrival helps the content with `data-reveal`. **Check:** in the rendered page, count the `data-reveal` regions; they are the few the plan named, never most sections. **Read:** [Build a scroll-linked effect or one-time arrival, “Before writing”](guide.md#before-writing); [Choose a visual direction from the actual brief](../../art-direction.md); [Inspect an interface in its rendered context](../../inspect.md).
 
 ### Prefer CSS for anything tied to scroll position
 
@@ -46,7 +46,7 @@ The `nearest` lookup only considers elements that affect the subject's position 
 
 ### Implement the selected arrival
 
-Use the reference and world to choose the carrier; the native example demonstrates depth but does not require blur. A selected translation or mask can be appropriate. Keep words and controls readable while decorative layers arrive. **Check:** frame review matches the intended choreography, preserves legibility and meets its budget. **Read:** [Use browser scroll timelines and arrival observers, “2. One-time arrival with Intersection Observer”](native-scroll.md#2-one-time-arrival-with-intersection-observer).
+Use the reference and world to choose the carrier: the native example shows depth but does not require blur, and a selected translation or mask can be appropriate. Keep words and controls readable while decorative layers arrive. **Check:** step through the frames; the arrival follows the intended choreography, the words stay legible and the frame cost stays within its budget. **Read:** [Use browser scroll timelines and arrival observers, “2. One-time arrival with Intersection Observer”](native-scroll.md#2-one-time-arrival-with-intersection-observer).
 
 ### Keep content there without scripts
 

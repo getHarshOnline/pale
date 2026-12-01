@@ -44,15 +44,7 @@ from stranding complete build trees in the system temporary directory. It uses
 only each source home's selected features; the root workspace's optional
 GraphBLAS backend remains outside this documentation gate.
 
-The vendored module and licence are hash-checked against `vendor.json`; that
-metadata also records the exact source-archive URL, SHA-256, and registry SRI.
-The Rust integration gate structurally parses ordinary and macro-owned doc
-attributes, enforcing one source owner per generated law without treating
-comments or string literals as evidence. Upgrades require an
-exact release-coordinate review, a complete generated-fragment byte diff, and
-regeneration of the repository SBOM and notices. This gate proves local
-source-level Rustdoc maintainability only; it is not crates.io, docs.rs, manual,
-publication, or release evidence.
+The vendored module and licence are hash-checked against `vendor.json`; that metadata also records the exact source-archive URL, SHA-256, and registry SRI. The Rust integration gate structurally parses ordinary and macro-owned doc attributes, enforcing one source owner per generated law and ignoring comments and string literals. Upgrades require an exact release-coordinate review, a complete generated-fragment byte diff, and regeneration of the repository SBOM and notices. This gate proves local source-level Rustdoc maintainability only; it is not crates.io, docs.rs, manual, publication or release evidence.
 
 The rendered-tree check requires every MathML root to match a governed fragment
 and every governed fragment to appear. Rustdoc may render the same owning item

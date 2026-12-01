@@ -10,7 +10,7 @@ see_also = [{ scope = "local", resource_id = "animate" }, { scope = "local", res
 
 Use this when making a claim about a page or browser journey. Open the actual route and compare the delivered result with the reference. Decide which findings concern the build, the task in use or the design. Check the affected states and the original failure.
 
-Follow the repair from observation to cause, change, affected consumers and verification. Locate each defect at the level that produces it: overall direction or identity, shared component or recipe, one page composition, or local polish. Change that source, follow its actual dependents and recheck the original failure and plausible regressions. Put the findings and checks in the existing review or reply. A skipped check remains unrun, and checking your own work does not supply independent review or the owner’s acceptance.
+Follow the repair from observation to cause, change, affected consumers and verification. Locate each defect at the level that produces it: overall direction or identity, shared component or recipe, one page composition, or local polish. Change that source, follow its actual dependents and recheck the original failure and plausible regressions. Put the findings and checks in the existing review or reply. Report a skipped check as unrun and your own check as self-review; independent review comes from another reviewer and acceptance from the owner.
 
 | If you are doing this | Read this |
 | --- | --- |

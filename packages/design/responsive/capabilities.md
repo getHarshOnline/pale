@@ -23,7 +23,7 @@ Remove the capability in the actual environment. A viewport change alone does no
 | Increased contrast | Inspect weak dividers, secondary text and focus. Strengthen the parts the user needs to distinguish. |
 | Forced colors | Let the system colors apply. Restore boundaries that depended on fills and check anything previously carried by a background image. |
 
-Where supported degraded conditions combine, verify the combined outcome rather than assuming independent passes compose. Choose combinations from actual risk and prior failures. Apply the project's [Design each presentation and check how it is reached](../system/presentations.md) when choosing the combinations. Check the behaviors the task uses.
+When the project supports several degraded conditions at once, test them together: passing each alone does not show that the combination works. Choose combinations from actual risk and prior failures. Use [Design each presentation and check how it is reached](../system/presentations.md) to choose the combinations for this project. Check the behaviors the task uses.
 
 A presentation state and a missing capability answer different questions. A designed dark or reduced-motion form still needs its script, graphics and font failure paths; calling it a fallback does not establish those paths. For a publication promising static reading, the no-script document keeps its content and destinations. For a feature requiring computation, show its working alternative or honest unavailable state. Test graphics that fail after first load as well as an initially blocked asset, and keep the same information available when a graphics context is lost.
 
@@ -31,9 +31,9 @@ A presentation state and a missing capability answer different questions. A desi
 
 Use representative real pages and all previously failing cases in the affected scope. Check meaningful intermediate sizes as well as named verification widths; verification widths are not necessarily design breakpoints. Observe navigation, focus, local scrolling, Back and form completion where affected. Compare fine pointer at a narrow width with touch at a wider one. Device emulation is useful but does not establish an actual keyboard, browser chrome, performance or assistive-technology result on the target device. Record those gaps separately.
 
-Return the corrected boundary, selected states and actual results. Keep unrun cases and owner decisions visible without creating a new universal matrix, fixture generator or wrapper. The project owns its layout system, supported platforms, acceptance criteria and tools.
+Return the corrected boundary, selected states and actual results. Say which cases you did not run and which decisions belong to the owner, and work with the project's own tools instead of creating a new universal matrix, fixture generator or wrapper. The project owns its layout system, supported platforms, acceptance criteria and tools.
 
-Use the owning project's required combinations of states, contexts, widths, zoom, input, orientation and capabilities. Include representative page families and previously failing cases within that scope. A pass with scripts disabled in light does not establish the dark reduced-motion result, and a no-script pass plus a forced-colors pass does not establish their combination. Record the device, browser, orientation and tested settings with the observation, distinguishing actual device work from emulation.
+Use the owning project's required combinations of states, contexts, widths, zoom, input, orientation and capabilities. Include representative page families and previously failing cases within that scope. As noted above, test combinations together: a no-script pass in light does not tell you how dark with reduced motion behaves, and separate no-script and forced-colors passes do not tell you how the two behave together. Record the device, browser, orientation and tested settings with the observation, distinguishing actual device work from emulation.
 
 ## Worked example
 

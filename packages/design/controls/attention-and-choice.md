@@ -8,9 +8,9 @@ exposure = "internal"
 
 # Help people choose without unnecessary effort
 
-Start with what the person is trying to do, the information needed at that moment and the application state that changes. Reduce simultaneous unrelated decisions and ambiguous signals before removing useful content. A dense view with clear grouping and one clear next step can be easier to use than a sparse view requiring recall, guessing or several concealed steps. Keep related values visible where they are used. Group by a meaningful relationship; reserve strong emphasis for the information or action that deserves attention. A fixed menu length or a remembered cognitive-capacity number is no substitute for observing the task.
+Start with what the person is trying to do, the information needed at that moment and the application state that changes. Reduce simultaneous unrelated decisions and ambiguous signals before removing useful content. A dense view with clear grouping and one clear next step can be easier to use than a sparse view requiring recall, guessing or several concealed steps. Keep related values visible where they are used. Group by a meaningful relationship; reserve strong emphasis for the information or action that deserves attention. A fixed menu length or a remembered figure for memory capacity is no substitute for observing the task.
 
-Preserve familiar behavior unless a demonstrated task benefit justifies a change. Navigation retains a real address, browser history, modifier activation and a new-context path. Actions use controls whose names explain their effect. Do not turn every result list into a combobox, every tool into a modal, or every site into a command interface. A local deterministic search needs no model. Where an assistant is optional, navigation and essential destinations remain usable without it; unavailable intelligence is an honest state of that tool.
+Preserve familiar behavior unless a demonstrated task benefit justifies a change. Navigation retains a real address, browser history, modifier activation and a new-context path. Actions use controls whose names explain their effect. Do not turn every result list into a combobox, every tool into a modal, or every site into a command interface. A local deterministic search needs no model. Where an assistant is optional, navigation and essential destinations remain usable without it, and when the assistant is unavailable the tool says so plainly.
 
 ## Choose how much to show
 
@@ -28,7 +28,7 @@ A distinctive item can attract attention among similar items (the Von Restorff e
 
 ## Choose an aid for the kind of attention it needs
 
-At rest, the page carries its whole reading task, a visible position and reachable entry points. A local aid can answer an inquiry beside an element without moving the reading line. A command surface changes attention only after a deliberate action and closes back to the reading context. Links retain their address, history, modifier activation and right-click menu across all three. A shortcut serves people who know it while visible controls serve the rest.
+When nothing is open, the page carries the whole reading task, shows the reader where they are and keeps its entry points within reach. A local aid can answer a question beside an element, and the text the reader is following stays where it is. A command surface changes attention only after a deliberate action and closes back to the reading context. Links keep the behavior described above, including the right-click menu, across all three. A shortcut serves people who know it while visible controls serve the rest.
 
 Reduce decisions by grouping comparable choices and making their consequences visible. Keep a remembered value in view when the next step depends on it. Put the label close to its control and make the available action clear through its actual shape and placement. Check the action after one use and after repeated use. A new user may need an explanation of an unfamiliar option, while a frequent user benefits from recognition and a stable route. Smaller visual groups and fewer exposed decisions solve different problems.
 

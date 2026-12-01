@@ -20,7 +20,7 @@ Use this page when an interface opens, moves, changes state, reveals part of a s
 | A field that evolves while someone can move its view | Separate clocks for the field and the view | [Choose what advances the motion](animate/time-models.md) |
 | A progress indicator | The work it reports | [Keep repeated and pending responses useful, “4. Loading and pending”](animate/frequency-and-pending.md#4-loading-and-pending) |
 
-At the same scroll position, a scrubbed sequence should settle on the same picture from either direction. A film plays its edit and offers play, pause and seek. A drawer follows the latest input and settles at the state the person asked for. Keep the product state in the component or application that owns it. The animation draws the change. Focus, typing and navigation can work on the first frame.
+At the same scroll position, a scrubbed sequence should settle on the same picture from either direction. A film plays its edit and offers play, pause and seek. A drawer follows the latest input and settles at the state the person asked for. Keep the product state in the component or application that owns it. The animation draws the change, so focus, typing and navigation can work from the first frame.
 
 ## Choose the treatment
 

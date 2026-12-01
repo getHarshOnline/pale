@@ -18,7 +18,7 @@ Use this before resizing, re-encoding, repacking or converting an input for a co
 
 Retain the original under its owner's retention and access rules. Give the transformed copy its own identity and connect it to the original, tool version and effective settings. Check the emitted bytes, media type, dimensions or structure, and which copy the consumer actually receives. Test the qualities the task depends on with representative pairs: smaller bytes, successful decoding or a matching filename alone cannot establish preserved text, fine detail or page meaning.
 
-When integrity depends on original bytes, keep them intact and use a transformed copy only through a separately permitted route. A marker scan can conservatively bypass conversion. State what it scans and what remains uncertain: no marker found leaves signature validity, intact signed bytes and permission to rewrite unestablished. Use the owner's actual signature verifier for those checks.
+When integrity depends on original bytes, keep them intact and use a transformed copy only through a separately permitted route. A scan for signature markers can send a file past conversion untouched, erring towards keeping the original. Say what the scan looks for and what it leaves unknown: finding no marker does not show whether a signature is valid, whether the signed bytes are intact or whether you may rewrite the file. Use the owner's actual signature verifier for those checks.
 
 ## Limit optional work and keep fallback safe
 

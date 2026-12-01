@@ -9,13 +9,15 @@ outputs = ["In the review reply: source coverage, record identities and permissi
 
 # Check snapshot coverage, removals and activation
 
+Use this when a store takes a snapshot of a source and replaces what its readers see. Check three things: that the snapshot covers what the source held, that every removal was permitted, and that readers see the previous generation or the new one whole.
+
 ## Establish what the source actually covered
 
-Identify the source owner, namespace, permitted visibility, record identities, generation, predecessor and manifest. Compare declared coverage with the source query and captured results. Fully transferring a partial view does not make it complete. Missing pages, changed permissions or filters and source outages can hide records that still exist. Ordered changes and complete record sets need different handling.
+Identify the producer, receiving store, contract and ownership scope. Then identify the source owner, namespace, permitted visibility, record identities and manifest, along with which generation of the snapshot this is and which predecessor it replaces. Compare declared coverage with the source query and captured results. Fully transferring a partial view does not make it complete. Missing pages, changed permissions or filters and source outages can hide records that still exist. Ordered changes and complete record sets need different handling.
 
 ## Verify freshness at the consumer
 
-State required coverage and freshness for each scope, partition and consumer task. Distinguish the latest business event, the source position acquisition actually covered, completion time of each stage and the input revision currently readable by the consumer. An old event may be the latest record in a fully covered quiet period. A recent event can appear while earlier coverage is missing. A successful stage or callback proves only its own work.
+State required coverage and freshness for each scope, partition and consumer task. Keep four things apart: the latest business event, the source position the acquisition actually reached, when each stage finished and the input revision the consumer can read now. An old event may be the latest record in a fully covered quiet period. A recent event can appear while earlier coverage is missing. A successful stage or callback proves only its own work.
 
 Trace scope and source position through extraction, copying, transformation and serving. Associate checkpoints with specific upstream and output versions. Inspect the revision consumers can see and its validity period. The highest partition checkpoint does not establish freshness for lagging partitions. A no-change result supports freshness only if acquisition established its window and scope. Keep missing, incomplete, stale and unknown observations distinct from a verified empty result.
 
@@ -33,7 +35,7 @@ Stage the candidate without exposing it. Check the expected predecessor and perm
 
 Test omission with retention, explicit removal and policy-derived removal separately. Challenge inferred removal with incomplete capture, narrowed visibility, stale permission, insufficient grace, reappearance, altered evidence and competing candidates for one predecessor. Keep these cases in the import tests and report observed state and unresolved removals in the review. The owning systems define comparison, trust and transaction rules and supply their own records of received and applied data.
 
-Identify the producer, receiving store and contract as well as ownership scope and source generation. In the review reply, distinguish cases the responsible systems exercised from requirements still untested. Report replacements, unresolved removals and recovery gaps. Replacing a derived cache and changing an owner’s original record are different actions; accepting one does not approve the other.
+In the review reply, separate the cases the responsible systems tested from the requirements still untested, and report replacements, unresolved removals and recovery gaps. As under removal above, replacing a derived cache and changing an owner’s original record each need their own approval.
 
 ## Before handing off
 

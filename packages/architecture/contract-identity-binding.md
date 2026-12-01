@@ -1,6 +1,6 @@
 # Check identity and permissions across a binding
 
-Follow the [identity and permissions check](contracts/identity-and-binding.md#check-identity-and-authority-across-a-binding).
+Follow the [identity and permissions check](contracts/identity-and-binding.md#check-identity-and-permissions-across-a-binding).
 
 ## Before handing off
 

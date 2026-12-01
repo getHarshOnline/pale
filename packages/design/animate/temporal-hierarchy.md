@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Show what happens first
 
-Time is a hierarchy axis. Order can express cause, comparison, anticipation or a shift of attention. The intended relationship decides the choreography. For interface feedback, durations are the productive roles in [Give control motion a clear job](productive-motion.md); what may move at a peak is [Give expressive motion a purpose](expressive-motion.md).
+Time carries hierarchy: the order in which things appear tells the reader what matters and how things relate. Order can express cause, comparison, anticipation or a shift of attention. The relationship you intend decides the choreography. Interface feedback takes its durations from the productive roles in [Give control motion a clear job](productive-motion.md), and [Give expressive motion a purpose](expressive-motion.md) says what may move at a peak.
 
 ## Contents
 
@@ -36,14 +36,14 @@ This worked example follows a reader through a publication with previews, a comm
 | Scrolling through a cinematic sequence | The idea arrives beat by beat at the reader's own pace, and holds when the reader stops ([Compose a sequence people can follow](../films.md)) | Expressive, driven by position |
 | Scrolling on or dismissing | Everything settles back to reading | Productive exit, shorter than entry |
 
-Use this example for the capabilities the page actually has. Avoid unrelated changes competing for attention and make each return to reading clear. A deliberate ambient treatment may advance on its own clock; a control answers the user. A project that assigns numeric strength levels should apply its own range here, rather than treating this example as a universal gate. [Give expressive motion a purpose, “Opportunity sweep”](expressive-motion.md#opportunity-sweep) helps find useful opportunities without inventing missing steps in the visit.
+Use this example for the capabilities the page actually has. Avoid unrelated changes competing for attention and make each return to reading clear. A deliberate ambient treatment may advance on its own clock; a control answers the user. A project that assigns numeric strength levels should apply its own range here, rather than treating this example as a universal gate. [Give expressive motion a purpose, “Opportunity sweep”](expressive-motion.md#opportunity-sweep) helps you find useful opportunities among the steps the visit already has.
 
 ## Order encodes causality
 
 When motion claims causality, its order must support that claim. These rules guide interface feedback; other temporal forms use [Compose a sequence people can follow](../films.md).
 
 - **Cause before effect.** The trigger responds first (press, highlight), then the thing it opens or changes. Detect an effect that starts before its trigger visibly responds.
-- **Container and content stay related.** Establish where content belongs as it arrives. Clipping, masking and stagger may overlap its container's transformation; unintended escape or competition is the defect, not simultaneous movement itself.
+- **Container and content stay related.** Establish where content belongs as it arrives. Clipping, masking and stagger may overlap its container's transformation; the defect is content that escapes its container unintentionally or competes with it.
 - **Subject before context.** When two things change together, the one the user acted on leads; secondary adjustments follow.
 - **Replacement preserves focus.** Coordinate departure and arrival so the old and new views do not compete. A shared element may persist and transform while its contents change.
 
@@ -58,7 +58,7 @@ When motion claims causality, its order must support that claim. These rules gui
 This asymmetry belongs to productive control entry and dismissal. A film's exit or reverse move can take a different duration when its editorial purpose calls for it.
 
 - A dismissal usually takes less time than an entrance because the user has already decided to leave. Use the project’s exit role and explain an intentional exception in the component specification.
-- Keep the system’s chosen entry and exit curves. One system uses the same decelerating curve with different durations; another uses an accepted asymmetric pair. Inspect responsiveness and continuity rather than imposing a curve vocabulary. [Keep repeated and pending responses useful, “5. Open questions”](frequency-and-pending.md#5-open-questions) belong with the system owner.
+- Keep the system’s chosen entry and exit curves. One system uses the same decelerating curve with different durations; another uses an accepted asymmetric pair. Inspect responsiveness and continuity rather than imposing a curve vocabulary. The open questions in [Keep repeated and pending responses useful, “5. Open questions”](frequency-and-pending.md#5-open-questions) belong with the system owner.
 - Dismissal returns control to the caller at the start of the exit, not after the presentation finishes.
 
 ## Cascades
@@ -81,7 +81,7 @@ This asymmetry belongs to productive control entry and dismissal. A film's exit 
 
 ## Check the sequence in use
 
-Watch only the order of events and check that it makes cause and effect clear. Dismiss the surface and confirm that control returns promptly; justify any unusual timing by its purpose. Remove cascades where order carries no meaning. Walk the ladder from rest to command and back: each level should appear only when caused, and the page should settle back to reading. Judge each sequence in a running prototype and put the result in its existing review.
+Watch only the order of events and check that it makes cause and effect clear. Dismiss the surface and confirm that control returns promptly; justify any unusual timing by its purpose. Remove cascades where order carries no meaning. Walk the moments in the table from rest to the command surface and back: each should appear only when something causes it, and the page should settle back to reading. Judge each sequence in a running prototype and put the result in its existing review.
 
 ## Sources
 

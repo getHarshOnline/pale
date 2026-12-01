@@ -10,6 +10,8 @@ outputs = ["In the review reply: copies covered and separately observed access d
 
 # Check deletion and its dependent copies
 
+Check that a deletion reaches the copies, dependent views and backups it covers, and that nothing brings the removed data back.
+
 ## Bind the governed closure
 
 Identify the target and source revision, the owner's decision, retention rules, holds and copies each owner controls. Trace every route that can reconstruct or identify the target, return it or use it to influence a result. Include durable history, replicas, journals, indexes, caches, learned features, managed artifacts, exports, outcome records, backups and encryption keys where relevant. Distinguish outside references and confirmations needed from other copy holders. Missing import records, failed fetches and routine eviction do not permit deletion of an owner's original record.
@@ -18,7 +20,7 @@ Identify the target and source revision, the owner's decision, retention rules, 
 
 Check immediate denial of access, invalidation of derived state, actual payload deletion, restricted residual retention and outside-holder confirmation separately. Tie the rule preventing further use to the relevant source or permission generation. Test stale readers, in-flight exports, queued work, retries and rebuilds, while confirming unrelated records and scopes still work. An invalidated cache may retain bytes under its own rules. Deleting one copy does not prove another is gone.
 
-Inspect surviving metadata for what it can reconstruct or identify. A tombstone may preserve the permitted minimum history without the payload; a digest of predictable input can still disclose it. For cryptographic erasure, account for every usable key copy and plaintext residue, then check that recovery cannot restore either. State physical and provider limits on what was observed. If removing inputs makes replay impossible, say so.
+Inspect surviving metadata for what it can reconstruct or identify. A tombstone may preserve the permitted minimum history without the payload, and a hash of predictable input can still reveal the payload. For cryptographic erasure, account for every usable key copy and plaintext residue, then check that recovery cannot restore either. State physical and provider limits on what was observed. If removing inputs makes replay impossible, say so.
 
 ## Rehearse partial failure and recovery
 

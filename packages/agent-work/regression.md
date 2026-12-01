@@ -24,7 +24,7 @@ Avoid freezing incidental wording, internal reasoning, timestamps or provider no
 
 Reproduce the failure before changing the implementation when safe and possible. Reduce the fixture while keeping what causes the failure. Include negative and adversarial cases for plausible misuse; keep secrets and personal data out of fixtures. For judgment evaluations, version the case, rubric, scorer, threshold and rules for ties or uncertainty. The producing agent's self-review can suggest a defect; it cannot supply an independent check.
 
-Run the focused regression first, then the repository checks required by the parts affected. Distinguish flaky tests, environment dependence and model or version sensitivity from a product failure. Passing with one model or prompt supports only the route exercised unless other evidence establishes the broader claim.
+Run the focused regression first, then the repository checks required by the parts affected. Distinguish flaky tests, environment dependence and model or version sensitivity from a product failure. A pass with one model or prompt covers only the route you ran; a broader claim needs its own evidence.
 
 In the review or reply, state what the regression checks, where its fixture came from, the expected result or rubric, what ran, observed variability, coverage and remaining risk. Hold the check when reproducing the failure would be unsafe, the expected result would decide an unapproved product question, evaluation lacks needed independence, private evidence cannot be sanitised, or the test would be more brittle than the behaviour it protects.
 
@@ -35,5 +35,5 @@ A review agent used a generated summary where the request required reading the s
 ## Before handing off
 
 - [ ] Are the required behaviour and acceptable variation clear?
-- [ ] Have state changes and tool actions been exercised through the relevant turns?
+- [ ] Have state changes and tool actions been tested through the relevant turns?
 - [ ] Are behaviour, cost and latency judged against their own thresholds?

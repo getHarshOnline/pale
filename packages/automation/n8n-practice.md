@@ -18,7 +18,7 @@ A JavaScript check requires a string body on every selected Code node. An omitte
 
 Prepare the formatted bodies and lint the whole batch before replacing any workflow body. If formatting or linting fails, keep the original workflow intact for diagnosis and retry. Findings must retain the workflow and node names and line numbers within the Code body. The adapter that talks to n8n writes the accepted export and checks the imported and active revisions separately.
 
-Use the selected export-comparison operation to compare retained artifacts mechanically. If its provider is blocked, that comparison remains open.
+Compare the retained exports mechanically with the selected export-comparison operation. If its provider is blocked, that comparison is unresolved.
 
 ## Worked example
 

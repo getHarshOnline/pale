@@ -11,7 +11,7 @@ exposure = "internal"
 
 ## 1. Which values come from tokens
 
-Read shared interface timing and expressive character from the project’s design tokens. The names in this table illustrate one token scheme. Authored scene actions retain their specified temporal treatment, including when delivered inside a page ([Compose and check a live visual region](../figures.md)). Classify the value's role before requiring a token. Scene timing does not redefine a productive control role.
+Read shared interface timing and expressive character from the project’s design tokens. The names in this table illustrate one token scheme. An authored scene keeps its specified temporal treatment, even when it is delivered inside a page ([Compose and check a live visual region](../figures.md)). Decide whether a value belongs to a shared role or to a scene before you require a token; a scene's timing leaves the productive control roles as they are.
 
 | Token group | Carries | Used by |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Read shared interface timing and expressive character from the project’s desig
 | `world.motion.decay` | How state-bearing light lets go | Emission decay (see [Choose what material and light communicate](../surfaces.md)) |
 | `motion.reduced.<role>` and `motion.reduced.easing`; `world.motion.reduced.expressive-scale`, `world.motion.reduced.expressive-easing`, `world.motion.reduced.decay` | Each role's reduced form and the one reduced curve; each world's expressive character and decay without travel | Every role and every expressive moment in the reduced state |
 
-In this example, shared controls keep their learned timing across identities while expressive moments use each world’s character. Follow the actual project’s roles; avoid changing a shared control’s response merely to make one page feel different.
+In this example, shared controls keep their learned timing across identities while expressive moments use each world’s character. Follow the project’s own roles, and avoid changing a shared control’s response just to make one page feel different.
 
 ## 2. How islands take their values and the spring policy
 
@@ -40,7 +40,7 @@ Use the project’s token output and spring policy. The CSS-based example below 
 | A Motion island | Springs animated from the token parameters `visual-duration` and `bounce` |
 | An anime.js island | The token-emitted `linear()` easing string or the token cubic-béziers; never its own spring |
 
-Motion’s duration-based spring in the pinned source below discards initial velocity. A released gesture that must keep momentum therefore needs a supported physics model and shared parameters for that task. If the project has not defined them, put that choice with the system owner; do not silently substitute a no-momentum settle or copy arbitrary stiffness, damping and mass from a demo. Another project may deliberately define physics-based springs. Verify its release in the rendered component for both position and velocity continuity.
+Motion’s duration-based spring in the pinned source below discards initial velocity. A released gesture that must keep momentum therefore needs a supported physics model and shared parameters for that task. If the project has not defined them, put that choice with the system owner; do not silently substitute a no-momentum settle or copy arbitrary stiffness, damping and mass from a demo. Where a project deliberately defines physics-based springs, check the release in the rendered component for continuity of both position and velocity.
 
 Check for accidental library defaults and values that bypass the project’s chosen policy. A sampled easing can reproduce a predetermined spring curve, but it cannot inherit an arbitrary release velocity by itself. Keep the implementation in the component and the observed result in its maintained test or existing review.
 

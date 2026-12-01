@@ -41,13 +41,13 @@ A brief carries the original request, material corrections, existing approvals, 
 
 When a named specialist or separate reviewer is required, inspect the host's dispatch tool and role mapping. Confirm that the intended worker started with the brief; an accepted request or registered role only shows that dispatch was requested. Put a failed start or substitution in the task's existing handoff or reply, so the integrator knows which work is still missing.
 
-Use a generic reviewer only when substitution is permitted and the host can start a separate worker with the same input version, criteria and permissions. Check any required independence from the actual review conditions. If that cannot be done, name the missing capability and leave that review unfinished while other authorised work continues.
+Use a generic reviewer only when substitution is permitted and the host can start a separate worker with the same input version, criteria and permissions. Where the review must be independent, judge that from the conditions the reviewer actually works under. If that cannot be done, name the missing capability and leave that review unfinished while other authorised work continues.
 
 ## Join the results once
 
 First check that each result used the agreed sources and version and stayed within its write scope. Then assess its substance against the task's completion criteria. Reject stale or widened work, preserve useful dissent, resolve conflicts explicitly and check the combined result. Separate local passes do not check how their changes work together.
 
-Return the useful result, its supporting evidence, unresolved disagreements and the next handoff where the task already lives. Use a graph only when it makes the dependencies easier to understand. Stop or serialize the affected branch when permissions are unclear, writes overlap, inputs change, a result cannot be checked, no integrator exists or coordination costs more than it saves. Continue independent work.
+Return the useful result, its supporting evidence, unresolved disagreements and the next handoff where the task already lives. Use a graph only when it makes the dependencies easier to understand. Stop the affected part of the work, or have its workers take turns, when permissions are unclear, writes overlap, inputs change, a result cannot be checked, no integrator exists or coordination costs more than it saves. Continue independent work.
 
 ## Before handing off
 

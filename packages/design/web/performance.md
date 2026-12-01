@@ -15,7 +15,7 @@ Use the emitted page and affected journey. Identify the actual largest paint and
 
 For an interaction, distinguish input delay, handler work and presentation delay. Apply immediate feedback, then yield or split nonessential work with the native scheduler when appropriate. A pressed style cannot repair a blocked main thread. Look for forced synchronous layout and broad per-frame style invalidation. Measure actual properties and area; transform or opacity alone does not guarantee cheap execution. Use [Design motion that helps people use the interface](../animate.md) for its timing and lifecycle.
 
-Record device, viewport, relevant network/CPU conditions and the actual metric or trace. Lab diagnosis and field distributions establish different things. Use current [Core Web Vitals definitions](https://web.dev/articles/vitals) and applicable thresholds. Do not call every late animation frame an observed dropped frame or a lab proxy field INP. Missing field data does not imply no defect, and a score is not a creative verdict. Recheck the original symptom and affected consumers proportionately. Record the previous symptom, what the trace shows and whether the reader can act sooner. Operation, visual judgment and acceptance stay distinct.
+Record device, viewport, relevant network/CPU conditions and the actual metric or trace. Lab diagnosis and field distributions establish different things. Use current [Core Web Vitals definitions](https://web.dev/articles/vitals) and applicable thresholds. Do not report every late animation frame as an observed dropped frame, or a lab proxy as field INP. A defect can exist where no field data was collected, and a score is not a creative verdict. Recheck the original symptom and affected consumers proportionately. Record the previous symptom, what the trace shows and whether the reader can act sooner. Operation, visual judgment and acceptance stay distinct.
 
 ## Make the moving image pay for itself in the actual page
 
@@ -31,7 +31,7 @@ Keep a bounded working set: decode the current beat, prepare the next before it 
 
 Budget the decoded and drawn pixels. An RGBA8 frame's base storage is width × height × 4 bytes before additional buffers, formats or mipmaps; compressed bytes do not describe residency. Size the drawing buffer to the region times a measured, capped pixel ratio, not to the entire screen by default. [Spend rendering work where the reader can see it](../figures/debug-the-drawing-layer.md) covers the fuller resource accounting. Let a passive scroll listener record position and a frame loop draw the required frame; stop when it already matches, suspend offscreen or hidden work, and release resources that are no longer needed.
 
-Record bytes per beat, peak resident frames and estimated memory, frame cost during rapid scrubbing and any boundary stall on the relevant phone and desktop. Keep untouched measurements marked not run. A corrective reduction in quality still has to preserve the approved artwork, transitions and reading holds.
+Record bytes per beat, peak resident frames and estimated memory, frame cost during rapid scrubbing and any boundary stall on the relevant phone and desktop. Mark any of these you did not measure as not run. If you lower quality to fix the cost, keep the approved artwork, transitions and reading holds.
 
 ## Worked example
 

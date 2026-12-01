@@ -1,6 +1,6 @@
 # Pale Packages
 
-An agent often starts a session without the method its work needs. Pale Packages hold working methods that several projects can use, as a library whose versions a workspace pins by release content. A workspace selects the methods its people and agents need. Today people and agents open the pages directly; handing an agent the method for the duty it is doing, through the compiled profile its hooks and MCP server read, is the problem in front. Start with the project that owns the work. Find its instructions, files, tools and criteria for a good result. Then open the family below that helps with the decision in front of you.
+An agent often starts a session without the method its work needs. Pale Packages hold working methods that several projects can use. They work as a library: a workspace pins each Package to an exact release, and a release is identified by its content. A workspace selects the methods its people and agents need. Today people and agents open the pages directly. The problem in front is handing an agent the method for the duty it is doing, through the compiled profile its hooks and MCP server read. Start with the project that owns the work. Find its instructions, files, tools and criteria for a good result. Then open the family below that helps with the decision in front of you.
 
 | If you need to… | Start here |
 | --- | --- |

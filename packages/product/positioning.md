@@ -23,7 +23,7 @@ Build the message in an order that works across channels: the main outcome, how 
 
 ## Return the copy with its support and open questions
 
-Check the draft against its sources, brand voice, audience understanding, privacy, applicable rules and the current page or channel where it will appear. Cite the source or observation behind each material recommendation. Return the positioning, message order, copy variants, support for each claim, assumptions and any tests or owner decisions still needed. Give the owner a diagnosis, strategy or proposed artifact they can act on; if the evidence does not support a message, explain which claim is still missing it. Publishing, targeting an audience, spending, contacting people, changing configuration or accounts and taking other actions require the owner’s permission through the tool that performs them.
+Check the draft against its sources, brand voice, audience understanding, privacy, applicable rules and the current page or channel where it will appear. Cite the source or observation behind each material recommendation. Return the positioning, message order, copy variants, support for each claim, assumptions and any tests or owner decisions still needed, as a diagnosis, strategy or proposed artifact the owner can act on. Where the evidence does not support a message, say which claim is still missing it. Publishing, targeting an audience, spending, contacting people, changing configuration or accounts and taking other actions require the owner’s permission through the tool that performs them.
 
 ## Before handing off
 

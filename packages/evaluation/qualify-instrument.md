@@ -4,7 +4,7 @@ Name the decision the result could change, the evidence available for it, and th
 
 Run the project's method in its approved comparison environment when available. Confirm that a control reaches the check intended to reject it: an earlier unrelated failure does not demonstrate that check. Report assigned and scored case counts separately. Keep cases used to tune the rubric out of the holdout set. Changes to cases or method require a new comparison, and changes to any fixed input require a new result.
 
-Return whether the method is qualified, qualified with limits or unqualified, with the control observations and remaining limits. A qualified method can support later comparisons within that scope. It does not decide release or policy.
+Return whether the method is qualified, qualified with limits or unqualified, with the control observations and remaining limits. A qualified method can support later comparisons within that scope; release and policy are separate decisions.
 
 ## Test an independent checker for a generated candidate
 
@@ -18,4 +18,4 @@ For authorised execution, test the disposable runner before running the candidat
 
 - [ ] Run the scorer on cases it should separate.
 - [ ] Check controls, disagreements and relevant thresholds.
-- [ ] Report which claim the instrument can support.
+- [ ] Report which claim the method can support.

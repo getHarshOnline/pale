@@ -15,7 +15,7 @@ role_uses = [{ scope = "local", resource_id = "go" }]
 
 # Write Go with clear interfaces and cancellation
 
-Apply the common coding method and the repository's Go formatting, import and checking rules. Prefer plain control flow, useful zero values and composition. Give packages clear responsibilities and keep their dependencies free of cycles.
+Apply [Change code so it fits](change.md) and the repository's Go formatting, import and checking rules. Prefer plain control flow, useful zero values and composition. Give packages clear responsibilities and keep their dependencies free of cycles.
 
 ## Design for the caller
 

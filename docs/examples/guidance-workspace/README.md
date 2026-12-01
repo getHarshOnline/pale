@@ -14,7 +14,7 @@ For copying the starter, setting machine paths, inspecting guidance and applying
 | `distribution.lock.toml` | Package content identities produced by `distribution-info --lockfile` for the actual distribution |
 | `resolution.lock.toml` and `universe.lock.toml` | Workspace resolution and universe identities |
 
-The distribution lock is created after copying the example; it is not supplied as a universal pin. Review it when the distribution changes. Project facts, commands, credentials and acceptance criteria stay with the repository and its tools.
+The example ships no `distribution.lock.toml`, because the lock pins your actual distribution: create it after copying the example. Review it when the distribution changes. Project facts, commands, credentials and acceptance criteria stay with the repository and its tools.
 
 Both hosts use the target's `AGENTS.md`, preserving local text and each other's marked contributions. Skills and references use each host's native paths. Pale does not create `CLAUDE.md`; see [Load the shared entry in Claude Code](#load-the-shared-entry-in-claude-code) for how Claude Code reads the shared file.
 
@@ -22,7 +22,7 @@ Both hosts use the target's `AGENTS.md`, preserving local text and each other's 
 
 The [Rust SDK](../../../sdk/rust/README.md#project-package-guidance-before-runtime-activation) compiles the effective profile and renders a repository/host projection. Its native source-guidance methods additionally plan against real file baselines, remember a displayed proposal, apply that exact review and reconcile interrupted writes. The [CLI](../../../interfaces/cli/README.md#review-and-install-package-guidance-before-activation) exposes those operations with a readable text diff and a digest-free apply.
 
-Inspection does not write guidance. A plan does not authorize a write. Applying the reviewed plan confirms its files, while the coding host's use of that guidance needs an actual task in that host. A source-guidance result cannot be passed to runtime `apply`.
+Inspection only reads and a plan only proposes; files are written when you apply the reviewed plan, which confirms them. To see the coding host use that guidance, run an actual task in that host. A source-guidance result cannot be passed to runtime `apply`.
 
 ## Load the shared entry in Claude Code
 

@@ -2,7 +2,7 @@
 
 Use these checks when changing names, locations, pinned contract versions or identity bindings. Keep durable cases with the consuming system's tests. In the review reply, identify the versions and actors checked, observed results and permissions or behaviours still unproved.
 
-## Check identity and authority across a binding
+## Check identity and permissions across a binding
 
 Identify what authenticated, the identity the external system proved and the local actor record used by the request. A role and its occupant, provider account and local principal, or instance and active deployment are different things. A label, shared process, machine or valid signature does not establish a local assignment or permission.
 
@@ -18,7 +18,7 @@ Identify the canonical ID and its owner's namespace separately from labels, file
 
 Test in the destination's namespace. Choose distinct inputs that could collide after separator folding, case or Unicode normalisation, escaping or shortening. Test each alone, then together. Require distinct destinations or refusal before a conflicting write. Inspect lookup and stored results to confirm the intended record. After a location changes, test the promised historical reading route and collision handling with existing records. The owners determine compatibility periods, permissions and destination mechanics.
 
-## Check an owner contract pin before integration
+## Check the contract version before integration
 
 Identify the publishing owner, immutable manifest and schema versions and digests. Use the manifest to verify membership, ownership, transitive references and required publication fixtures. A field sketch or locally generated replacement cannot substitute for a publication the owner has not supplied.
 
@@ -26,13 +26,13 @@ For each consuming task, select the schema subset and every transitive definitio
 
 Test resolution and validation in a clean environment with the service absent. Include a wrong owner, altered bytes and missing or substituted transitive definitions. Report the pinned version and conformance results separately from deployment readiness, authentication, live execution and effects. Those later claims need observations from their responsible systems.
 
-### Prove the selected profile without a deferred branch
+### Test the selected profile with deferred branches absent
 
 For a staged release, identify the published profile, entry points and included and excluded branches. A field optional within this profile differs from a field belonging only to another profile. Excluded behaviour must not enter through a shared envelope, default, optional field or legacy ID. Its permissions, publication and validation remain separate requirements.
 
 Run the selected path with deferred schemas, bindings and services absent. Test a valid selected record, a complete sibling record, a selected record with one sibling-only field and a partial or mixed binding. Keep each negative input valid until the intended rejection point. Recompute fixture signatures or hashes so an integrity failure cannot masquerade as profile rejection. When the producer can emit the selected record, inspect its actual bytes as well as the consumer's decision.
 
-Observe request acceptance, saved state and diagnostic or scoring output separately where provided. A refused branch must contribute no branch-specific state or result evidence. Passing the selected path leaves the deferred branch untested. The owners define record families, exclusions, permitted diagnostics and later publication requirements.
+Observe request acceptance, saved state and diagnostic or scoring output separately where provided. A refused branch must leave no branch-specific state or results. Passing the selected path leaves the deferred branch untested. The owners define record families, exclusions, permitted diagnostics and later publication requirements.
 
 ## Separate terminology from compatibility identifiers
 

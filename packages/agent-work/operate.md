@@ -10,7 +10,7 @@ An agent running over time needs ordinary production controls, plus controls for
 
 ## Establish what runs and who is responsible
 
-In the operating plan, identify the objective, artifact revision, model and configuration, allowed capabilities, data classification, effect limits, owners, service expectations and what can be rolled back together. Keep the Package's guidance, executable release and changing environment distinct. The operator must be able to identify what is running and whose permission it uses.
+In the operating plan, identify what runs: the objective, the artifact revision, the model and configuration, and what can be rolled back together. Identify what it may do: the allowed capabilities, data classification and effect limits. Then identify the owners and the service expectations. Keep the Package's guidance, executable release and changing environment distinct. The operator must be able to identify what is running and whose permission it uses.
 
 Grant only the capabilities and data access needed for the task. Supply secrets at execution time for the smallest necessary purpose; keep them out of prompts, logs and artifacts. Limit time, attempts, spending, rate, concurrency, output volume and stored state. External or hard-to-reverse effects need stronger evidence, safe retry or compensation, and a way to intervene.
 

@@ -6,7 +6,7 @@ A temporary workflow coordinates repeated steps within one objective. Use one wh
 
 Compare four options: perform the steps directly, use an existing Package or system procedure, create a temporary workflow for this task, or propose a shared reusable method. A temporary workflow earns its place when the sequence repeats, inputs can follow a consistent form, outputs can be checked, and the workflow is easier to understand and retire than repeated manual coordination.
 
-Before using it, define the objective, accepted inputs, output format, step order, things it may change, effect limits, verification, failure behaviour, budgets, handoff and completion condition. Distinguish deterministic mechanics from steps needing expert judgment. Keep that judgment in its owning Package guidance; the workflow chooses and orders the relevant methods.
+Before using it, define what the workflow does: the objective, accepted inputs, output format and step order. Define what it may touch: the things it may change, effect limits and budgets. Then define how it is checked and how it ends: verification, failure behaviour, handoff and completion condition. Distinguish deterministic mechanics from steps needing expert judgment. Keep that judgment in its owning Package guidance; the workflow chooses and orders the relevant methods.
 
 ## Run within the task's permissions
 

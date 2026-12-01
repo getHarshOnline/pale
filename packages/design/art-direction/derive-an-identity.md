@@ -15,7 +15,7 @@ Read the accepted board, audience task, page types and sibling identities togeth
 
 Name the main contrast and any supporting ones. A hard line inside a softly reflected surface can separate measurement from material. Write how the treatment behaves before naming values. A shared role can be deliberately neutral. Test the combination instead of counting how many roles differ from the neighboring identity.
 
-Separate identity from its [expressive range](expressive-scale.md). A restrained reference page and an expansive introduction can carry the same identity at different intensities. State the required presence and permitted ceiling for each task. Two identities may share a range; the range does not tell them apart. Tie each recurring choice to the organizing idea or a controlled contrast, including why a dimension is deliberately neutral.
+Separate identity from its [expressive range](expressive-scale.md). A restrained reference page and an expansive introduction can carry the same identity at different intensities. For each task, state the floor the identity must show at rest and the ceiling its expression may rise to. Two identities may share a range; the range does not tell them apart. Tie each recurring choice to the organizing idea or a controlled contrast, including why a dimension is deliberately neutral.
 
 | What can give a work character | Where to look for it |
 | --- | --- |
@@ -31,7 +31,7 @@ Keep shared focus, keyboard, hit areas, reading measure and semantics usable. Se
 
 For each behavioral choice, describe the action before setting its parameters: how a field settles, how figures interrupt a reading sequence, which image information a crop protects, or how the reduced presentation communicates the same state. Find the existing recipe that does that job. A pattern name selects a recipe; its dimensions and timing still need real consumers. Reuse a suitable recipe across identities. If none fits, extend the owning vocabulary with its meaning and implementation together.
 
-Keep the project brief's reasons and token references separate from the values maintained by the token system. Generate a joint comparison from those values when the project needs one; do not maintain a second handwritten matrix. A claim such as “the narrowest reading measure” belongs to a current comparison, since adding a sibling can invalidate it. The owner's statement about character or permitted ambiguity is a different kind of claim and stays with the brief.
+Keep the project brief's reasons and token references separate from the values maintained by the token system. Generate a joint comparison from those values when the project needs one; do not maintain a second handwritten matrix. A comparative claim such as “the narrowest reading measure” belongs in a current comparison, because adding a sibling identity can make it false. The owner's account of the identity's character, or of what may stay ambiguous, stays in the brief.
 
 Trace one choice all the way from its declared role through selection or resolution, generated styles, a component and the rendered page. A token called “grain” proves little if every component still paints a flat background. Check all the supported preference combinations and their actual entry paths. Deliberate inheritance is valid; a missing consumer or an override that erases the intended treatment is a defect. Inspect repeated page-level literals for a choice that belongs in the shared identity recipe.
 

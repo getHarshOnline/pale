@@ -8,13 +8,13 @@ exposure = "internal"
 
 # Check standalone and integrated operation
 
-Keep repeatable cases in the relevant integration tests. In the release review, report each profile, version pair, observed outcome and remaining permission or adoption decision separately.
+Use this to check each claimed operating profile, standalone from a clean installation and integrated through a permitted provider binding. Keep repeatable cases in the relevant integration tests. In the release review, report each profile, version pair, observed outcome and remaining permission or adoption decision separately.
 
 ## Check standalone and integrated profiles separately
 
 For every claimed operating profile, distinguish a published interface, configured and permitted provider binding, and observed end-to-end behaviour. Test standalone operation from a clean installation without optional providers and inspect required results. For each integration, identify both owners, contract and provider versions, permissions and the path from caller to actual effect. Test a missing or rejected binding and the consumer's promised refusal or degradation.
 
-Say which capabilities each observation establishes. A generally optional provider can be mandatory for one profile. Its absence leaves that profile unverified while separately tested standalone behaviour remains established. Publishing a contract does not prove integration works. Never silently activate another route as fallback.
+Say which capabilities each observation establishes. A generally optional provider can be mandatory for one profile. Without that provider, the profile is unverified, and the standalone behaviour you tested separately stays established. Publishing a contract does not prove integration works. Never silently activate another route as fallback.
 
 ### Check independent invocation and source paths
 
@@ -22,7 +22,7 @@ Trace each supported direction separately: initiating owner, adapter and transla
 
 Consider caller mode, input origin and intended effect independently. Choosing a caller must not silently select a source, and permission to read a source does not permit downstream action. For each supported combination, identify selector, workspace or instance, owner, contract and source revision. Mark unsupported and unresolved combinations explicitly. Caller adapters and provider interfaces stay with their respective owners.
 
-Inspect requested versus actual routes, source reads and effects separately. Revoke or remove one caller, source or dependency at a time and retest an unaffected path. Include an unavailable selected source with a plausible local value and a valid occurrence incorrectly offered as permission for a reverse command. Require refusal or the declared degraded path before protected reads or effects, without substitution or extra calls. Report results by combination. A synthetic matrix or local-only run leaves unexercised integrations open.
+Inspect requested versus actual routes, source reads and effects separately. Revoke or remove one caller, source or dependency at a time and retest an unaffected path. Include an unavailable selected source with a plausible local value and a valid occurrence incorrectly offered as permission for a reverse command. Require refusal or the declared degraded path before protected reads or effects, without substitution or extra calls. Report results by combination. A synthetic matrix or a local-only run covers only the integrations it actually ran; the rest stay untested.
 
 ### Check a compatible pair across independent activations
 

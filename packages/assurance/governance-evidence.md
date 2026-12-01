@@ -1,5 +1,7 @@
 # Review governance evidence
 
+Use this method to check approval, execution and filing claims separately against their original records.
+
 ## Review approval, execution and filing evidence
 
 Identify the exact act, legal parties and their capacities, instrument revision, effective period and record custodians. For each party, establish who could decide, sign or submit on its behalf at that time, with the scope, conditions and expiry of that authority. A shared director, adviser, signatory, repository or payment channel does not supply another party's approval. Keep unilateral authorisations identified as such.
@@ -8,7 +10,7 @@ For each required approval or disclosure, trace relevant interests to the act an
 
 Assess approval, signing of counterparts, performance, payment, register entry, submission and final outcome as separate claims. Preserve chronology and identify the evidence needed for each. Read the actual signed counterpart, authenticated record or original attestation where required. An undated signature image or typed name has a narrower evidentiary role. For a service or related-party payment, connect approved scope and price basis to the agreement, delivery or usage, and actual invoice or payment. Payment alone does not establish delivery, authorisation, correct price or tax treatment.
 
-For a filing, match the entity, event, reporting period, submission identity and submitted artifact with the portal or custodian record. Distinguish prepared, submitted, receipt or fee recorded, accepted, rejected, returned for correction and superseded where the system exposes those states. Deduplicate copies by filing identity and retain the link between a correction and its predecessor. Verify the currently accepted revision or state which record could not be inspected. A local gap or receipt does not establish current status. Check each required period independently for recurring filings. Use `pale.assurance:reconcile-governed-register` separately to reconstruct the resulting holder, officer or obligation balance.
+For a filing, match the entity, event, reporting period, submission identity and submitted artifact with the portal or custodian record. Distinguish prepared, submitted, receipt or fee recorded, accepted, rejected, returned for correction and superseded where the system exposes those states. Deduplicate copies by filing identity and retain the link between a correction and its predecessor. Verify the currently accepted revision or state which record could not be inspected. A missing local record, or a receipt held locally, does not establish current status. Check each required period independently for recurring filings. Use `pale.assurance:reconcile-governed-register` separately to reconstruct the resulting holder, officer or obligation balance.
 
 In the review result, give each applicable claim, party and period its own evidence row, with custodian, exact source, supported scope and unresolved condition. Distinguish historical evidence, currently observed state and proposed next action. Hold each affected action when scope, execution, acceptance or professional judgment remains unresolved. Reviewing evidence grants no permission to approve, execute, file, amend, pay or publish.
 

@@ -1,6 +1,6 @@
 # Trust, storage and recovery design
 
-Pale lets agents act in the world, so a restored backup or a second writer must never bring back a permission that was withdrawn. This maintainer specification describes the storage, writer fencing, trust records and recovery protocols that guard against it. Some contracts and adapters exist, while the complete resident, offline recovery commands and deployment qualification remain unfinished. Command examples in proposed procedures describe the interface the design proposes; they are not installation instructions or proof that the ordinary executable supports them.
+Pale lets agents act in the world, so a restored backup or a second writer must never bring back a permission that was withdrawn. This maintainer specification describes the storage, writer fencing, trust records and recovery protocols that guard against it. Some contracts and adapters exist; the complete resident, the offline recovery commands and deployment qualification are not finished. The commands shown in the procedures are the proposed interface, not installation instructions, and the ordinary executable does not run them.
 
 The first deployment should use a lighter design for one machine. A separately administered etcd quorum, a Keychain signing helper and the offline trust ceremonies remain later proposals. Their existing adapters and local tests can inform that work without making them prerequisites for the first design. Hard effects remain disabled until the deployment can prove that restoring old state cannot restore permission to act.
 
@@ -43,7 +43,7 @@ A clean stop publishes a terminal writer receipt. Taking over after an unclean s
 
 ## Proposed trust bootstrap for hard effects
 
-The bootstrap and recovery procedures below are later design proposals. Existing contracts and isolated tests establish only their implemented parts. They do not select a deployment or make these command examples available in the ordinary CLI.
+As the opening says, the bootstrap and recovery procedures below are later proposals. Contracts and isolated tests establish only their implemented parts; they select no deployment, and the commands shown do not run in the ordinary CLI.
 
 ### Trust is created once, offline
 
@@ -89,7 +89,7 @@ Ordering and expiry need different evidence. Predecessor revisions order one his
 
 Every lease, route-freshness check, issuance, retention and recovery path declares its physical time source and trust assumptions. Preserve backward wall-clock movement where the record format allows it. Otherwise report the anomaly and withhold any transition whose signed lower time bound cannot be established. Do not hide it by clamping the clock.
 
-Unrelated pure work continues, and there is no inferred global signer-time frontier. These are qualification requirements, not evidence that the current runtime enforces them.
+Unrelated pure work continues, and Pale infers no global signer-time frontier. These are requirements a deployment must meet to qualify, not evidence that the current runtime enforces them.
 
 ## Cold start classifies before it acts
 
@@ -141,6 +141,6 @@ Readiness belongs to one operation and generation. It binds the exact provider i
 
 Project-local harness integrations, the resident supervisor, Gas Town's workers and each application keep separate lifecycles. Gas Town runs its own Dolt store, Scope owns its semantic state while Pale supervises its process, and Weave owns its records. An interface may request a supervisor action. The supervisor reports Scope availability, and the checks before launch apply the selected handoff’s receipt requirements. If Pale itself dies, launchd or systemd relaunches it and it adopts only exactly matching children.
 
-`pale doctor` checks platform and toolchains; the distribution release, lock, hashes, notices and the agreement of the contract set (raw schema hashes, descriptor manifest, generated descriptor table, offline reference closure, schema-set digest); that the core profile never loads MONAD; the packet Gas Town publishes for itself and its Beads and Dolt internals; and the workspace and deployment. It rejects floating, `@latest`, wrong, dirty, moved or missing references, creates only declared runtime roots, delegates owner migrations and credential provisioning to owner adapters, and reports without improvising repairs. Build, doctor, install and activation fail closed on a duplicate schema ID, an unresolved or network reference, a mismatch, a wrong set digest or historical bytes under a current ID, and never regenerate the manifest at the trust boundary. Pale is the only component that writes operating-system schedule files; each component ships callable operations and retry, and the person's workspace declares the cadence.
+In the target design, `pale doctor` checks platform and toolchains; the distribution release, lock, hashes, notices and the agreement of the contract set (raw schema hashes, descriptor manifest, generated descriptor table, offline reference closure, schema-set digest); that the core profile never loads MONAD; the packet Gas Town publishes for itself and its Beads and Dolt internals; and the workspace and deployment. It rejects floating, `@latest`, wrong, dirty, moved or missing references, creates only declared runtime roots, delegates owner migrations and credential provisioning to owner adapters, and reports without improvising repairs. Build, doctor, install and activation fail closed on a duplicate schema ID, an unresolved or network reference, a mismatch, a wrong set digest or historical bytes under a current ID, and never regenerate the manifest at the trust boundary. Pale is the only component that writes operating-system schedule files; each component ships callable operations and retry, and the person's workspace declares the cadence.
 
 The application exposes a [resident frame service](../../crates/pale-application/src/resident/frame_service.rs) for bounded requests and recovery turns. [Service assembly](../../crates/pale-application/src/resident/process_host/service_assembly.rs) joins the deployment’s held writer guard to the checked writer record, current trust checkpoint, opened stores and permissions for each operation. The process adapter supplies supervision, probe and termination mechanics behind `SupervisedProcessPort`. The deployable supervisor still has to assemble those owners, manage the listener and publish readiness. The [interface guide](../interfaces.md) describes the current client boundary.

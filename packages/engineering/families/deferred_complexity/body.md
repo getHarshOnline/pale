@@ -10,6 +10,6 @@ Distinguish three cases:
 - **Accepted limit:** the outcome was deliberately narrowed, and its users can see that limit.
 - **Blocker:** the requested outcome remains incomplete until this task is resolved.
 
-Choose the case from the agreement and evidence, not pressure to finish. A run record can report a decision and the current state, while the owning work list keeps responsibility for the task. Naming a future trigger does not make a system monitor or act on it automatically.
+Choose the case from the agreement and evidence, not pressure to finish. A run record can report the decision and the current state; the task itself stays on the owning work list. Naming a future trigger does not make a system monitor or act on it automatically.
 
-In the handoff, link to the task and explain the affected users, reason, accepted limit, responsible owner, trigger, evidence needed on return and interim checks. Remove it from current work when it is completed, replaced by an attributable decision or shown to be inapplicable. Keep the history with the decision or product record when it explains an earlier design.
+In the handoff, link to the task and explain the affected users, reason, accepted limit, responsible owner, trigger, what must be shown when the task is revisited, and the interim checks. Remove it from current work when it is completed, replaced by a decision that names who made it, or shown to be inapplicable. Keep the history with the decision or product record when it explains an earlier design.

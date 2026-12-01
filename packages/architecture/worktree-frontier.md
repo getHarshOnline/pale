@@ -1,18 +1,18 @@
 # Identify the source a check actually used
 
-Identify owner, repository, task, target, observation time and permitted changes. State whether the check concerns a committed revision, working checkout, artifact or restored candidate. For a clean revision, record commit and tree in the existing build, test or recovery results. Keep dirty working state distinct.
+Use this method when a build, review or restore has to say exactly which source it ran on. Identify owner, repository, task, target, observation time and permitted changes. State whether the check concerns a committed revision, working checkout, artifact or restored candidate. For a clean revision, record commit and tree in the existing build, test or recovery results. Keep dirty working state distinct.
 
 For a working checkout, use the repository's file inventory and state the inclusion rule. Associate each path with file kind, executable mode, bytes or link target, and relevant tracked deletions. Sorted content hashes alone lose the path-to-content relationship. If staging matters, record the index separately, including conflicts and unresolved entries. Identify relevant untracked inputs and omissions. Do not sweep ignored output, caches or secrets into a capture. If excluded input affects the command, use a permitted reference or narrow the claim.
 
 Identify dependencies and locks the command actually resolves. Preserve symlink text, then verify its resolved target within the intended layout. Identify relevant sibling checkouts, generated sources, submodules and outside inputs independently. Stop at missing or unpermitted targets. Hashing a link or root checkout does not identify those inputs.
 
-Record command, working directory, target, toolchain and relevant environment controls. Compare in disposable copies when commands write, preserving baseline and candidate inputs independently. Report first failure, exit status, output and appropriate inspection of resulting state. If a recipe tolerates a failed step, report it separately. An artifact digest, restored index, successful build and behavioural test establish different things. Captures and permission to use them remain with their owner.
+Record command, working directory, target, toolchain and relevant environment controls. Compare in disposable copies when commands write, preserving baseline and candidate inputs independently. Report first failure, exit status, output and appropriate inspection of resulting state. If a recipe tolerates a failed step, report it separately. An artifact digest, restored index, successful build and behavioural test establish different things. The owner keeps the captures and decides who may use them.
 
 ## Verify the provider a consumer actually resolves
 
 Distinguish the consumer declaration and lock from the provider resolved for its features and target. Inspect resolved manifest or artifact, location and source identity. For local paths, identify the checkout or permitted files, including relevant working edits. An unchanged path, package version and lock can still resolve to different bytes.
 
-When comparing providers, hold consumer, configuration and command fixed. Resolve each in a separate disposable layout and verify identity before testing. Use the same consumer probe and a case distinguishing the claimed behaviour. Report connection setup, tests reached and observed behaviour separately. Preserve historical and successor source identities with their own owner decisions and publication states.
+When comparing providers, hold consumer, configuration and command fixed. Resolve each in a separate disposable layout and verify identity before testing. Use the same consumer probe and a case distinguishing the claimed behaviour. Report connection setup, tests reached and observed behaviour separately. Keep the identity of the historical source and of its successor, each with its own owner decision and publication state.
 
 ### Separate declared, selected and exercised dependency edges
 
@@ -22,7 +22,7 @@ Inspect the resolved graph for the target, features and dependency kinds in ques
 
 Use an unselected declared dependency, a feature or target selecting it and a build with no relevant tests as controls. If integration requires a live route, observe it and a missing or incompatible provider. Report declaration, resolution, compilation and consumer behaviour separately for each relevant connection.
 
-### Bind local dependency inputs beyond the lock
+### Pin local dependency sources the lock does not cover
 
 Identify the command's actual workspace, manifest and governing lock. Distinguish entries tied to immutable sources or artifact digests from those resolved locally. Record where copied or regenerated locks came from. A locked run can confirm a graph without pinning local source bytes.
 
@@ -30,7 +30,7 @@ For each relevant local dependency, inspect the resolver's actual manifest and p
 
 Test a different sibling tree at the same path under the same manifest and lock. Require the source check to detect it even if outputs or tests agree. Include missing or shadowed local inputs where possible. If release promises standalone installation, test distributed source with sibling checkouts absent. The owner defines source pins and release requirements.
 
-## Reconstruct layered worktree recovery
+## Rebuild a worktree from its captured layers
 
 Specify required recovery before choosing a capture. List history and refs, index state when staging matters, and working paths, including untracked records and deletions. A commit or bundle may preserve history while omitting later working bytes. A patch may preserve edits without their base, untracked files or staged version. State what each component reconstructs and excludes.
 
@@ -48,7 +48,7 @@ For a stash, identify base, index tree, tracked working tree and optional untrac
 
 Test a branch-only capture containing the base but omitting the stash, then restore and apply the captured stash ref. Include staged bytes differing from working bytes and an untracked file when both are promised. Preserve original history and records. Recovery restores the stash's original context; it grants no permission to apply it to a current live branch.
 
-### Verify pinned tree and ref closure separately
+### Verify the pinned tree and the history behind the promised refs separately
 
 State whether recovery promises a source tree, history reachable from selected refs or a wider ref inventory. Nested repositories each have their own object store and scope. Inspect shallow boundaries, promisor settings and alternates before claiming complete history.
 

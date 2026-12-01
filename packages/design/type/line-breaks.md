@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Preserve meaning through line breaks and copying
 
-Use the longest admitted title, long identifiers, real labels and the narrowest relevant arrangement. Break display by sense. A hard return that looks good in one capture can fail in another; choose responsive composition and supported breaking controls before editing the author's claim. Truncation is appropriate only where the task still exposes the complete content through an understandable route. It must not silently remove the title or qualification the reader needs.
+Check your breaks against the longest title the content allows, long identifiers, real labels and the narrowest arrangement that applies. Break display by sense. A hard return that looks good in one capture can fail in another; choose responsive composition and supported breaking controls before editing the author's claim. Truncation is appropriate only where the task still exposes the complete content through an understandable route. It must not silently remove the title or qualification the reader needs.
 
 Preserve the source's value, precision and units. Bind number/unit and sign/value relationships using language-appropriate characters or structure that survive copying and alternate outputs. Keep a qualifier beside the correct figure. Show the actual relationship between paired values; a slash or bare juxtaposition can turn a comparison into an apparent ratio. Styling cannot repair missing semantic information.
 

@@ -12,7 +12,7 @@ Choose a solution after understanding the outcome, its cause and the guarantees 
 
 Ask four questions:
 
-1. Can removing unnecessary behaviour satisfy the request? Is a proposed requirement unsupported, so it should be declined rather than implemented?
+1. Can removing unnecessary behaviour satisfy the request? Should a proposed requirement that nothing supports be declined instead of implemented?
 2. Does the component that owns this behaviour already provide a mechanism with the right meaning?
 3. Can the rule live where its state is owned, without a synchronized copy or translation layer?
 4. If new code is needed, what is the smallest coherent component whose lifecycle, failures and tests remain understandable?
@@ -25,4 +25,4 @@ Consider whether each candidate fulfils the whole behaviour, how many concepts a
 
 Add extensibility for a real need: avoid frameworks for one known case, configuration where nothing varies, performance machinery without a demonstrated need, and abstractions based only on similar-looking syntax. Security, accessibility, recovery, migration, documentation and changes required by users are part of the solution and its cost.
 
-Explain the chosen design and material trade-offs in the existing plan or reply. Compare alternatives when there is a real choice; a focused repair using an established mechanism needs only the reason it fits. If the solution deliberately supports a limited case, state that limit and what future requirement would justify replacing it. Invented alternatives and extra reporting files do not help make that decision.
+Explain the chosen design and material trade-offs in the existing plan or reply. Compare alternatives when there is a real choice; a focused repair using an established mechanism needs only the reason it fits. If the solution deliberately supports a limited case, state that limit and what future requirement would justify replacing it. Leave out invented alternatives and extra reporting files.

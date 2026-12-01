@@ -31,7 +31,7 @@ Keep this review read-only. The build task owns permitted edits, fetching, clean
 
 When carrying out the build task, make the smallest correction that fixes the producing cause within the agreed work. Run the same build again and broaden the check when an affected caller or artifact requires it. Check adjacent failures where the change can reach them. Keep a repaired build distinct from behaviour the build never exercises.
 
-In the reply, give the supported cause, correction or unapplied proposal, the project's check command, comparable results when run, and remaining failures. Reconsider the cause after repeated failed hypotheses. Resolve missing project facts, necessary scope changes or a proposed weakening of the system's guarantees before proceeding with that part.
+In the reply, give the supported cause, the correction or unapplied proposal, the project's check command, its result beside the original failure where it ran, and remaining failures. Reconsider the cause after repeated failed hypotheses. Resolve missing project facts, necessary scope changes or a proposed weakening of the system's guarantees before proceeding with that part.
 
 ## Before handing off
 

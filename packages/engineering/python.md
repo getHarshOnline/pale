@@ -45,7 +45,7 @@ When the service uses JWTs, verify expiry, issuer, audience and the permitted si
 
 ## When reviewing as a specialist
 
-Add Python-specific risks to the shared review method. Look for:
+Add Python-specific risks to [Review a change](review.md). Look for:
 
 - untrusted data reaching queries, shells, paths, dynamic evaluation, deserialization or unsafe YAML parsing, and weak cryptography used for a security guarantee;
 - broad catches or fallback values creating false success, lost exception context, leaked resources or corrupted state;

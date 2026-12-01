@@ -1,13 +1,15 @@
 # Regenerating contract fixture coordinates
 
 The negative fixtures and standalone source capsule have different proof owners.
-Their development commands update derived coordinates, not test-case meaning or
-evidence that a build passed. Both commands use the registry embedded in the
+Their development commands rewrite only derived coordinates: the digests and
+expected identities the tests compare against. They change no test case and do
+not show that a build passed. Both commands use the registry embedded in the
 current build. Run them only against the intended canonical bundle successor.
 
-These are ignored test-harness entry points. They are not ordinary passing tests,
-runtime APIs, or release operations. They require a new absolute output directory
-whose parent already exists. They never overwrite a file or directory. An I/O
+Both are ignored test-harness entry points, not runtime APIs or release
+operations: run them by name with `--ignored` only when you regenerate
+coordinates. They require a new absolute output directory whose
+parent already exists. They never overwrite a file or directory. An I/O
 failure can leave partial output for inspection; the output is not an atomic
 publication mechanism.
 
@@ -30,8 +32,8 @@ registry coordinates to equal the new ones.
 
 Review the output and adopt it at `tests/fixtures/negative/fixture-set.v1.json`.
 Then rebuild and run the complete `negative_fixtures` target without `--ignored`.
-A changed rejection or coverage law needs review by its owner; this generator
-does not repair that law to make a test pass.
+If a rejection or coverage law has changed, its owner must review that
+change: this generator does not repair the law to make a test pass.
 
 ## Standalone source capsule
 
@@ -55,9 +57,9 @@ run the full `standalone_bundle` target without `--ignored`. Its existing
 `canonical_contract_sources_build_without_the_repository_parent` test copies
 the closed source inventory outside the repository, resolves only the three
 declared local crates, and builds the capsule with offline, locked dependencies.
-The successful build, not the coordinate generator, establishes the stated
-local source-independence evidence. Neither operation establishes publication,
-installation, activation, compatibility, or release readiness.
+That successful build, and not the coordinate generator, is what shows that the contract
+sources build on their own outside the repository. Neither step shows publication,
+installation, activation, compatibility or release readiness.
 
 If the capsule's existing dependency lock cannot build the new source, resolve
 that dependency change separately and regenerate these coordinates from its

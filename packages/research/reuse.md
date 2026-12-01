@@ -8,13 +8,13 @@ outputs = ["In the review: editorial dependence, independent contribution and re
 
 # Review a draft and its proposed source use
 
-Identify the candidate and version, known sources and versions, audience, each proposed act and supplied permission references. Use the research guide to establish source identity, origin, applicability, conflicts, gaps and inspected coverage.
+Identify the candidate and version, known sources and versions, audience, each proposed act and supplied permission references. Use [Judge what research evidence supports](evidence.md) to establish source identity, origin, applicability, conflicts, gaps and how much of each source you inspected.
 
-Review the draft as a complete arrangement using the source-dependence guide. For quotation, reuse, adaptation, distribution, publication, incorporation into a model or workflow, training, network provision or another governed act, separately assess the rights evidence for each act and component.
+Review the draft as a complete arrangement using [Review how a draft depends on its sources](source-expression.md). Then assess the rights evidence separately for each act and component: quotation, reuse, adaptation, distribution, publication, incorporation into a model or workflow, training, offering it over a network, or any other act that needs permission.
 
-Return editorial dependence and use-permission findings separately in the requested review. Independent expression does not grant permission; permission does not establish independent expression. Hold an affected path if a required judgment is unresolved, unsupported, denied or needs a qualified owner. Identify the source, authoring history, Pack, grant, component decision or ruling needed to resume.
+Return editorial dependence and use-permission findings separately in the requested review. Independent expression does not grant permission; permission does not establish independent expression. Hold whatever depends on a required judgment that is unresolved, unsupported or denied, or that needs a qualified owner, and name the source, authoring history, Pack, grant, component decision or ruling needed to resume.
 
-The result is a recommendation. Clearance, acceptance of a Pack or Package, publication, distribution, upload, training, network access, source changes and other actions remain separately governed.
+The result is a recommendation. Clearance, acceptance of a Pack or Package, publication, distribution, upload, training, network access, source changes and other actions each remain governed separately.
 
 ## Before handing off
 

@@ -20,7 +20,7 @@ Use the documentation owner's supported generation and assembly tools. A configu
 
 For authored pages, check output order, routes, companions and links. For generated reference, identify source and dependency versions, generator executable and version, configuration and execution limits. Inspect its result and artifact before assembly. Compare the destination's symbols, signatures, examples, attribution, navigation and links against that artifact. Identify missing generators, unsupported constructs and unchecked links at their actual scope.
 
-Exercise the complete chosen set, a missing page or companion, and an invalid or absent generated artifact. If modules share a destination, test collisions and ensure failure of one module leaves the incomplete set visible. Inspect the corrected output tree and navigation from the actual assembly. Keep configured routes, local assembly, hosted rendering and publisher approval distinct. The owner supplies generator and formats; the publisher decides release.
+Test the complete chosen set, a set missing a page or companion, and a generated artifact that is invalid or absent. If modules share a destination, test collisions and ensure failure of one module leaves the incomplete set visible. Inspect the corrected output tree and navigation from the actual assembly. Keep configured routes, local assembly, hosted rendering and publisher approval distinct. The owner supplies generator and formats; the publisher decides release.
 
 ## Give each reader the depth they came for
 

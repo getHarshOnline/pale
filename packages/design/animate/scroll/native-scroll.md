@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Use browser scroll timelines and arrival observers
 
-CSS scroll-driven animations and Intersection Observer do nearly every permitted scroll job without a library. Choose a scroll effect from the brief and the project’s expressive range, as the [Build a scroll-linked effect or one-time arrival](guide.md) describes; shared timing comes from the role’s tokens ([Read timing and spring roles from the system, “1. Which values come from tokens”](../read-tokens.md#1-which-values-come-from-tokens)). The motion-preference selector pair in the samples is the project’s stylesheet and token guide.
+CSS scroll-driven animations and Intersection Observer do nearly every permitted scroll job without a library. Choose a scroll effect from the brief and the project’s expressive range, as [Build a scroll-linked effect or one-time arrival](guide.md) describes; shared timing comes from the role’s tokens ([Read timing and spring roles from the system, “1. Which values come from tokens”](../read-tokens.md#1-which-values-come-from-tokens)). The motion-preference selector pair in the samples comes from the project’s stylesheet and token guide.
 
 ## Contents
 
@@ -53,7 +53,7 @@ Use when the effect's state is a function of scroll position: a progress mark fo
 
 Use when an element should arrive once as the reader reaches it and the arrival carries order. The template marks only the elements whose reveal is earned, with `data-reveal`; the script sets the pending state, so without it everything is simply there.
 
-An authored arrival uses the design in the brief and role values ([Give expressive motion a purpose](../expressive-motion.md)). The sample below demonstrates a depth treatment, not a required style. Its animated `.reveal-surface` child is decorative; words, controls and information remain visible and usable. Choose another treatment when the reference calls for it. The reduced treatment removes travel and preserves the intended information ([Design the reduced-motion alternative](../reduced-motion.md)).
+An authored arrival uses the design in the brief and role values ([Give expressive motion a purpose](../expressive-motion.md)). The sample below uses a depth treatment; choose another when the reference calls for it. Its animated `.reveal-surface` child is decorative, and words, controls and information stay visible and usable. The reduced treatment removes travel and preserves the intended information ([Design the reduced-motion alternative](../reduced-motion.md)).
 
 ```js
 // Behavioural constants of this module, not design tokens: what counts as "arrived".
@@ -146,11 +146,11 @@ export function reveal(root) {
 - Options: `root` (a scrolling ancestor), `rootMargin` (CSS margin syntax, `px` or `%`) and `threshold`. The threshold and margin are behavioural constants of the island (a fraction of the region in view, an edge it must clear), not design tokens: declare each once at the top of the module with a comment stating the meaning it encodes, never inline in the call.
 - The callback runs on the main thread; keep it to a class change.
 - **Depth.** The pending region sits on the world's back plane: softened by `world.depth.blur`, it gains clarity as it arrives. The blur's cost grows with its radius and the region's area; keep the marked region no larger than the arrival needs and record the frame cost ([Carry a design through the web build](../../web.md)).
-- **Other treatments.** Select the world-appropriate carrier from the brief: light, translation, masking or another supported change. No depth token is not proof that the region cannot arrive; preserve readable content and test the selected treatment's cost.
+- **Other treatments.** Select the world-appropriate carrier from the brief: light, translation, masking or another supported change. A world without a depth token can still give the region an arrival; keep the content readable and test the selected treatment's cost.
 
 - Inside a Motion island, `inView()` from [Build a page animation with Motion](../motion/guide.md) observes the same crossing; never load a second engine just for this. Its leave callback is for suspending an island that keeps running, not for an arrival: an arrival that re-runs on each entry breaks the once rule, so the callback stops observing the element once it has arrived ([Diagnose a Motion animation, “Return a leave function from `inView()`”](../motion/practical-tips.md#return-a-leave-function-from-inview)).
 
-Each sample carries its reduced state on both paths of the selector pair; what each form is: [Design the reduced-motion alternative, “Translate, don't delete”](../reduced-motion.md#translate-dont-delete); its floor: [Make the browser task accessible](../../access/web.md) motion accessibility.
+Each sample carries its reduced state on both paths of the selector pair. [Design the reduced-motion alternative, “Translate, don't delete”](../reduced-motion.md#translate-dont-delete) says what each reduced form is, and [Make the browser task accessible](../../access/web.md) sets the minimum for motion accessibility.
 
 ## 3. Detection
 
@@ -158,7 +158,7 @@ Each sample carries its reduced state on both paths of the selector pair; what e
 - Hidden or offset start states written in the stylesheet for elements the script has not marked.
 - A reveal applied to elements already in view at load.
 - A pending element that is inert to pointer or unrevealed on focus.
-- An intended narrative arrival that lost the chosen expressive character; compare it with the brief rather than assuming a fade is always wrong.
+- An intended narrative arrival that lost the chosen expressive character; judge it against the brief, since a fade can be the character the brief chose.
 - Repeated preset arrivals without a reason in the selected treatment.
 - `data-reveal` on most regions of a page, or a selector broader than `[data-reveal]`.
 - A scroll handler doing what `animation-timeline` or an observer does.

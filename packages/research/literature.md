@@ -10,7 +10,7 @@ outputs = ["A literature review with protocol, search and screening records, syn
 
 # Review the literature reproducibly
 
-Answer a defined scholarly question with a search, selection, appraisal and synthesis that another reader can follow. Publication alone does not establish a claim. Judge source roles and independence, and use the owning tools and permissions for retrieval and saving artifacts.
+Answer a defined scholarly question with a search, selection, appraisal and synthesis that another reader can follow. Publication alone does not establish a claim. Judge each source's role and independence.
 
 Before searching, define the question, population or phenomenon, relevant intervention or exposure, comparator, outcomes, study designs, languages, dates, sources and exclusion rules. In the review's research record, keep search locations, exact strategies, dates, amendments and access limits. Deduplicate underlying works rather than links.
 
@@ -20,7 +20,7 @@ Judge quality for the claim: design fit, selection and measurement bias, confoun
 
 Synthesize across studies, preserving direction, magnitude, variation, contradictions, null findings and gaps. Check that each citation supports the sentence and strength claimed.
 
-Deliver the protocol, search and screening records, study table, appraisal, synthesis, limitations, confidence basis and update trigger as the literature review's work products. Stop when the declared search is sufficient for the decision, missing access prevents the conclusion or study differences make the requested conclusion unsupported. Keep studies and extracted facts dated in the evidence record.
+Deliver the protocol, search and screening records, study table, appraisal, synthesis, limitations, confidence basis and update trigger as the literature review's work products. Stop when the declared search is sufficient for the decision, missing access prevents the conclusion or study differences make the requested conclusion unsupported. Keep studies and extracted facts dated in the evidence record. Retrieve sources and save artifacts through the owning tools and permissions.
 
 ## Before handing off
 

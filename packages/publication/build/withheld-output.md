@@ -2,11 +2,11 @@
 
 ## Inspect every generated place material can appear
 
-Identify destination, audience, candidate, permitted sources and the owner's current withholding policy. Check that source acquisition resolves only chosen inputs. Inspect visible pages, metadata, navigation, search, feeds, machine-readable summaries, alternate formats, downloads and embedded resources where generated. A visible-page check covers only that presentation.
+Identify destination, audience, candidate, permitted sources and the owner's current withholding policy. Check that the build pulls in only the inputs chosen for it. Inspect visible pages, metadata, navigation, search, feeds, machine-readable summaries, alternate formats, downloads and embedded resources where generated. A visible-page check covers only that presentation.
 
 Run the disclosure check on the actual output inventory. In the result, state covered paths, formats, decoders, embedded items and policy rules. Identify refused formats, limits reached and missing expected output. Check paths and parsed content, including transformations or encodings the tool supports. Keep restricted values, excerpts and unredacted findings with the authorised owner. Shared results use safe rule identifiers and redacted or opaque locations; filenames and URLs can themselves disclose restricted text.
 
-Test an allowed output and a blocked value found only in generated content or a nested resource. Test an undecodable or missing expected member and confirm that it leaves the check incomplete. Read back corrected output and associate further review with its new digest. Literal scans cover only the patterns and representations exercised. Separately assess inferred or paraphrased disclosure when the policy includes it. The publisher decides acceptance of the output.
+Test an allowed output and a blocked value found only in generated content or a nested resource. Test an undecodable or missing expected member and confirm that it leaves the check incomplete. Read the corrected output again and tie any further review to its new hash. A literal scan covers only the patterns and representations it tested. Separately assess inferred or paraphrased disclosure when the policy includes it. The publisher decides acceptance of the output.
 
 ## Exercise release checks beyond the preview
 

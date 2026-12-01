@@ -23,29 +23,32 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
 - [Change code so it fits](<change.md>) · `change` · `doctrine`
   Understand a code change, fit it to its callers and check the whole result.
   Read as needed: [Make failures useful to the caller](<error-handling.md>), [Keep responses timely and data fresh](<response-time.md>), [Trace a security risk to the action it can reach](<security.md>).
-- [Check JPA queries transactions and managed state](<spring-data-jpa.md>) · `spring-data-jpa` · `doctrine`
+- [Check JPA queries, transactions and managed state](<spring-data-jpa.md>) · `spring-data-jpa` · `doctrine`
   Review Spring Data JPA where the project uses it for persistence.
   Read first: [Check the Spring service that actually runs](<spring.md>).
-- [Check PyTorch training evaluation and recovery](<pytorch.md>) · `pytorch` · `doctrine`
+  Read as needed: [Change code so it fits](<change.md>), [Model Java states and dependencies explicitly](<java.md>).
+- [Check PyTorch training, evaluation and recovery](<pytorch.md>) · `pytorch` · `doctrine`
   Review PyTorch training when PyTorch is a dependency or is selected in project configuration.
   Read first: [Write Python with explicit inputs and cleanup](<python.md>).
-- [Check state-machine transitions completion and recovery](<spring-statemachine.md>) · `spring-statemachine` · `doctrine`
+- [Check state-machine transitions, completion and recovery](<spring-statemachine.md>) · `spring-statemachine` · `doctrine`
   Review Spring Statemachine where the project uses its state graph and dependencies. Select persistence guidance separately.
   Read first: [Check the Spring service that actually runs](<spring.md>).
+  Read as needed: [Change code so it fits](<change.md>), [Model Java states and dependencies explicitly](<java.md>).
 - [Check the Spring service that actually runs](<spring.md>) · `spring` · `doctrine`
   Review a Spring Framework or Spring Boot service using its actual dependencies and configuration.
   Read first: [Model Java states and dependencies explicitly](<java.md>).
 - [Check TypeScript types against runtime data](<typescript.md>) · `typescript` · `doctrine`
   Check TypeScript types against runtime data and review JavaScript or TypeScript caller failures.
   Read first: [Change code so it fits](<change.md>).
-- [Check Zola templates content and generated pages](<zola.md>) · `zola` · `doctrine`
+- [Check Zola templates, content and generated pages](<zola.md>) · `zola` · `doctrine`
   Build and review Zola sites with the template engine version they use.
   Read first: [Change code so it fits](<change.md>).
 - [Establish what actually ran](<execution.md>) · `execution` · `doctrine`
   Connect a claim to the actual command, inputs and structured result, including child tasks, restoration and cleanup.
-- [Give React state effects and async work clear owners](<react.md>) · `react` · `doctrine`
+- [Give React state, effects and async work clear owners](<react.md>) · `react` · `doctrine`
   Review React behavior when React is a dependency or is selected in project configuration.
   Read first: [Build web interfaces around browser behaviour](<web.md>).
+  Read as needed: [Change code so it fits](<change.md>).
 - [Give the next worker enough context to continue](<handoff.md>) · `handoff` · `doctrine`
   Prepare a handoff that lets the next worker continue the agreed task with its sources, limits and current state.
 - [Keep C++ ownership and lifetimes explicit](<cpp.md>) · `cpp` · `doctrine`
@@ -69,7 +72,7 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
 - [Write Python with explicit inputs and cleanup](<python.md>) · `python` · `doctrine`
   Write and review Python code and its packaging.
   Read first: [Change code so it fits](<change.md>).
-  Read as needed: [Trace a security risk to the action it can reach](<security.md>).
+  Read as needed: [Review a change](<review.md>), [Trace a security risk to the action it can reach](<security.md>).
 - [Write Rust with clear ownership](<rust.md>) · `rust` · `doctrine`
   Write and review Rust with clear ownership, typed failures, deliberate concurrency and checks that reach the required behaviour.
   Read first: [Change code so it fits](<change.md>).
@@ -111,6 +114,7 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
 - [Simplify code while keeping its behaviour](<refactor.md>) · `refactor` · `operation`
   Simplify code after tracing its callers, keeping the behaviour and compatibility they need.
   Read first: [Change code so it fits](<change.md>).
+  Read as needed: [Choose the simplest complete solution](<change/choice.md>), [Review a change](<review.md>).
 - [Trace a security risk to the action it can reach](<security.md>) · `security` · `operation`
   Trace untrusted input to protected data and actions; check permission, secrets, exports, browser output and the actual failure path.
   Read first: [Review a change](<review.md>).
@@ -125,20 +129,20 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
   Check TypeScript types against runtime data and review JavaScript or TypeScript caller failures.
   Read first: [Change code so it fits](<change.md>).
   Read as needed: [Review a change](<review.md>), [Check TypeScript types against runtime data](<typescript.md>).
-- [Check Zola templates content and generated pages](<zola.md>) · `zola` · `role`
+- [Check Zola templates, content and generated pages](<zola.md>) · `zola` · `role`
   Build and review Zola sites with the template engine version they use.
   Read first: [Change code so it fits](<change.md>).
-  Read as needed: [Review a change](<review.md>), [Check Zola templates content and generated pages](<zola.md>).
+  Read as needed: [Review a change](<review.md>), [Check Zola templates, content and generated pages](<zola.md>).
 - [Choose checks that can catch the failure](<testing.md>) · `testing` · `role`
   Choose checks that can catch the required failure, design a useful test and review what the result supports.
   Read first: [Change code so it fits](<change.md>).
 - [Find and fix the cause of a failed build](<build.md>) · `build` · `role`
   Find the cause of a failed build, review the explanation and correct it within the agreed work.
   Read first: [Change code so it fits](<change.md>).
-- [Give React state effects and async work clear owners](<react.md>) · `react` · `role`
+- [Give React state, effects and async work clear owners](<react.md>) · `react` · `role`
   Review React behavior when React is a dependency or is selected in project configuration.
   Read first: [Build web interfaces around browser behaviour](<web.md>).
-  Read as needed: [Give React state effects and async work clear owners](<react.md>), [Review a change](<review.md>).
+  Read as needed: [Change code so it fits](<change.md>), [Give React state, effects and async work clear owners](<react.md>), [Review a change](<review.md>).
 - [Keep C++ ownership and lifetimes explicit](<cpp.md>) · `cpp` · `role`
   Write and review C and C++ code.
   Read first: [Change code so it fits](<change.md>).
@@ -176,18 +180,18 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
   Build and review browser interfaces and content.
   Read first: [Change code so it fits](<change.md>).
   Read as needed: [Build web interfaces around browser behaviour](<web.md>).
-- [Check JPA queries transactions and managed state](<spring-data-jpa.md>) · `spring-data-jpa` · `stack`
+- [Check JPA queries, transactions and managed state](<spring-data-jpa.md>) · `spring-data-jpa` · `stack`
   Review Spring Data JPA where the project uses it for persistence.
   Read first: [Check the Spring service that actually runs](<spring.md>).
-  Read as needed: [Check JPA queries transactions and managed state](<spring-data-jpa.md>).
-- [Check PyTorch training evaluation and recovery](<pytorch.md>) · `pytorch` · `stack`
+  Read as needed: [Change code so it fits](<change.md>), [Model Java states and dependencies explicitly](<java.md>), [Check JPA queries, transactions and managed state](<spring-data-jpa.md>).
+- [Check PyTorch training, evaluation and recovery](<pytorch.md>) · `pytorch` · `stack`
   Review PyTorch training when PyTorch is a dependency or is selected in project configuration.
   Read first: [Write Python with explicit inputs and cleanup](<python.md>).
-  Read as needed: [Check PyTorch training evaluation and recovery](<pytorch.md>).
-- [Check state-machine transitions completion and recovery](<spring-statemachine.md>) · `spring-statemachine` · `stack`
+  Read as needed: [Check PyTorch training, evaluation and recovery](<pytorch.md>).
+- [Check state-machine transitions, completion and recovery](<spring-statemachine.md>) · `spring-statemachine` · `stack`
   Review Spring Statemachine where the project uses its state graph and dependencies. Select persistence guidance separately.
   Read first: [Check the Spring service that actually runs](<spring.md>).
-  Read as needed: [Check state-machine transitions completion and recovery](<spring-statemachine.md>).
+  Read as needed: [Change code so it fits](<change.md>), [Model Java states and dependencies explicitly](<java.md>), [Check state-machine transitions, completion and recovery](<spring-statemachine.md>).
 - [Check the Spring service that actually runs](<spring.md>) · `spring` · `stack`
   Review a Spring Framework or Spring Boot service using its actual dependencies and configuration.
   Read first: [Model Java states and dependencies explicitly](<java.md>).
@@ -196,14 +200,14 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
   Check TypeScript types against runtime data and review JavaScript or TypeScript caller failures.
   Read first: [Change code so it fits](<change.md>).
   Read as needed: [Check TypeScript types against runtime data](<typescript.md>).
-- [Check Zola templates content and generated pages](<zola.md>) · `zola` · `stack`
+- [Check Zola templates, content and generated pages](<zola.md>) · `zola` · `stack`
   Build and review Zola sites with the template engine version they use.
   Read first: [Change code so it fits](<change.md>).
-  Read as needed: [Check Zola templates content and generated pages](<zola.md>).
-- [Give React state effects and async work clear owners](<react.md>) · `react` · `stack`
+  Read as needed: [Check Zola templates, content and generated pages](<zola.md>).
+- [Give React state, effects and async work clear owners](<react.md>) · `react` · `stack`
   Review React behavior when React is a dependency or is selected in project configuration.
   Read first: [Build web interfaces around browser behaviour](<web.md>).
-  Read as needed: [Give React state effects and async work clear owners](<react.md>).
+  Read as needed: [Change code so it fits](<change.md>), [Give React state, effects and async work clear owners](<react.md>).
 - [Keep C++ ownership and lifetimes explicit](<cpp.md>) · `cpp` · `stack`
   Write and review C and C++ code.
   Read first: [Change code so it fits](<change.md>).
@@ -225,7 +229,7 @@ Start with [Change code so it fits](<change.md>). Its reasoning order is:
 - [Write Python with explicit inputs and cleanup](<python.md>) · `python` · `stack`
   Write and review Python code and its packaging.
   Read first: [Change code so it fits](<change.md>).
-  Read as needed: [Write Python with explicit inputs and cleanup](<python.md>), [Trace a security risk to the action it can reach](<security.md>).
+  Read as needed: [Write Python with explicit inputs and cleanup](<python.md>), [Review a change](<review.md>), [Trace a security risk to the action it can reach](<security.md>).
 - [Write Rust with clear ownership](<rust.md>) · `rust` · `stack`
   Write and review Rust with clear ownership, typed failures, deliberate concurrency and checks that reach the required behaviour.
   Read first: [Change code so it fits](<change.md>).

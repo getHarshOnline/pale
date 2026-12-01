@@ -18,9 +18,9 @@ Public availability establishes access, while reuse needs its own basis. Origin 
 
 When a claim depends on transfer, contribution, exclusion or later recordal, reconstruct it one asset and right at a time. In the review table, identify the asset and scheduled member, actor and capacity, earlier holder, claimed recipient, relationship, date, and effect or trigger. Cite the clause and schedule from the relevant instrument version. Leave private evidence with its custodian and carry only a permitted reference and the finding needed.
 
-Distinguish what each record establishes: earlier authorship or registration, proposal, prepared instrument, execution, fulfilment of a condition, owner account, payment, filing request and completed recordal. A prior-work exclusion or disclosure limits the relationship in which it is incorporated; verify that incorporation and seek separate evidence for a transfer. A blank saved signature field leaves execution unverified in that copy while allowing that another counterpart may exist. Keep an owner-confirmed outcome distinct from formal steps whose documentation is still incomplete.
+Distinguish what each record establishes: earlier authorship or registration, proposal, prepared instrument, execution, fulfilment of a condition, owner account, payment, filing request and completed recordal. A prior-work exclusion or disclosure limits the relationship in which it is incorporated; verify that incorporation and seek separate evidence for a transfer. A blank signature field in a saved copy leaves execution unverified for that copy; another signed counterpart may exist. Keep an owner-confirmed outcome distinct from formal steps whose documentation is still incomplete.
 
-Compare conflicting clauses, schedules, parties and identifiers at the relationship affected. Give distinct assets and rights separate rows, including exclusions in one revision and rights contingent on a later event. Name missing counterparts, authority, acceptance, triggers or register evidence and their custodians. Recheck affected rows when new evidence arrives. Verify that a disclosure, invoice or filing receipt cannot settle an unrelated transfer or recordal.
+Compare conflicting clauses, schedules, parties and identifiers at the relationship affected. Give distinct assets and rights separate rows, including exclusions in one revision and rights contingent on a later event. Name missing counterparts, authority, acceptance, triggers or register evidence and their custodians. Recheck affected rows when new evidence arrives. Check that no disclosure, invoice or filing receipt is being relied on to settle an unrelated transfer or recordal.
 
 ## Check coverage for each act and component
 
@@ -46,13 +46,13 @@ Choose one result for each act and component:
 - **Unsupported or denied, stop:** evidence excludes the act or required permission was refused.
 - **Qualified determination needed:** the question exceeds this method's competence.
 
-Use conditional support only when the grant itself is established. Uncertainty about coverage remains unresolved.
+Use conditional support only when the grant itself is established; when coverage is uncertain, the result is Unresolved.
 
 Return the material and versions, actor and acts, creator and rightsholder evidence, permission chain, result per row, obligations and exclusions, evidence owners, uncovered recipients or places or periods, sensitivity to expiry or changed terms, required owner or qualified decision, stopping and resuming conditions, and actions still without permission. The review table is the work product.
 
-The Package owns this reusable evidence method. Exact law, jurisdiction, effective period, licence bytes, contracts, rightsholder evidence and qualified findings belong in their governing Packs. Actual publication, distribution, upload, acceptance, training, execution, network provision and action records remain with the owning applications.
+This Package owns the reusable evidence method. Exact law, jurisdiction, effective period, the exact licence text, contracts, rightsholder evidence and qualified findings belong in the Packs that govern them. Actual publication, distribution, upload, acceptance, training, execution, network provision and action records remain with the owning applications.
 
-### Abstract component example
+### Example: a repository with mixed terms (and move the paragraph beginning 'Hold affected work when' and the link line after it up to the end of 'Report a result for each proposed use', so only the example sits under this heading)
 
 A repository may state clear terms for code while its bundled font and example image have different notices. Evidence supporting code distribution does not settle the other rows. Missing grants leave incorporation or publication of those components unresolved even when the repository is public and its code licence is known.
 

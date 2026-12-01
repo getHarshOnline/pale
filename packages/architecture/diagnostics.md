@@ -8,13 +8,15 @@ outputs = ["In the review reply: producer and viewer scope, source observations 
 
 # Review a live status view
 
+Check that a live status view shows each viewer only what they may see, keeps the meaning of the records behind it and shows recovery as it stands.
+
 ## Bind the stream and the viewer
 
-Identify the producer, who can establish each assertion, viewer, host and owner of any embedded panel. Specify the stream, revision, viewer scope, permitted purpose, initial snapshot and resume rules. Supplying a display slot gives the host neither stream credentials nor ownership of data or permission to act. If it can request an action, test that separately authorised route and inspect its actual result.
+Identify the producer, who can establish each assertion (each claim the view shows, such as a health state or a relationship), the viewer, the host and the owner of any embedded panel. Specify the stream, revision, viewer scope, permitted purpose, initial snapshot and resume rules. Supplying a display slot gives the host neither stream credentials nor ownership of data or permission to act. If it can request an action, test that separately authorised route and inspect its actual result.
 
 Authenticate before sending a snapshot or update. Send only information the viewer may receive. Check data, counts, health, errors, sequence gaps and resource signals against visibility rules. Hiding a field after delivery does not prevent its disclosure to the renderer.
 
-## Preserve evidence and lifecycle in the view
+## Show each claim with the same support and state everywhere in the view
 
 Use the same assertion identity and supporting revision in overview, counts, legends, details and action results. For a relationship, identify endpoints, direction, kind and source of evidence and any measured uncertainty. Distinguish a record-level score, a directly observed pair and an inferred relationship. Repeated delivery adds no new evidence. Matching labels or one endpoint do not prove a pair. Compatibility labels must not imply stronger support than the observations provide.
 

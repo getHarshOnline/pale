@@ -1,8 +1,8 @@
-# Compare actual behavior across contract profiles
+# Compare actual behaviour across contract profiles
 
 Use these checks for protocol adapters, inherited behaviour and operator settings. Keep reproducible cases in the relevant tests. Report tested versions, inputs, actual results and missing coverage in the review reply.
 
-## Check each protocol projection against the same operation
+## Compare protocols against the same operation
 
 Identify who defines the operation and which version is under review. For each protocol and deployment profile, distinguish what the wire format can express, what the profile enables, what a particular caller can discover and what they may invoke. Discovery and invocation need separate tests. Responses must respect visibility rules. A restricted internal trace may distinguish refusal causes the caller is not allowed to infer.
 
@@ -16,7 +16,7 @@ Identify the accepted upstream candidate, inherited contract and suite, adapted 
 
 For the added capability, specify new behaviour, a control lacking it, what would disprove the claim and conditions under which it should hold. Declare cases, thresholds, repetitions and uncertainty before running where relevant. Keep suite identities, inputs, environment, commands and raw observations in the existing test results. The inherited suite proves only what it exercises; a new suite cannot compensate for inherited regressions.
 
-Report each suite separately, including unchanged or unsupported claims, tied to the tested versions. Reject evidence from another candidate or an aggregate pass hiding failed or missing requirements. The owner's acceptance, attestation and release decisions remain separate from test results.
+Report each suite separately, including unchanged or unsupported claims, tied to the tested versions. Reject results from another candidate, and an aggregate pass that hides failed or missing requirements. The owner's acceptance, attestation and release decisions remain separate from test results.
 
 ## Separate tuning controls from contract changes
 

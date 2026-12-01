@@ -4,7 +4,7 @@ Use this when verifying one candidate through the publication’s configured loc
 
 1. Run the configured local render and keep the result with the output it describes. When this route cannot run, report the blocked check.
 2. Read the output and repeat the previously failing case. Use [local build checks](build/check-a-build.md) for the relevant stage, placement, disclosure or artifact question.
-3. Report the compile and read-back findings. Browser behavior needs a browser check. The publisher decides release, including rights, destination and approval.
+3. Report what the compile produced and what you found when you read the output. Browser behavior needs a browser check. The publisher decides release, including rights, destination and approval.
 
 ## Before handing off
 

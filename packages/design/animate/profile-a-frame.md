@@ -9,6 +9,8 @@ exposure = "internal"
 
 # Profile and repair motion in the browser
 
+Use this page when a frame in the running interface is slow or wrong. It lists the motion faults to look for, the questions to ask in review, and a slow drag repaired step by step.
+
 ## 5. Detection rules
 
 - A shared interface-role or world-character value authored as a literal instead of reading its token; an authored scene action is judged against the timing its action needs.
@@ -23,7 +25,7 @@ exposure = "internal"
 
 ## 6. Review questions
 
-1. Classify values before auditing. A checker can flag literal shared-role times. When its rules allow scene-specific timing, mark the authored scene files and read the exclusions. Check that each excluded scene still follows its intended timing on the page.
+1. Sort each value into a shared role or an authored scene before you audit. A checker can flag literal shared-role times. When its rules allow scene-specific timing, mark the authored scene files and read which files the checker leaves out. Check that each excluded scene still follows its intended timing on the page.
 2. Change a motion token and rebuild: did every stylesheet and island pick it up without edits?
 3. With scripts off, is every productive state still correct in CSS?
 4. In the reduced state, does each role and expressive moment show its designed form including a correct immediate state where appropriate?

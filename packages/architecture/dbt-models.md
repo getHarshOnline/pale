@@ -21,7 +21,7 @@ Before execution, inspect pre/post hooks, run-level hooks, adapter materialisati
 
 Read the incremental predicate and key configuration together. Test nulls, duplicates and historical rows under that strategy. Setting `unique_key` does not test or enforce source uniqueness. A model contract checks only configured properties supported by the adapter and materialisation; it does not prove business meaning or completeness.
 
-In the review reply, identify the selected data, unit and singular tests and their results. Distinguish no selected tests from passing relevant assertions, and a model build from a test run. State unavailable packages, missing credentials and unrun checks. Exact commands, schemas, hooks and acceptance remain the project's responsibility.
+In the review reply, identify the selected data, unit and singular tests and their results. Report “no tests selected” as its own result, apart from “relevant assertions passed”, and keep a model build apart from a test run. State unavailable packages, missing credentials and unrun checks. Exact commands, schemas, hooks and acceptance remain the project's responsibility.
 
 ## Owning references
 

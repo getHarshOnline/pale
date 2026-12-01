@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Diagnose an anime.js animation
 
-Field practice for an island that draws or sequences with anime.js 4. Tips are the entry point; each ends with a check and a **Read:** line to the reference that holds the rule: [Find the anime.js 4 API for your task](api-v4.md), [Sequence steps and draw SVG with anime.js](timelines-svg.md) or [Use tokens and reduced motion with anime.js](tokens-reduced-motion.md). Whether order is worth showing is [Design motion that helps people use the interface](../../animate.md); what may be drawn is [Compose and check a live visual region](../../figures.md).
+Field practice for an island that draws or sequences with anime.js 4. Tips are the entry point; each ends with a check and a **Read:** line to the reference that holds the rule: [Find the anime.js 4 API for your task](api-v4.md), [Sequence steps and draw SVG with anime.js](timelines-svg.md) or [Use tokens and reduced motion with anime.js](tokens-reduced-motion.md). [Design motion that helps people use the interface](../../animate.md) decides whether order is worth showing, and [Compose and check a live visual region](../../figures.md) decides what may be drawn.
 
 ## Contents
 
@@ -44,7 +44,7 @@ Name temporal relations with `label()` ("ends", "edge", "result") so related act
 
 ### Stagger in reading order
 
-For a semantic sequence, stagger in the order the content is read or along a meaningful grid axis. A selected atmospheric field may use another distribution; random order is not a default for readable content. Use the shared timing role where applicable. **Check:** slowed, the arrival fulfils the selected temporal purpose. In a page, navigation stays usable; in a film, inspect the authored stagger at independent seek positions. **Read:** [Sequence steps and draw SVG with anime.js, “3. `stagger()`”](timelines-svg.md#3-stagger); [Show what happens first, “Cascades”](../temporal-hierarchy.md#cascades).
+For a semantic sequence, stagger in the order the content is read or along a meaningful grid axis. A selected atmospheric field may use another distribution; random order is not a default for readable content. Use the shared timing role where applicable. **Check:** slowed down, the arrival does the job the stagger was chosen for. In a page, navigation stays usable; in a film, inspect the authored stagger at independent seek positions. **Read:** [Sequence steps and draw SVG with anime.js, “3. `stagger()`”](timelines-svg.md#3-stagger); [Show what happens first, “Cascades”](../temporal-hierarchy.md#cascades).
 
 ### Convert tokens in milliseconds, once
 

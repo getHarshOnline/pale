@@ -32,7 +32,7 @@ Before the comparison, fix the questions, source revision, permitted disclosure,
 
 Measure setup and maintenance separately from each answer. Include compiling or indexing reusable context and refreshing it after an owner update. Distinguish cold and warm runs, cache reuse and repeated searches for the same information. Use observed tokens and elapsed time where available; label estimates and their scope. An amortised cost needs its setup cost, number of answers, refresh schedule and per-answer assumptions beside it.
 
-Judge unsupported inferences, missing or stale facts, mistakes about who can decide and disclosure failures against the fixed criteria. Keep failures that prevent use separate from time or token savings. Report setup and per-task cost, quality and coverage together. Label an isolated baseline observation as such until there is a comparable experiment. Check permissions and actual actions separately from the context-cost result.
+Judge unsupported inferences, missing or stale facts, mistakes about who can decide and disclosure failures against the fixed criteria. Keep a failure that makes an answer unusable separate from time or token savings. Report setup and per-task cost, quality and coverage together. Label an isolated baseline observation as such until there is a comparable experiment. Check permissions and actual actions separately from the context-cost result.
 
 Finish a routing diagnosis when the cause and the corrected route are established. Finish a cost audit when the selected scope is measured and any proposed reduction preserves the task’s requirements. Return the correction or proposal, what the comparison showed and checks still missing in the task’s reply or review. A smaller input alone is not the result.
 

@@ -8,7 +8,7 @@ exposure = "internal"
 
 # Use APCA to diagnose a hard-to-read pair
 
-Use a polarity-sensitive research measure when a pair passes WCAG and still reads poorly. Report WCAG conformance separately.
+Use APCA when a pair passes WCAG and still reads poorly: it is a research measure that treats light text on dark and dark text on light differently. Report WCAG conformance separately.
 
 ## APCA as research context
 
@@ -16,7 +16,7 @@ APCA (the Accessible Perceptual Contrast Algorithm, from the SAPC research) mode
 
 ## Worked example: two dark-mode labels
 
-Two labels pass the required WCAG ratio. One is larger and heavier. The other uses a fine face at a small size and looks weak on the dark surface. Compare both at their actual sizes and weights using the same APCA implementation. Try a heavier face or a stronger lightness difference on the weaker label. Recheck the adjusted pair on the page and record the WCAG ratio. An APCA result cannot turn a failing ratio into a passing one.
+Two labels pass the required WCAG ratio. One is larger and heavier. The other uses a fine face at a small size and looks weak on the dark surface. Compare both at their actual sizes and weights using the same APCA implementation. Try a heavier face or a stronger lightness difference on the weaker label. Recheck the adjusted pair on the page and record the WCAG ratio. As the section above says, an APCA result never turns a failing ratio into a passing one.
 
 ## Sources
 

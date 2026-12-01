@@ -12,6 +12,4 @@ under [Apache-2.0](LICENSE). Pale's compiler, semantic admission, diagnostics,
 graph, resident, reconciliation, and effect behavior remain in the
 AGPL-3.0-or-later implementation and are not reimplemented here.
 
-The current artifacts are local initial-v1 engineering outputs. Their presence
-does not establish publication, release, installation, resident admission, or a
-native effect.
+The current artifacts are local, unreleased initial-v1 engineering outputs. Their presence does not establish publication, installation, resident admission, or a native effect.

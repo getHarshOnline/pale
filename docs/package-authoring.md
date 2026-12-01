@@ -4,7 +4,7 @@ Write a Package when several projects need the same role, procedure or policy. T
 
 ## Shape a family around the work
 
-Give each topic an entry that says when to use it, what decision it helps make, where it sits among the families and which kind of duty selects it, so the page knows its place. An index shows each entry's kind: a `doctrine` is a guide read before deciding, an `operation` a task with declared outputs, a `role` the instructions for one kind of actor, a `stack` the syntax of a library or tool and a `policy_family` a set of rules a project can apply. `tool_recipe`, `capability_policy` and `governing_order` are typed data, described under [Put declarations beside the method](#put-declarations-beside-the-method). A short table can point to the references needed for different tasks. Give each reference one job, with a snippet, before-and-after comparison or filled table when that makes the method usable. Split where a reader can use a part independently; merge explanations that always need to be read together. Keep the features, cases and reasons while removing repetition. Length alone decides neither.
+Give each topic an entry that says when to use it, what decision it helps make, where it sits among the families and which kind of duty selects it, so the page knows its place. An index shows each entry's kind: a `doctrine` is a guide read before deciding, an `operation` a task with declared outputs, a `role` the instructions for one kind of actor, a `stack` the syntax of a library or tool and a `policy_family` a set of rules a project can apply. `tool_recipe`, `capability_policy` and `governing_order` are typed data, described under [Put declarations beside the method](#put-declarations-beside-the-method). A short table can point to the references needed for different tasks. Give each reference one job, with a snippet, before-and-after comparison or filled table when that makes the method usable. Split where a reader can use a part independently; merge explanations that always need to be read together. Keep the features, cases and reasons while removing repetition. Length alone is no reason to split or merge.
 
 Use [Write an instruction an agent can follow](../packages/agent-work/instructions.md) when drafting the method. Each step that checks or keeps something says where its result belongs and when the step is finished. A result usually goes into the changed artifact, a maintained test or the reply. When recording a decision is the task, name its home, such as the repository’s decisions page. Keep records that a product or later step actually consumes; avoid creating a report just to show the instruction was followed.
 
@@ -121,7 +121,7 @@ kind = "user_only"
 aliases = []
 ```
 
-Without an operation binding, the selected operation remains unbound. This exposure choice still supplies no `project-test` provider, command authorization or execution evidence. Private bindings can narrow Package ceilings; they cannot rewrite the operation's requirements, fallbacks or evidence contract.
+Without an operation binding, the selected operation remains unbound. As with selection, this exposure choice brings no `project-test` provider, command authorization or execution evidence. Private bindings can narrow Package ceilings; they cannot rewrite the operation's requirements, fallbacks or evidence contract.
 
 Choose by the requested decision. Engineering's `review` reviews an exact change and its evidence; `testing/repository` requires a native check. A task that only needs a judgment resource can select doctrine instead of an operation. For example, this alternative fragment selects Design's rendered interface judgment:
 
@@ -211,7 +211,7 @@ A local Markdown link in a resource body must reach a manifest-owned standalone 
 
 When the target is selected, the renderer rewrites the link destination to its host skill path, retaining the label, optional title and anchor. When the target is unchosen, it prints the target's title, Package and source path, including any anchor, instead of installing the page or emitting a broken link. The authored source and its digest stay unchanged. External URLs and code examples retain their authored text. Reference-style local links, paths outside the Package and targets that have no standalone skill are refused. Cross-Package composition uses typed references rather than a guessed relative checkout path. When supporting doctrine is composed only inside an operation, follow its typed declaration and body source; do not invent a projected standalone link for it.
 
-## Check the changed boundary
+## Check a changed Package
 
 From the source repository, the maintained checks are:
 
@@ -225,4 +225,4 @@ The repository runner checks formatting, declarations, reading links and index f
 
 Configuration and file review belong to the [workspace contract](workspace.md). Running the project’s own check is a separate step. The verifier recipe needs a real exit status, and a pass shows only what that check tests. Inspect the generated instructions as well as running the compiler checks. Actual host invocation, task quality, outside effects and owner acceptance each need their own observation when they are part of the task.
 
-[Package source bundles](package-source-bundles.md) covers copying and checking selected source files for distribution. Extraction makes the source available. Choosing a resource for a project and checking that it works there are separate steps.
+[Package source bundles](package-source-bundles.md) covers copying and checking selected source files for distribution. Extraction makes the source available; choosing a resource for a project and checking that it works there are separate steps.

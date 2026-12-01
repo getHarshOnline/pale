@@ -23,7 +23,7 @@ A cycle observes the state, compares it with the completion condition, chooses o
 
 Test whether the loop moves toward completion and whether its progress measure still represents the goal. Check shared mistakes between generation and judgment, duplicate work, safe replay and containment of effects. Define a no-progress rule, stale-work detection, who can intervene, a safe final state and where recovery can resume. Stop on an exhausted budget, lost permission, an uncertain action that cannot safely be repeated, or repeated failure from the same cause.
 
-Verify a claimed wait through the current job, process or session handle and the system that observes it. An old record or timeout cannot establish whether work is still running. Compare progress with the objective and actual state, allowing for a verified wait. Reconsider retries against the unresolved cause, side effects and scope. Reconcile actions with unknown outcomes before treating them as safe to repeat.
+When a loop claims it is waiting, check the current job, process or session handle and the system that observes it; an old record or a timeout cannot tell you whether the work is still running. Then compare progress with the objective and actual state, allowing time for a wait you have checked. Reconsider retries against the unresolved cause, side effects and scope. Reconcile actions with unknown outcomes before treating them as safe to repeat.
 
 Return a proposal to allow, redesign or reject the loop, with its form, state changes, progress evidence, budgets, stopping and intervention rules, fallback and evidence needed to resume. Use execution records to establish whether a loop exists or ran.
 

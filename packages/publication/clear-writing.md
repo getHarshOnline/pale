@@ -46,7 +46,7 @@ Separate invalid input, unavailable dependencies and an internal fault. Do not b
 
 Give a commit a short imperative subject naming the change, such as “Preserve the previous import when validation fails.” Use plain paragraphs in the body to explain the concrete failure, the resulting behaviour and the relevant check or limit. Follow the repository's established conventions. Avoid a transcript of the editing session or a claim that all problems are fixed.
 
-Release notes tell a user what they can now do, what behaves differently and whether they need to act. Group related changes around their consequence rather than reproducing commit subjects. A useful example is: “If a CSV row is invalid, Import now shows the row and keeps your previous import available. Correct the row and run Import again.” Describe a breaking change with its affected users and migration step, and state a known limit beside the feature it qualifies. Preparation, a local test and a published release are different states; use release language only for the state the evidence establishes.
+Release notes tell a user what they can now do, what behaves differently and whether they need to act. Group related changes around their consequence rather than reproducing commit subjects. A useful example is: “If a CSV row is invalid, Import now shows the row and keeps your previous import available. Correct the row and run Import again.” Describe a breaking change with its affected users and migration step, and state a known limit beside the feature it qualifies. Preparation, a local test and a published release are different states; use release language only for the state the evidence shows it has reached.
 
 ## Worked example: explain a failed import
 

@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Make speech, captions and graphics agree
 
-Choose transcription for the actual language and selected model. One model's failure does not establish that the language is unsupported everywhere. Check segment boundaries, restarts, omitted words and translated material against the audio. Windowed transcription needs offset reconstruction and boundary overlap review. Use matching that supports the source's Unicode text.
+Choose transcription for the actual language and selected model. One model failing on a language does not show that the language is unsupported everywhere. Check segment boundaries, restarts, omitted words and translated material against the audio. When you transcribe in windows, add each window's offset back to its timestamps and review the overlap at each boundary. Use matching that supports the source's Unicode text.
 
 Keep spoken wording, display correction and factual correction distinct. Fixing a spelling in captions does not silently correct what a speaker said or turn a wrong number into a true one. Phrase-led graphics and word-aligned captions serve different reading tasks. Give explanatory text its own read window instead of copying the speed of speech onto every graphic.
 

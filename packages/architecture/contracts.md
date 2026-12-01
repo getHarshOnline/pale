@@ -26,10 +26,10 @@ For a breaking change, identify old and new versions, which producers emit them,
 | Check semantic compatibility, intermediary writes or exports. | [Keep meaning and effects through translation](contracts/translation.md) |
 | <a id="separate-tuning-controls-from-contract-changes"></a>Check protocol, inherited behavior or a tuning change. | [Compare actual behavior across contract profiles](settings.md#check) |
 
-Fix the accepted predecessor and proposed versions. Explain each finding through an actual caller, triggering input and consequence, and name the negative and compatibility tests required before release. State what ran, what failed and who owns the remaining checks. Use the HTTP guidance only when the interface uses HTTP.
+Pin the accepted earlier version and the proposed one. Explain each finding through an actual caller, triggering input and consequence, and name the negative and compatibility tests required before release. State what ran, what failed and who owns the remaining checks. Use the HTTP guidance only when the interface uses HTTP.
 
 ## Before handing off
 
-- [ ] Compare old and new producer and consumer behavior.
+- [ ] Compare old and new producer and consumer behaviour.
 - [ ] Check compatibility, validation and migration at the actual interface.
 - [ ] Name outstanding failures and who can resolve them.

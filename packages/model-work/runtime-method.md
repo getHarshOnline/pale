@@ -1,8 +1,10 @@
 # Compare a model's full runtime on its intended hardware
 
+Use this guide to compare quality, latency, memory and failure behaviour for a model's full runtime on the hardware it will run on.
+
 ## Fix the workload and system being compared
 
-State the decision, current and proposed systems, claim, acceptable margin, hard limits and minimum requirements under failure. Identify the checkpoint and digest, input processing and output requirements, storage and execution precision, runtime and compiler builds, where operations actually run, target hardware, memory limits and sharing. Include queueing, batching or streaming, context and input size, concurrency and reduced-capability paths. Use the same permitted cases and measurement start and end points. Check cold and warm conditions separately. If hardware, runtime or workload differs, identify the result as a proxy where appropriate. File size or another model's timing cannot establish peak runtime memory or end-to-end latency.
+State the decision, current and proposed systems, claim, acceptable margin, hard limits and minimum requirements under failure. Identify the checkpoint and its content hash, input processing and output requirements, storage and execution precision, runtime and compiler builds, where operations actually run, target hardware, memory limits and sharing. Include queueing, batching or streaming, context and input size, concurrency and reduced-capability paths. Use the same permitted cases and measurement start and end points. Check cold and warm conditions separately. If hardware, runtime or workload differs, identify the result as a proxy where appropriate. File size or another model's timing cannot establish peak runtime memory or end-to-end latency.
 
 ## Check artifact and backend compatibility before comparing runs
 
@@ -23,7 +25,7 @@ Fix source cases, references, processing, measurement method and permitted opera
 
 To compare conditions, keep the route, measurement and reference fixed and vary the condition on paired cases. Record its realised level and the actual inputs consumed. To compare measurement methods, hold input and condition fixed. When both can change, test them separately and together if their interaction matters to the decision.
 
-Report quality and resource coverage for each tested condition and relevant subgroup. State the aggregation unit and denominator, including unavailable and partial results. Exercise an unchanged baseline, a condition whose measured level contradicts its label, and substitution of an input or measurement method. Performance under a condition supports that particular robustness finding. Claims about another observer, field population or causal mechanism require their own evidence.
+Report quality and resource coverage for each tested condition and relevant subgroup. State the aggregation unit and denominator, including unavailable and partial results. Test an unchanged baseline, a condition whose measured level contradicts its label, and a swapped input or measurement method. Performance under one condition supports the robustness finding for that condition. A claim about another observer, the population in the field or a causal mechanism needs its own evidence.
 
 ## Measure quality and resources together
 

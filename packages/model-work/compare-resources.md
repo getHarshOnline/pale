@@ -10,6 +10,8 @@ outputs = ["In the review: matched resources, requirements, limits and evidence 
 
 # Compare models with the same resource budget
 
+Use this guide to compare model routes fairly: every route gets the same resource budget, the same required capabilities and the same controls.
+
 ## Define the claim and comparison
 
 State the claim and decision it could change. Fix the cases, input and tool access, scoring rule, minimum required capability, baseline and alternatives before inspecting results. Choose a strong current method and a control that removes the mechanism being credited. A route that misses a critical capability requirement is ineligible even if it costs less.
@@ -26,11 +28,11 @@ Return the fixed comparison conditions, all attempted alternatives, which met ca
 
 ## Distinguish a direct contribution from choosing a route
 
-Identify where a component can change selection, routing weights, timing or fallback, and where its value can enter the final computation. Define the observable and where it is read. Inspect the executed path, including selected identities, order, weights and downstream conditions relevant to the claim. An activation, intermediate result or available connection establishes only what was observed.
+Identify where a component can change selection, routing weights, timing or fallback, and where its value can enter the final computation. Define the observable and where it is read. Inspect the executed path, including selected identities, order, weights and downstream conditions relevant to the claim. An activation, an intermediate result or an available connection establishes only what was observed.
 
 To test direct contribution, hold decisions and other inputs fixed, then vary or neutralise the value where it enters the output calculation. Use a permitted fixture that the system can actually reach, and state which choices were held constant. Fixing the chosen branch is insufficient if weights or fallback still change the result. Compare with a selection-only route, where the same signal chooses or weights a branch but contributes no direct output value. Include a sham and a sensitive positive control so rounded or saturated output cannot make a working connection appear absent.
 
-Report the connection, the observed output difference under fixed choices, and whole-route quality and cost separately. A forced internal choice establishes that diagnostic under its tested conditions. A claim of improvement in the real route needs a matched end-to-end comparison. A claim about an external causal mechanism needs its own identification evidence. If route or readout cannot be held comparable, describe their coupling and limit attribution to the contrast actually tested.
+Report the connection, the observed output difference under fixed choices, and whole-route quality and cost separately. Forcing an internal choice gives a diagnostic result for the conditions you tested. A claim of improvement in the real route needs a matched end-to-end comparison. A claim about a causal mechanism outside the system needs its own evidence that identifies that cause. If the route or the place the output is read cannot be held comparable, say how they depend on each other and credit only the difference you actually tested.
 
 ## Worked example
 

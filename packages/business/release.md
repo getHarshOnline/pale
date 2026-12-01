@@ -37,7 +37,7 @@ Check whether a control works in the target conditions. Verification asks whethe
 
 For each material failure, identify the affected asset or user, trigger, consequence, reasons for its estimated likelihood, ability to detect it, reversibility, recovery path and time, preventive control, detection method, response owner and remaining risk. Prioritise consequence, then evidence about likelihood, detection before harm, reversibility and recovery within the tolerated time. Use numbers when they have support; unexplained arithmetic adds no objectivity.
 
-Give particular attention to irreversible loss, unsafe behavior, security exposure, corrupted state, regulatory breach and recovery beyond the allowed time. Challenge common false assurances: tests may omit deployment behavior; a scanner may be optional, misconfigured or pointed at the wrong artifact; a rollback script may fail after an irreversible migration; monitoring needs someone responsible for responding; and a third-party status page leaves this release's dependency behavior to check.
+Give particular attention to irreversible loss, unsafe behavior, security exposure, corrupted state, regulatory breach and recovery beyond the allowed time. Challenge common false assurances: tests may omit deployment behavior; a scanner may be optional, misconfigured or pointed at the wrong artifact; a rollback script may fail after an irreversible migration; monitoring needs someone responsible for responding; and a third-party status page shows the provider's own status, so how this release behaves with that dependency still needs its own check.
 
 ## Define what can proceed and under which conditions
 

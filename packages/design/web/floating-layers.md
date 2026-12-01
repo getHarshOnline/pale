@@ -18,9 +18,9 @@ The backdrop-root definition is still a draft. A transform or stacking context a
 
 ## Build and test the layers separately
 
-A useful stack has four parts: a legible opaque fallback bed; a supported backdrop blur or color adjustment; thin surface fills that establish density, lift or sheen; and an edge and cast shadow that locate it in the scene. Build the fallback first, then inspect the actual moving composite as translucency is introduced. The fallback contrast alone cannot establish the filtered version’s contrast.
+A useful stack has four parts: a legible opaque fallback bed; a supported backdrop blur or color adjustment; thin surface fills that establish density, lift or sheen; and an edge and cast shadow that locate it in the scene. Build the fallback first, then inspect the actual moving composite as translucency is introduced. Measure the filtered version’s contrast separately from the fallback’s.
 
-If the chosen material needs refraction, define a displacement map, use its selected channels to displace the backdrop, and keep the strongest bend near the edge so the center remains readable. Optional dispersion separates and recombines color channels at slightly different displacement scales. A small blur and edge mask can settle that recombination. Check each primitive on the target: a support query for a surrounding property does not establish that the complete chain renders correctly.
+If the chosen material needs refraction, define a displacement map, use its selected channels to displace the backdrop, and keep the strongest bend near the edge so the center remains readable. Optional dispersion separates and recombines color channels at slightly different displacement scales. A small blur and edge mask can settle that recombination. Check each primitive on the target: a support query for a surrounding property can pass while the complete chain still renders wrong.
 
 | Condition | Useful fallback and check |
 | --- | --- |

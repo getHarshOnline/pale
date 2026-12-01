@@ -16,7 +16,7 @@ Apply this guidance when Spring is selected, after the Java and common methods. 
 
 ## Resolve dependencies and configuration
 
-Use constructor dependencies for required collaborators. Define what happens when an optional or gated bean is absent, ambiguous or disabled. Choose the provider or optional mechanism by how it resolves those cases. Inspect generated constructors and annotation-copy settings to see which annotations reach the injection point. A lazy dependency can postpone failure while leaving a responsibility cycle unresolved.
+Use constructor dependencies for required collaborators. Define what happens when an optional or gated bean is absent, ambiguous or disabled. Choose the provider or optional mechanism by how it resolves those cases. Inspect generated constructors and annotation-copy settings to see which annotations reach the injection point. A lazy dependency can postpone failure, and leaves a cycle between the beans' responsibilities in place.
 
 Read effective property-source precedence and binding. Distinguish an absent value, an explicitly empty value and a valid default: a higher-priority empty binding can hide a lower-level default. Keep the default and its validation together. Check actual conditions, bean scopes and lifecycle before concluding that a module or scheduler is disabled; profile names and status metadata alone do not determine the active object graph.
 
@@ -41,4 +41,4 @@ A method calls another method on the same bean expecting a new transaction. Trac
 - [Spring MVC validation, 6.2](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-validation.html)
 - [Spring Boot property binding, 3.5](https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html)
 
-These describe the examined version families. Check the consuming project's selected version where behaviour differs.
+These links point to Spring Framework 6.2 and Spring Boot 3.5. Where the project uses another version and its behaviour differs, follow that version's reference.

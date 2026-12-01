@@ -10,7 +10,7 @@ exposure = "internal"
 
 ## Get density and small relationships right
 
-Density is useful meaning per view, not simply a smaller font or less padding. Reading needs a sustained line and relevant apparatus; scanning needs parallel anatomy and clear choices; reference work needs comparable values and adjacent qualifications. Choose from the task. A single staged thesis may serve an opening that would fail as an index withholding its options.
+Density is useful meaning per view, not simply a smaller font or less padding. Reading needs a sustained line and the relevant apparatus, the notes, contents and tools that support the text; scanning needs parallel anatomy and clear choices; reference work needs comparable values with their qualifications beside them. Choose from the task. A single staged thesis can serve as an opening; the same sparse treatment fails on an index, where it withholds the options.
 
 | Task | Composition to establish | Failure to inspect |
 | --- | --- | --- |
@@ -18,9 +18,9 @@ Density is useful meaning per view, not simply a smaller font or less padding. R
 | Scanning an index or collection | Parallel units with enough title, qualification and evidence of kind to make a choice. | Equal-sized units obscure real differences, or large empty cards hide the available choices. |
 | Comparing reference values | Aligned values, consistent units, labels close to values and qualifications beside them. | Compared values sit in separate boxes, or narrative is forced into reference rows without a comparison task. |
 
-Disclose supporting detail where useful; do not hide the choice set merely to make the page look quiet. A reader should be able to scan an edge or column to find an item without reading every unit in full. Use the role's type floor when composing dense material, and test reader spacing overrides.
+Put supporting detail behind a disclosure where that helps, but do not hide the options the reader is choosing among merely to make the page look quieter. A reader should be able to scan an edge or column to find an item without reading every unit in full. Use the role's type floor when composing dense material, and test reader spacing overrides.
 
-Tighten related material while retaining separation between unrelated groups. Keep those differences when columns disappear. Space roles may adapt at different rates; shrinking every distance proportionally can leave excessive section pauses while crushing label/control relationships. Use spacing roles where adopted, fixing recurring recipes rather than adding compensating per-instance overrides. A particular token vocabulary or ban on child margins is not supplied by this method.
+Tighten related material while retaining separation between unrelated groups. Keep those differences when columns disappear. Space roles may adapt at different rates; shrinking every distance proportionally can leave excessive section pauses while crushing label/control relationships. Where the project has spacing roles, use them, and fix a recurring recipe instead of overriding each instance to compensate. This method supplies no particular token names and no ban on child margins.
 
 Inspect the small bonds that explain belonging: label/control, number/unit, title/metadata, figure/caption, heading/first paragraph, icon/text and source/qualification. Compare each pair's actual gap with the nearest unrelated neighbor, at the tested widths and states. A label closer to another field misleads even when both CSS values came from a scale. Preserve the semantic association too; visual proximity alone does not label a form control.
 
@@ -48,7 +48,7 @@ Read negative space as part of the composition. It can protect a reading field, 
 
 Keep only the apparatus the reader needs beside an ongoing passage. A rail that accumulates contents, related items, notes, discussion and subscription prompts can become a second page with a long empty tail. Place other material at a useful end point or command surface. Give a needed rail enough width for its contents and let the text use the remaining space; when both no longer fit, recompose instead of squeezing the reading column. Close the gap left by relocated apparatus. If one opening column runs much longer than its neighbor, compare continuing its material below the opening row rather than leaving the short column stranded.
 
-Large gaps need reading, staging or pacing reasons, but their size alone does not establish a failure. Restore a missing pause without adding uniform padding everywhere. Where material and light are part of the direction, an empty region still shows that ground. For a pinned sequence, account for the whole scroll distance through changing frames and deliberate reading holds; an unexplained stretch is different from a held phrase.
+As with any large space, a large gap needs a reading, staging or pacing reason, and its size alone does not establish a failure. Restore a missing pause without adding uniform padding everywhere. Where material and light are part of the direction, an empty region is still doing a job: it shows the material and the light. For a pinned sequence, account for the whole scroll distance through changing frames and deliberate reading holds; an unexplained stretch is different from a held phrase.
 
 ## Worked example
 

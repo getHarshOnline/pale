@@ -45,7 +45,7 @@ Check what the destination's acknowledgement covers. Partial batch acknowledgeme
 
 ## Share one allowance across retries, shadows and fallback
 
-For a model job, distinguish availability failure from an answer that is invalid, refused or uncertain. Define which failures may cause another attempt and which require repair, review or stopping. In an example policy, transport failure, HTTP 429 or 5xx permits an outage attempt; bad credentials, bad requests, refusal, malformed output and ambiguous but valid answers do not. These categories are an example policy to configure, not permission to override the owning workflow's response.
+For a model job, distinguish availability failure from an answer that is invalid, refused or uncertain. Define which failures may cause another attempt and which require repair, review or stopping. In an example policy, transport failure, HTTP 429 or 5xx permits an outage attempt; bad credentials, bad requests, refusal, malformed output and ambiguous but valid answers do not. Configure these categories for your own workflow; the owning workflow's response governs.
 
 Under a two-attempt ceiling, the second call can be a same-provider retry, a paired shadow or an alternate provider used for availability. They share that ceiling: a paired job has already spent its alternate attempt and cannot add a third call for fallback. A failed shadow does not displace a valid assigned answer. Disable or include automatic client and workflow-node retries so they cannot multiply the declared allowance. Count every attempted call, including failures, and stop before the next one exceeds the remaining task budget. Reserve the maximum calls for the remaining stages and branches before dispatch, subtracting only completed work whose actual attempts are known. The model-cost guide supplies the worked reservation example.
 
@@ -55,7 +55,7 @@ For an illustrative outage delay, let $a$ be the failed attempt number, $b=\min(
 \left\lceil\max(b,r)+bu\right\rceil \text{ seconds}.
 ```
 
-With a first failure, a five-second server delay and $u=0.25$, the delay is six seconds. A policy that allows at most sixty seconds must hold if the computed delay exceeds that limit, rather than shorten the server's instruction. Resolve an HTTP-date retry header against the time it was observed. With only one additional attempt, the exponential rule supplies only its first step. Carry a rate-limit cooldown into later jobs where required; quota or spending exhaustion stops the work instead of starting another retry.
+With a first failure, $b=2$; with a five-second server delay and $u=0.25$, the delay is $\lceil\max(2,5)+2\cdot0.25\rceil$, which is six seconds. A policy that allows at most sixty seconds must hold if the computed delay exceeds that limit, rather than shorten the server's instruction. Resolve an HTTP-date retry header against the time it was observed. With only one additional attempt, the exponential rule supplies only its first step. Carry a rate-limit cooldown into later jobs where required; quota or spending exhaustion stops the work instead of starting another retry.
 
 An outage response does not establish that a remote effect failed. Apply the durable-result and destination-reconciliation rules above before resubmitting any uncertain write. Record which permitted attempt supplied the answer, separately from the configured primary, shadow and fallback roles.
 

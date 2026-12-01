@@ -10,9 +10,9 @@ exposure = "internal"
 
 ## Judge the delivered sequence
 
-Watch the actual encode at intended speed and with its selected sound. Inspect joins, intermediate masks, clipped or doubled glyphs, the complete reading window and ending closely. Compare decoded frames with native snapshots when diagnosing capture defects; a successful encode can contain clipped geometry. A contact sheet, renderer pass and self-reported complete review each establish less than an observed connected playback.
+Watch the actual encode at intended speed and with its selected sound. Inspect joins, intermediate masks, clipped or doubled glyphs, the complete reading window and ending closely. Compare decoded frames with native snapshots when diagnosing capture defects; a successful encode can contain clipped geometry. A contact sheet, a passing render or a review that calls itself complete cannot stand in for watching the film play through.
 
-Review against the original requested qualities and retained reference roles, not only the builder's narrowed specification. Keep required creative gaps open even if labeled polish or a limitation. A focused revision can reuse unchanged evidence, while reopening affected joins, timing and findings. Independent review follows the selected duty; `review-film` in the Design manifest supplies the formal story and delivery review when required. Publication, owner acceptance and technical delivery remain separate.
+Review against the original requested qualities and retained reference roles, not only the builder's narrowed specification. A required creative quality that is still missing stays an open finding, even when it is labeled polish or a limitation. A focused revision can reuse the checks on what it did not touch, and reopens the joins, timing and findings it affects. Independent review follows the selected duty; `review-film` in the Design manifest supplies the formal story and delivery review when required. Publication, owner acceptance and technical delivery remain separate.
 
 ## Review the film the viewer will actually receive
 

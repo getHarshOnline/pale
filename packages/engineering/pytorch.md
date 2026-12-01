@@ -10,7 +10,7 @@ extends = [{ scope = "local", resource_id = "python" }]
 role_uses = [{ scope = "local", resource_id = "pytorch" }]
 +++
 
-# Check PyTorch training evaluation and recovery
+# Check PyTorch training, evaluation and recovery
 
 Use these read-only criteria to review reliable, efficient and reproducible PyTorch systems. Keep the run's seeds, configuration, environment, code and data versions with its results so another run can reproduce and compare them.
 

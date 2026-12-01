@@ -8,7 +8,7 @@ Put the useful map in the requested handoff or reply: entry points, owning modul
 
 ## Verify a derived code index against the selected source
 
-Use an index to answer a specific structural question. Establish its provider, repository, worktree, completed generation and file coverage. Compare relevant indexed content with the actual source bytes. Account for excluded, omitted, failed and truncated files. A refresh acknowledgement, timestamp, status or matching file size does not prove which bytes were indexed.
+Use an index to answer a specific structural question. Establish its provider, repository, worktree, the completed build of the index (its generation) and which files it covers. Compare relevant indexed content with the actual source bytes. Account for excluded, omitted, failed and truncated files. A refresh acknowledgement, timestamp, status or matching file size does not prove which bytes were indexed.
 
 Limit permitted reads before the indexer discovers files. Resolve the allowed file list and roots independently of its scan and ignore rules. Check whether links, generated inputs or untracked files expose additional material. When the original tree is broader than the permission, an isolated copy containing only permitted regular files can supply the input. Keep the source-to-copy correspondence with the index's input metadata, then verify indexed paths and coverage. Test an unpermitted local file and an in-tree link to an unpermitted target: both must be excluded before scanning and absent from results.
 
@@ -36,11 +36,11 @@ After changing the code, retrace the affected path for competing producers, dupl
 
 ### Recheck the required source frontier at use
 
-Identify the source revision the question requires and whether it requires a verified index or permits direct source and test evidence. When using a result to decide, recheck permission and compare its verified revision with the required one. An earlier successful query or unchanged index timestamp supplies no fresh observation. A result for a pinned earlier revision can still answer that historical question if its use remains permitted.
+Identify the source revision the question needs, and whether it needs a verified index or allows reading the source and running tests directly. When using a result to decide, recheck permission and compare its verified revision with the required one. An earlier successful query or unchanged index timestamp supplies no fresh observation. A result for a pinned earlier revision can still answer that historical question if its use remains permitted.
 
-If current-source evidence is required and the source has changed, hold an index-dependent action until a matching generation is verified. If a direct fallback is permitted, report its revision, source read or test and limitations; leave the current-index claim unresolved. A refresh or new observation needs its own recorded result in the tool's existing output or the review reply.
+If the question needs the current source and the source has changed, wait to act on the index until a generation matching the current source is verified. If reading the source directly is allowed, report the revision, what you read or tested and its limits, and leave the claim about the current index unresolved. Record a refresh or new observation as its own result, in the tool's existing output or the review reply.
 
-Test a valid query followed by an edit before the result is used. Compare a question about the saved revision, a current-source question allowing direct reading and one requiring a matching index. Confirm that fallback claims only what it observed and that a refreshed generation does not rewrite the earlier query's record.
+Test a valid query followed by an edit before the result is used. Compare a question about the saved revision, a current-source question allowing direct reading and one requiring a matching index. Confirm that the direct reading claims only what it observed and that a refreshed generation does not rewrite the earlier query's record.
 
 ## Preserve deliberate local conventions
 

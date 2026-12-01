@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Reverse or retarget a control in flight
 
-Handle a new input before the old transition finishes.
+People change their mind while a control is still moving: they press Escape halfway through a drawer opening, or press its trigger again. Handle a new input before the old transition finishes.
 
 ## Rules
 

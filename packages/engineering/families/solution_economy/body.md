@@ -6,7 +6,7 @@ Choose a solution after understanding the outcome, its cause and the guarantees 
 
 Ask four questions:
 
-1. Can removing unnecessary behaviour satisfy the request? Is a proposed requirement unsupported, so it should be declined rather than implemented?
+1. Can removing unnecessary behaviour satisfy the request? Is a proposed requirement unsupported, so it should be declined instead of implemented?
 2. Does the component that owns this behaviour already provide a mechanism with the right meaning?
 3. Can the rule live where its state is owned, without a synchronized copy or translation layer?
 4. If new code is needed, what is the smallest coherent component whose lifecycle, failures and tests remain understandable?

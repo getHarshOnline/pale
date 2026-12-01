@@ -32,7 +32,7 @@ const context = await browser.newContext({
 });
 ```
 
-Those dimensions are an example, not a delivery requirement. Await `context.close()` to finish the video before saving or inspecting it. Each popup page has its own recording; capture and join it deliberately if the demonstrated route uses one. Watch the saved file through the action, result and end. A completed script alone does not establish a usable demonstration.
+Those dimensions are an example, not a delivery requirement. Await `context.close()` to finish the video before saving or inspecting it. Each popup page has its own recording; capture and join it deliberately if the demonstrated route uses one. Watch the saved file through the action, result and end. A script that completes can still leave a recording that fails to show the action, result or end.
 
 ## Worked example
 

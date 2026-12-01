@@ -19,7 +19,7 @@ Save the graph that ran with the inputs and output. The graph's node types, valu
 | Seed | Starting noise. Hold it when isolating one change and vary it when exploring. |
 | Adapter stack | Order and weight. If weights are separate for the drawing model and text encoder, record both. Check each licence. |
 
-A negative input changes a run only when the model and sampler use it as conditioning. A distilled model may skip that pass. Check the selected model's instructions. In that case, write the needed result in positive terms and use its supported controls. Combining conditionings by concatenation or averaging can change the result. Keep the combination with the graph.
+A negative input changes a run only when the model and sampler use it as conditioning. A distilled model may skip that pass, so check the selected model's instructions. Where it does, write the needed result in positive terms and use its supported controls. Combining conditionings by concatenation or averaging can change the result. Keep the combination with the graph.
 
 For image-to-image, low denoising can preserve a frame while changing its surface. High denoising can remake it. Runners count steps and strength differently. Record the pair with the runner. A mask limits the proposed edit. Compare the decoded pixels outside it and composite the edit over the original when they must remain unchanged. Check padding and softness at the join. Outpainting invents new content. A refiner or generative enlargement can invent detail and tiled passes can shift texture or color between regions. Inspect the whole frame. Repair a flaw before enlarging it.
 
@@ -28,6 +28,8 @@ A seed cannot ensure a repeat across hardware, precision, library versions or de
 ## Worked example
 
 A generated plate has the right object, but a reflection is too hard. Hold model, sampler, seed, dimensions and adapter weights. Use a soft mask on the reflection with low strength, then check the edited area and its edge at full size. Keep the unaffected pixels from the approved plate if the decoded output shifted them. Compare a second run after a runner update before using it on the rest of the plates.
+
+## Sources
 
 - [Diffusers image-to-image](https://huggingface.co/docs/diffusers/en/using-diffusers/img2img)
 - [Diffusers inpainting](https://huggingface.co/docs/diffusers/en/using-diffusers/inpaint)

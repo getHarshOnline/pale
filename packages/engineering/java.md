@@ -15,7 +15,7 @@ role_uses = [{ scope = "local", resource_id = "java" }]
 
 # Model Java states and dependencies explicitly
 
-Apply the common coding method with the repository's pinned Java version, build, modules, formatter and static checks. Use framework-specific guidance for behaviour supplied by a framework, and check what that repository actually configures.
+Apply [Change code so it fits](change.md) with the repository's pinned Java version, build, modules, formatter and static checks. Use framework-specific guidance for behaviour supplied by a framework, and check what that repository actually configures.
 
 ## Represent meaningful states in types
 
@@ -45,7 +45,7 @@ Check an API request's required fields and units before making a domain record. 
 
 ## Review Java service and persistence failures
 
-Apply the inherited Java guidance to the pinned version, actual build, changed files and check results supplied by the requesting task. Verify framework behaviour in the repository rather than assuming its defaults.
+Apply the Java guidance above to the pinned version, actual build, changed files and check results supplied by the requesting task. Verify framework behaviour in the repository rather than assuming its defaults.
 
 Look for reachable failures from:
 

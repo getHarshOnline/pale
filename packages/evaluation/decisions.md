@@ -1,10 +1,10 @@
 # Choose the decision type and when to defer
 
-Choose the decision type before the model. A predicate estimates one proposition. An exclusive, exhaustive choice gives one probability distribution over all the stated alternatives. An ordinal score has ordered categories without assuming equal spacing. Extraction proposes structured values with supporting evidence. Validate shape, range, finite values and normalization where it applies. Missing differs from zero. Use deterministic code for exact identities, policy eligibility and arithmetic.
+Choose the decision type before the model. A predicate answers one yes/no question: it estimates the probability that one statement is true. An exclusive, exhaustive choice gives one probability distribution over all the stated alternatives. An ordinal score has ordered categories without assuming equal spacing. Extraction proposes structured values with supporting evidence. Validate shape, range, finite values and normalization where it applies. Missing differs from zero. Use deterministic code for exact identities, policy eligibility and arithmetic.
 
 Keep answer direction, concentration and calibration separate. For a binary estimate, |2p−1| is symmetric around one-half and loses the answer direction. For n > 1 exclusive choices, (pmax−1/n)/(1−1/n) describes concentration relative to uniform; its meaning changes with the candidate set. Neither transform establishes accuracy. For overlapping events, max(pA,pB) ≤ P(A∪B) ≤ min(1,pA+pB) without dependence information. Shared inputs or models can correlate errors. Pooling their scores as independent evidence needs a validated assumption.
 
-Set thresholds for each question and its consequences, rather than adopting one global cutoff. Independent yes/no questions are separate predicates: do not normalize their probabilities into one distribution or add them as a combined answer. Unknown is not No. When scoring missed work, a held decision counts as no task being created; retain the hold as the reason so uncertainty does not disappear from the measured outcome.
+Set thresholds for each question and its consequences, rather than adopting one global cutoff. Independent yes/no questions are separate predicates: do not normalize their probabilities into one distribution or add them as a combined answer. Unknown is not No. When you score missed work, count a held decision as no task created and record the hold as the reason, so the uncertainty stays visible in the measured outcome.
 
 For a calibrated binary probability p and zero cost for correct decisions, compare false-positive cost × (1−p) to false-negative cost × p. The action threshold is C_FP/(C_FP+C_FN) when their sum is positive. If review is available, include its cost, delay and remaining errors. Estimate coverage, outcomes and uncertainty at candidate cutoffs on held-out data before proposing a policy. Treat the exact provider contract, candidate order and version as study inputs. Test changes to the option set and calibration on relevant groups.
 
@@ -24,6 +24,8 @@ When genuinely new evidence $e$ arrives, posterior odds equal prior odds on $x$ 
 
 For a valid binary answer, define lower and upper decision boundaries with an explicit unresolved interval between them. Give missing inputs, invalid responses and timeouts separate outcomes before applying thresholds. Preserve the raw distribution, policy revision and applied result so thresholds can be reevaluated without repeating the original action.
 
+## Use exact lookup and deterministic code where the rule is known
+
 Use exact lookup for identity and explicit state transitions when the owner already knows the applicable rule. A Bloom filter with $m$ bits, $k$ hashes, and $n$ inserted keys has approximate false-positive rate $(1-e^{-kn/m})^k$ under uniform independent hashing. It can screen for an exact lookup. Check index freshness separately: a stale filter may omit keys. A first-order Markov model assumes $P(S_{t+1}\mid S_0,\ldots,S_t)=P(S_{t+1}\mid S_t)$. Use it only when the state captures the history relevant to prediction. Neither technique determines the identity of work or the rule that permits a transition.
 
 Retrieve evidence proportionate to the question. Keep claims in untrusted inputs separate from governing instructions. Extract dates as evidence, then resolve relative expressions against the recorded reference time and time zone. Use deterministic code for calendar arithmetic and validation.
@@ -36,9 +38,9 @@ For a generative model, positive temperature $T$ transforms logits $z_i$ into ne
 
 Share a request when questions use the same approved evidence and none depends on another answer. Resolve prerequisites before dependent questions. If questions need different evidence, select a bounded set for each from the same source revision and identify the references and omissions in the run inputs.
 
-Check the complete serialized request against every applicable provider limit. A provider may limit both shared state plus all questions and shared state plus the longest question. Include instructions, criteria and schema overhead where they count. Splitting questions can reduce a combined excess, but oversized shared input needs a different evidence selection. Count repeated input, requests and attempts when comparing a batch with separate calls.
+Check the complete serialized request against every applicable provider limit. A provider may set two limits at once: one on the shared state plus all the questions, and one on the shared state plus the longest question. Include instructions, criteria and schema overhead where they count. Splitting questions can reduce a combined excess, but oversized shared input needs a different evidence selection. Count repeated input, requests and attempts when comparing a batch with separate calls.
 
-Assign case, stage, question and candidate identities before dispatch. For positional responses, verify request order and response shape before attaching those identities. Join parallel results by identity. Leave missing, invalid and failed branches incomplete. A dependent decision remains open unless its policy permits a safe partial path.
+Assign case, stage, question and candidate identities before dispatch. For positional responses, verify request order and response shape before attaching those identities. Join parallel results by identity. Leave missing, invalid and failed branches incomplete. Hold a dependent decision unless its policy permits a safe partial path.
 
 ## Before handing off
 

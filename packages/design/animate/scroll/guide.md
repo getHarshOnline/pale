@@ -14,13 +14,13 @@ exposure = "internal"
 
 Adapted from the Claude Skills Project’s MIT-licensed [scroll-reveal-libraries guide](https://github.com/freshtechbro/claudedesignskills/tree/1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd/.claude/skills/scroll-reveal-libraries). The licence travels with this guide.
 
-Scroll is the reader's own motion through a document. This skill implements a selected page treatment while preserving that control. Art direction and the brief decide its expressive purpose; implementation must not substitute a compulsory entrance style. Engine constraints (static-first markup, the style and module profiles, vendored modules, the mount contract) are the project’s module loading and mount guide; this skill never restates them.
+Scroll is the reader's own motion through a document. This guide implements a selected page treatment and leaves that control with the reader. Art direction and the brief decide its expressive purpose; the implementation must not substitute a compulsory entrance style. The project’s module loading and mount guide holds the engine constraints (static-first markup, the style and module profiles, vendored modules, the mount contract), and this guide never restates them.
 
 ## Before writing
 
 1. **Name the meaning** → [Show what happens first, “Order encodes causality”](../temporal-hierarchy.md#order-encodes-causality); bring back what arriving in order explains: a step reaching its place, a stage of a narrative, a figure read in order. "It looks more alive" is not a meaning.
 2. **Match the expressive range** → [Choose a visual direction from the actual brief](../../art-direction.md) explains how to choose emphasis from the brief. A system may reserve entry motion for its strongest level; use the actual project’s rule and choose the region whose arrival matters.
-3. **Never blanket** → one reveal on every section is the same-entrance tell ([Inspect an interface in its rendered context](../../inspect.md)); it fails whichever mechanism draws it. Bring back the short list of regions the template marks with `data-reveal`.
+3. **Never blanket** → one reveal on every section gives every section the same entrance ([Inspect an interface in its rendered context](../../inspect.md)); it fails whichever mechanism draws it. Bring back the short list of regions the template marks with `data-reveal`.
 4. **Never delay content** → [Choose feedback roles and timing, “2. Rules”](../feedback-roles.md#2-rules); the element is readable and operable in its final state before, during and without the effect.
 5. **Island or page?** → a scroll-linked figure, field or diagram is an island ([Compose and check a live visual region](../../figures.md)); its motion follows [Build a page animation with Motion](../motion/guide.md) or [Build a page animation with anime.js](../animejs/guide.md), and only its trigger is here.
 6. **Choose the mechanism**; the lightest one that expresses the change wins ([Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job)):
@@ -38,8 +38,8 @@ Scroll is the reader's own motion through a document. This skill implements a se
 ## Core rules
 
 - **Visible without scripts.** No stylesheet or markup hides, offsets or disables an element before a script has run and chosen to animate it; the hidden start state is applied by the script.
-- **Choose the authored arrival.** Depth, light, translation, masking or another supported treatment may fit the reference the project uses and world. Repeating an unchosen preset on every section is the tell, not the mere presence of translation ([Use browser scroll timelines and arrival observers](native-scroll.md)).
-- **Timing from tokens.** Durations and easings are the role's tokens ([Design motion that helps people use the interface](../../animate.md) motion implementation); never data-attribute numbers.
+- **Choose the authored arrival.** Depth, light, translation, masking or another supported treatment may fit the project’s reference and its world. What to look for is an unchosen preset repeated on every section, not the mere presence of translation ([Use browser scroll timelines and arrival observers](native-scroll.md)).
+- **Timing from tokens.** Durations and easings come from the role's tokens, as [Design motion that helps people use the interface](../../animate.md) sets out for motion implementation, never from numbers in data attributes.
 - **The reduced state is designed.** A reveal or scroll-linked figure reduces to a light change or an instant state that lands, never to nothing. Rules: [Design the reduced-motion alternative](../reduced-motion.md); the code is in [Use browser scroll timelines and arrival observers](native-scroll.md).
 - **Operable throughout.** Nothing in or under a reveal loses pointer or keyboard access while waiting to animate ([Make the browser task accessible](../../access/web.md)).
 - **Once.** A reveal plays once and never replays when scrolling back.

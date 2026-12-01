@@ -1,5 +1,7 @@
 # Verify what the staged change contains
 
+Staging can pick up a path you did not intend, or bytes that differ from the file you reviewed. Use this before staging, so that the index ends up holding exactly the paths and bytes you meant.
+
 ## Verify the exact staged change
 
 Before staging, identify repository root, intended index, baseline tree and permitted paths. Distinguish already staged entries from working-file contents. For additions, deletions and mode changes, specify what the index should contain afterward.

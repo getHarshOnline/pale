@@ -2,7 +2,7 @@
 
 Use this method after another assessment establishes that consent matters to a specific operation. Check whether the evidence supports usable consent for that exact use and what withdrawal changes. This method does not select consent as the basis for authority, write notices, collect consent, manage a consent platform, erase data or attest legal validity.
 
-## Bind the permission coordinates
+## Define the exact permission
 
 Identify exactly what a consent record covers:
 
@@ -51,23 +51,23 @@ Have purpose, operation, controller or relying actor, data scope, recipient, int
 
 Failure on any required dimension makes consent unusable for that operation. Do not average strengths or replace underlying evidence with a provider's “consented” flag.
 
-## Resolve a typed consent state
+## State what the consent evidence supports
 
 Return one of these evidence states for the exact permission scope:
 
-- **absent** — no candidate record of affirmative permission exists;
-- **captured but unverified** — a record exists, but attribution, scope, presented information, integrity or another validity condition remains unresolved;
-- **usable** — every required condition is supported for the operation and period;
-- **scope mismatch** — valid evidence may exist for other purposes, data, actors, destinations or uses;
-- **expired** — the specified period or review condition has ended;
-- **superseded** — a later decision or material scope change replaces the record;
-- **withdrawn** — attributable withdrawal applies to this scope from its effective time;
-- **disputed** — the person, record owner or evidence raises a material conflict; or
-- **unavailable** — the consent owner cannot supply the record or authoritative state.
+- **absent**: no candidate record of affirmative permission exists;
+- **captured but unverified**: a record exists, but attribution, scope, presented information, integrity or another validity condition remains unresolved;
+- **usable**: every required condition is supported for the operation and period;
+- **scope mismatch**: valid evidence may exist for other purposes, data, actors, destinations or uses;
+- **expired**: the specified period or review condition has ended;
+- **superseded**: a later decision or material scope change replaces the record;
+- **withdrawn**: attributable withdrawal applies to this scope from its effective time;
+- **disputed**: the person, record owner or evidence raises a material conflict; or
+- **unavailable**: the consent owner cannot supply the record or authoritative state.
 
 This state informs another operation's assessment. It does not instruct anyone to collect, publish, retain, delete or make contact.
 
-## Treat withdrawal as a forward control with a lifecycle
+## Follow withdrawal forward from when it takes effect
 
 Identify the person, permission scope, attributable withdrawal act, receipt time, effective time and responsible owner. Make withdrawal no harder than the relevant grant path permits. Do not require an unrelated account, explanation or new disclosure merely to express withdrawal.
 
@@ -84,17 +84,17 @@ Later permission can make future operations eligible only within its new scope a
 
 ## Reconcile withdrawal across owners
 
-If a relying system keeps its own view of permission or permits downstream use, identify each affected owner and operation. Fix the permission revision, affected scope, withdrawal's effective time and authoritative revision recording it. Distinguish the owner's record, each delivery attempt, recipient acknowledgement and inspection of recipient state. An acknowledgement establishes only the stage it records. Confirm reconciliation only when the recipient's observed state covers the exact permission, scope and effective revision. Show missing, stale and unknown recipients.
+If a relying system keeps its own view of permission or permits downstream use, identify each affected owner and operation. Pin down the permission revision, the affected scope, the withdrawal's effective time and the authoritative revision that records it. Distinguish the owner's record, each delivery attempt, recipient acknowledgement and inspection of recipient state. An acknowledgement establishes only the stage it records. Confirm reconciliation only when the recipient's observed state covers the exact permission, scope and effective revision. Show missing, stale and unknown recipients.
 
-For systems that restore earlier state, verify that a stale view cannot reopen withdrawn use. Before permitting use, compare restored state with current authority or an independently retained record of applicable revocations. If current authority cannot be established, hold the affected use. Preserve earlier use receipts as history. Proof that access stopped differs from proof that copies or derivatives were erased. A new grant needs its own scope and authority before future use may proceed.
+For systems that restore earlier state, verify that a stale view cannot reopen withdrawn use. Before permitting use, compare restored state with current authority or an independently retained record of applicable revocations. If current authority cannot be established, hold the affected use. Keep the records of earlier use as history. Proof that access stopped differs from proof that copies or derivatives were erased. A new grant needs its own scope and authority before future use may proceed.
 
-## Fail closed in composition
+## Keep dependent use stopped without usable consent
 
 When a personal-data assessment requires consent, only a **usable** state matching every required dimension supports that branch. Any other state means stop, redesign more narrowly or request specific missing evidence from the consent owner. Switching to another basis after consent fails requires independent applicability research establishing that basis for the same operation.
 
 If consent is not the applicable basis, do not add this method as a decorative assurance step. Identify the actual basis and keep separate opt-out, objection, preference, publication permission, confidentiality and relationship controls with their owners.
 
-## Produce the consent dossier
+## Return the consent assessment
 
 Include in the assessment result:
 

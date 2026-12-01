@@ -2,7 +2,7 @@
 
 Review a specific part of the system by following attacker- or environment-controlled input to protected data, decisions and actions. Establish identities, trust relationships, privileges, sensitive data, public entry points, dependencies and deployment assumptions. A finding needs a reachable path, consequence and missing protection.
 
-For each path, check authentication and permission, input size and shape, parsing, normalization, query and command construction, file paths, output encoding, request integrity, replay, rate or resource exhaustion, and information disclosed on failure. Follow protected data through collection, use, logs, traces, caches, artifacts, backups and deletion or expiry. Secrets need a justified runtime source and must stay out of source code, client-visible output, diagnostics and generated evidence.
+For each path, check authentication and permission, input size and shape, parsing, normalization, query and command construction, file paths, output encoding, request integrity, replay, rate or resource exhaustion, and information disclosed on failure. Follow protected data through collection, use, logs, traces, caches, artifacts, backups and deletion or expiry. Secrets need a justified runtime source and must stay out of source code, client-visible output, diagnostics and the output that checks produce.
 
 For dependencies, establish where the exact locked version came from and whether the affected component is reachable. A vulnerability report is a reason to investigate that path in this system.
 
@@ -24,7 +24,7 @@ Check request permission as a separate behaviour. In the approved environment, f
 
 ## Report the reachable failure
 
-Rank findings by achievable conditions, consequence, reach, existing guards, detectability and recovery. Keep an unestablished path as a hypothesis with the missing evidence. Strengthen a report with safe reproduction and source reading; do not expose a secret or demonstrate a real exploit just to make the report more persuasive.
+Rank findings by achievable conditions, consequence, reach, existing guards, detectability and recovery. Report a path you could not show to be reachable as a hypothesis, and name the evidence still missing. Strengthen a report with safe reproduction and source reading; do not expose a secret or demonstrate a real exploit just to make the report more persuasive.
 
 In the review reply, explain the protected asset, trust relationship, reachable path, controls inspected, finding, contrary evidence, uncertainty, defensive change and the check needed. Permission to review does not by itself grant permission to scan, exploit, rotate credentials, patch or disclose.
 

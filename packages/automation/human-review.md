@@ -46,9 +46,9 @@ Keep the accepted decision distinct from the observed change. Read the owning sy
 
 Test a valid exception, a requirement that still blocks action, an expired or out-of-scope decision, a changed revision, changed content under a duplicate identity, and an unaccepted handover. Read the unchanged original, accepted review, actual effect and current responsibility separately.
 
-## Escalate a coverage failure without transferring the work
+## Escalate a gap in responder coverage without transferring the work
 
-Identify the open duty, required coverage, response window and current evidence of available responders. A named role or roster entry does not establish availability. Distinguish routine delay, missing or stale availability evidence, and a verified breach of the owner's threshold. Preserve the original duty and evidence when opening a handoff or escalation.
+Identify the open duty, the responder coverage it requires, the response window and current evidence of who is available. A named role or roster entry does not establish availability. Distinguish routine delay, missing or stale availability evidence, and a verified breach of the owner's threshold. Preserve the original duty and evidence when opening a handoff or escalation.
 
 Before publishing an alert, check the current escalation rule, destination, disclosure permission and expiry. Keep one identity for that escalation. Send the minimum permitted alert, with a protected reference where allowed. Check access to the underlying evidence again when the reference is opened. Leave an absent, ambiguous, stale or revoked route pending for its owner. An alternate destination needs its own declared route and current permission.
 

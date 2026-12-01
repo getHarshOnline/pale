@@ -8,6 +8,8 @@ exposure = "internal"
 
 # Check who owns a running process
 
+Use this before startup or cleanup, to identify the executable, instance, supervisor and process identity before you signal anything.
+
 ## Check process ownership before startup or cleanup
 
 Identify executable, launch settings, instance, supervisor and actual process identity. Inspect startup prerequisites and the stop procedure before launching. A busy port, process name or numeric PID identifies a possible conflict, not permission to kill it. Before signalling, require a live process handle or equivalent identity tied to the owning service. Leave missing, stale or ambiguous identities alone. Recheck if a delayed action could hit a replacement process.

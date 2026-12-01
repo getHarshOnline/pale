@@ -8,11 +8,11 @@ exposure = "internal"
 
 # Explain what a search result can do
 
-Use this when search needs grouping, a no-match state or an honest unavailable response.
+Use this when search needs grouping, a no-match state or an honest message that a provider is unavailable.
 
-Show empty, no-match, pending, unavailable, failed and complete states where they can occur. A count can be a status message without turning the whole list into repeated announcements or moving focus on every query. Verify actual announcement and input behavior. Project search fields, weighting, expansion, index limits and provider configuration remain native inputs.
+Show empty, no-match, pending, unavailable, failed and complete states where they can occur. A count can be a status message without turning the whole list into repeated announcements or moving focus on every query. Verify actual announcement and input behavior. The project supplies its own search fields, weighting, expansion, index limits and provider configuration.
 
-Group results by a relation the person can predict: destinations, documents or actions, for example. Show enough context to identify the destination and effect. If several result kinds appear, preserve the actual labels and one active item. Do not invent ranks, results or provider counts. An unavailable provider can still leave useful local results visible. Use a status message for the count where it helps, and announce changes without rereading every result.
+Group results by a relation the person can predict: destinations, documents or actions, for example. Show enough context to identify the destination and effect. If several result kinds appear, preserve the actual labels and one active item. Do not invent ranks, results or provider counts. An unavailable provider can still leave useful local results visible.
 
 ## Worked example: local results while a provider is unavailable
 

@@ -1,6 +1,6 @@
 # Trace evaluation inputs and compare runs
 
-Fix the claim, case snapshot, method, prompt and shared dependencies, workflow and adapter, model and settings, validator, output schema, execution mode and available evidence. Distinguish a case, an assessment of it and a provider attempt. Keep raw output, normalized result, evaluator observation and accepted decision separately inspectable. Traces and scores record observations; the system that owns an action establishes whether it occurred.
+Before comparing runs, fix what each one used: the claim and case snapshot; the method, prompt and shared dependencies; the workflow and adapter; the model and its settings; the validator and output schema; the execution mode; and the evidence available. Distinguish a case, an assessment of it and a provider attempt. Keep raw output, normalized result, evaluator observation and accepted decision separately inspectable. Traces and scores record observations; the system that owns an action establishes whether it occurred.
 
 For a replay of one stage, hold upstream outputs fixed and vary the target stage. For an end-to-end replay, regenerate upstream outputs under the candidate. Pair cases when the question and data permit it. Exclude later labels and outcomes from decision-time inputs, and prevent replay from taking live actions. Count failed attempts, retries, fallback, shadow calls and review in cost and coverage. Resolve disputed labels with independent evidence; leave unresolved cases visible instead of treating them as negative outcomes.
 

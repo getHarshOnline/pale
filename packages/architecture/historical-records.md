@@ -10,12 +10,12 @@ see_also = [{ scope = "local", resource_id = "rebuild-archive" }, { scope = "loc
 
 <a id="check"></a>
 
-If an outcome record depends on exact bytes, associate it with an immutable revision and digest under the owner's retention rules. A mutable view may point to the latest version. Test that the older record still resolves after the view changes, including a move of the storage location.
+When an outcome record, the record of a result, depends on exact bytes, tie it to an immutable revision and the hash of those bytes, under the owner's retention rules. A mutable view may point to the latest version. Test that the older record still resolves after the view changes, including a move of the storage location.
 
-For each required artifact, read preserved bytes or rebuild from the exact saved inputs, configuration and tool revision. Compare the result with the original digest. Identify whether recovery used retained bytes or a verified rebuild, or produced different bytes or no result. If exact reproduction is impossible, retain the original while policy permits and a claim depends on it. Leave the claim unproved when required bytes cannot be recovered. A digest match establishes content identity; possession history, rights and permission to use restored state need separate checks.
+For each required artifact, read preserved bytes or rebuild from the exact saved inputs, configuration and tool revision. Compare the result with the original hash. Identify whether recovery used retained bytes or a verified rebuild, or produced different bytes or no result. If exact reproduction is impossible, retain the original while policy permits and a claim depends on it. Leave the claim unproved when required bytes cannot be recovered. A matching hash shows the bytes are the same; who has held them, the rights to them and permission to use the restored state each need their own check.
 
 ## Before handing off
 
 - [ ] Name the original record, its owner and what the recovery needs to show.
 - [ ] Compare the recovered bytes and references with the original record.
-- [ ] Keep questions open when a recovery claim cannot be checked.
+- [ ] Leave a recovery claim unproved when it cannot be checked.

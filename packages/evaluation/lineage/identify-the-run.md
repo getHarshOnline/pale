@@ -2,7 +2,7 @@
 
 ## Verify release and runtime evidence separately
 
-Match each claim to evidence that can establish it. Release evidence identifies the exact manifest or tagged revision, its artifact inventory and who attested to the release. A runtime artifact identifies the result, producer, run, attempt, selected configuration and inputs. Permission to use inputs or deliver a result identifies the actor, protected material, operation, destination and validity. Keep these decisions separate even when one owner or key serves several roles.
+Match each claim to evidence that can establish it. Release evidence identifies the exact manifest or tagged revision, its artifact inventory and who attested to the release. A runtime artifact identifies the result, producer, run, attempt, selected configuration and inputs. Permission to use inputs or deliver a result identifies the actor, protected material, operation, destination and validity. Keep the three separate even when one owner or key serves several roles.
 
 Verify each signature under the rules for its evidence type. Resolve the canonical signed bytes, signature domain, signer role, key revision and applicable validity or revocation policy. Before accepting a runtime artifact, compare its verified bytes and identities with the selected attempt and result. A verified release manifest supports claims about its listed contents. The runtime result still needs the signature or attestation required by its own contract. Current use and delivery require their own permission checks.
 

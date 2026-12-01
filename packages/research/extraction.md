@@ -11,7 +11,7 @@ Choose the least uncertain route that meets the required output schema and error
 
 Use deterministic parsing for stable syntax with recognisable failures. Use model interpretation for named ambiguities where rules would be brittle or uneconomical and outputs can still be constrained and checked. A parser miss cannot establish that the model's answer is correct.
 
-For each route, define accepted, rejected, low-confidence, conflicting and unparseable results. Validate structure and meaning. Keep source spans or references for consequential fields, and measure accuracy by input class so a reliable majority cannot hide a dangerous minority. Set an owner or human-review threshold where automated evidence cannot support the consequence.
+For each route, define accepted, rejected, low-confidence, conflicting and unparseable results. Validate structure and meaning. Keep source spans or references for consequential fields, and measure accuracy by input class so a reliable majority cannot hide a dangerous minority. Where a wrong value would cost too much to rest on automated evidence alone, set the threshold at which the owner or a person reviews it.
 
 Compare hybrid approaches by maintenance and failure cost alongside accuracy. In the design or review, return the chosen route, ambiguity classes, validation and confidence rules, evaluation cases, fallback, cost limits and stopping conditions. Actual parsers, models, credentials, execution and stored outputs remain with their owning systems.
 

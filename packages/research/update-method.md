@@ -1,5 +1,7 @@
 # Compare new evidence with an accepted baseline
 
+Use this when new evidence might change a claim its owner has already accepted. It returns a proposed finding for that owner to accept or reject.
+
 ## Establish the accepted claim
 
 Identify the claim and baseline version, owner, previous evidence, conditions that make a change material and possible decisions. Distinguish the accepted position, proposed interpretations and earlier observations. Before screening new material, state what would strengthen, narrow, contradict or leave the claim intact. If the baseline cannot be identified, preserve the new evidence and hold the update.
@@ -12,7 +14,7 @@ Compare direct follow-up with the strongest available contradictory or null find
 
 ## Connect evidence across the claimed stages
 
-Trace observed input to the decision-relevant outcome. For each transition, define what counts as reaching the next stage and identify entity, event, observation window, unit and denominator. A stage label establishes the wording used. Check its definition and underlying records before treating a new label on the same number as movement through the process.
+Trace observed input to the decision-relevant outcome. For each transition, define what counts as reaching the next stage and identify entity, event, observation window, unit and denominator. A stage's label tells you only what it is called. Check its definition and the records behind it before you read a new label on the same number as progress through the process.
 
 Join successive stages with stable identifiers or independently checked linkage. Align eligibility, time windows, weights and measurement unit. Account for one-to-many events, repeated observations, expiry and unmatched records before calculating conversion. Distinguish unmeasured, inaccessible, pending and observed zero. Equal totals can describe different populations; a later aggregate cannot fill an earlier cohort gap.
 
@@ -22,6 +24,6 @@ Test the strongest rival explanation, including reporting lag or changed measure
 
 ## Return a proposed finding
 
-For each affected criterion, give the previous claim, new evidence, what changed and why, proposed conclusion and what would reopen review. Distinguish material change, no material change within inspected coverage and insufficient evidence. Preserve the search coverage even when the conclusion stands. An incomplete route that could hide a decision-changing observation remains unresolved.
+For each affected criterion, give the previous claim, new evidence, what changed and why, proposed conclusion and what would reopen review. Distinguish material change, no material change within inspected coverage and insufficient evidence. Preserve the search coverage even when the conclusion stands. If a search route you could not finish might hide an observation that would change the decision, that route remains unresolved.
 
-Deliver the assessment for the owner to accept or reject. That owner controls the accepted version, history, records and follow-on actions. Scheduling collection or updating an accepted store are separate tasks.
+Deliver the assessment for the owner to accept or reject. That owner controls the accepted version, history, records and follow-on actions. Scheduling the collection of evidence and updating the store that holds the accepted claims are separate tasks.

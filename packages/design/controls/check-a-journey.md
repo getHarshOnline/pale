@@ -10,9 +10,9 @@ exposure = "internal"
 
 Use this after a component change that affects navigation, data, drafts or the result of an action.
 
-Use real input against the actual component and native operation. Include the relevant slow response, rapid repeat, abandonment, error, retry, handoff and return path. Keep drafts and selection visible while testing those transitions. Inspect the chosen input and presentation combinations, including composition input or blocked persistence where reached. Report the states actually run; there is no requirement to generate a new atlas for an isolated repair.
+Use real input against the actual component and native operation. Include the relevant slow response, rapid repeat, abandonment, error, retry, handoff and return path. Keep drafts and selection visible while testing those transitions. Try the input and display combinations you chose, including typing through an input method and a browser that blocks storage, where the journey reaches them. Report the states you actually ran; an isolated repair does not need a new atlas of every state.
 
-Separate measured operability, visual quality and successful outcome in the service. A beautiful capture can conceal an inert control. A completed local action can leave a provider step unfinished. An illustrative film can depict a state without implementing its controls, but must not falsely claim a live capability. Keep component contracts, strings, draft schemas, storage keys, service bindings and final acceptance with their respective project owners.
+Report separately whether the control works, how it looks and whether the service completed the action. A beautiful capture can conceal an inert control. A completed local action can leave a provider step unfinished. An illustrative film can depict a state without implementing its controls, but must not falsely claim a live capability. Keep component contracts, strings, draft schemas, storage keys, service bindings and final acceptance with their respective project owners.
 
 ## Run the paths a component actually exposes
 
@@ -29,4 +29,4 @@ Walk the path when optional features fail. Endnotes should still link back to th
 
 ## Worked example: retry a form safely
 
-Enter valid text, force a slow response, press Submit twice and then return to the form after failure. Check that the draft remains, that only one request reached the service, that the explanation names the cause, and that focus lands where the person can recover. Try a retry and compare the result with the service’s read-back. If the test only ran against a stub, record the request behavior separately from the service outcome.
+Enter valid text, force a slow response, press Submit twice and then return to the form after failure. Check that the draft remains, that only one request reached the service, that the explanation names the cause, and that focus lands where the person can recover. Retry, then compare what the form reports with what the service actually recorded. If the test only ran against a stub, record the request behavior separately from the service outcome.

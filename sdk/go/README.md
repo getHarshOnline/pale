@@ -145,21 +145,21 @@ Authoring navigation returns typed source locations and reusable resolved or com
 
 API failures use `DiagnosticError`. Read its typed fields or preserve `Canonical`; do not parse the error message as a protocol. A `BridgeError` reports client or handle misuse, or a bridge failure. It contains `Code` and `Message`, without SDK diagnostic or source-correction fields.
 
-`DiagnosticError.Identity` comes directly from the SDK. `AuthoringCorrections` and nullable `AuthoringLocation` retain exact compiler-proved source evidence. Match a correction's expected source at its labelled path before applying it; these copied values do not authorize a write and remain readable after client closure. The Go source and private native library must be rebuilt together; missing diagnostic metadata is rejected, not silently treated as absent evidence.
+`DiagnosticError.Identity` comes directly from the SDK. `AuthoringCorrections` and nullable `AuthoringLocation` carry the exact corrections and source location the compiler proved. Match a correction's expected source at its labelled path before applying it. These are copied values: they stay readable after the client closes, and holding one gives no permission to write. Rebuild the Go source and the private native library together; missing diagnostic metadata is rejected, not silently treated as absent evidence.
 
 ## Compilation and configuration review
 
 - `CompilePortableWorkspace()` compiles an explicit set of labelled source bytes. It does not scan the current directory.
 - `InspectStandaloneAuthoring()` reads grammar facts for a selected document role. `InspectAuthoring()` on a workspace or profile reads those facts from its retained compilation. These methods return typed `AuthoringInspection` values; Go does not reconstruct the grammar.
 - Effective-profile operations keep declared intent, portable effective state, and private machine realization separate.
-- `InspectLocalControlStore()` observes one selected store without creating or repairing it. Physical `Ready` is not writer or resident admission.
+- `InspectLocalControlStore()` observes one selected store without creating or repairing it. `Ready` is the store's physical state; it does not admit a writer or a resident.
 - Configuration improvement uses consuming review stages. Copies of a stage share the same consumption state. Failed preparation leaves its explanation available for retry; commit requires the same explanation handle that prepared the candidate, not another explanation with equal contents.
 - `PreviewLocalConfigurationImprovement(LocalConfigurationImprovementRequest{...})` captures `BaselineManifest` and `CandidateManifest` with common `ProjectID`, `ExecutionWorkspaceID`, and `MachineID` selectors. It returns the same preview handle. Only the baseline supplies Package content; no candidate Package installation is required.
-- Observation delta and visual-lens requests expose only the API's cooperative preflight cancellation result. Other calls do not claim in-flight cancellation.
+- Observation delta and visual-lens requests report only whether a cooperative cancellation requested before they start took effect. Other calls do not claim to cancel work already in progress.
 
-Calls are synchronous. A client serializes its native calls, response decoding, and closure. Do not treat a method call as background work merely because its input or result is small.
+Calls are synchronous. A client serializes its native calls, response decoding, and closure. Each call blocks until it returns, however small its input or result.
 
-An accepted, rejected, cancelled, or caller-proved stale configuration preview is an effect-free review result. It does not change source or grant authority. Local publication and materialization methods are different: they cross bounded native I/O and require their exact admission, receipt, read-back, and reconciliation rules.
+A configuration preview, whether accepted, rejected, cancelled or proved stale by the caller, is a review result only: it changes no source and grants no authority. Local publication and materialization methods are different: they cross bounded native I/O, and each requires its own exact admission, receipt, read-back and reconciliation rules.
 
 `Client.CompiledInterfaceIdentity()` reports compiled SDK version, interface and target claims. `LocalCompilation.VerifyCurrentExecutableBinding()` checks the current host executable against the captured workspace binding, not the loaded native library's bytes. Neither call observes a resident or establishes process health. Local settlement checks this same binding before making changes. A workspace bound to a separate Pale CLI executable cannot be settled directly from a Go host.
 
@@ -171,7 +171,7 @@ After building the native library, run the Go tests from `sdk/go`:
 go test ./...
 ```
 
-The public Go API contains no C types. Requests are copied into bounded Rust-owned memory, and responses are copied back into Go-owned values. Tests under `tests/` load the real native library and replay the canonical cross-leaf contract, diagnostic, workspace, improvement, and native-action cases. The runtime capability assertion detects missing or extra Go operations. Effectful local publication and settlement tests use only a temporary workspace and require exact receipt and owner read-back convergence.
+The public Go API contains no C types. Requests are copied into bounded Rust-owned memory, and responses are copied back into Go-owned values. Tests under `tests/` load the real native library and replay the canonical cross-leaf contract, diagnostic, workspace, improvement, and native-action cases. The runtime capability assertion detects missing or extra Go operations. The tests that run local publication and settlement work only in a temporary workspace, and they pass only when the receipt and the owner's read-back agree exactly.
 
 ## Generated native contracts
 

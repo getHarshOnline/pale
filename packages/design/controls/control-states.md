@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Keep a control understandable in every state
 
-Use this when drawing or repairing a button, link, field, disclosure or choice. A state needs both a meaning and a carrier.
+Use this when drawing or repairing a button, link, field, disclosure or choice. A state needs both a meaning and a cue that carries it.
 
 | State | Keep visible | Try this to expose a fault |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Use this when drawing or repairing a button, link, field, disclosure or choice. 
 
 For each control kind, use one shared component contract. A field has a visible label, filled and invalid states. A disclosure names its contents and exposes whether they are open. A toggle shows its current value at rest. A command trigger is a real control at every width. A card with several links is a container. A whole-card link has one destination, a clear accessible name and ordinary link behavior.
 
-Focus, hover, a held choice and an error can occur together. Let each keep its carrier. Check actual input at normal size, including pointer, keyboard and touch where the product supports them. For a new component family, build a working state fixture. For an isolated repair, exercise the reachable states in the actual component.
+Focus, hover, a held choice and an error can occur together. Let each keep its own cue. Check actual input at normal size, including pointer, keyboard and touch where the product supports them. For a new component family, build a working state fixture. For an isolated repair, exercise the reachable states in the actual component.
 
 ## Keep the causes of state independent
 

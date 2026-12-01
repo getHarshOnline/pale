@@ -1,6 +1,6 @@
 # Keep a candidate's review history
 
-Separate production from evaluation when shared assumptions would make self-review materially less trustworthy. Separation reduces that bias; quality still needs evidence.
+Separate producing the candidate from evaluating it when shared assumptions would make self-review materially less trustworthy. Separation reduces that bias; quality still needs evidence.
 
 Before evaluation, fix the brief, permissions, available evidence, blocking criteria, rubric, budgets and candidate identity. Use deterministic checks for mechanical requirements. The generator produces a candidate within scope and answers prior findings; its rationale is not evidence that the result works. The evaluator receives the fixed candidate, applies a rubric with concrete examples, cites evidence for each criterion and leaves the artifact unchanged.
 

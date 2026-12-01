@@ -39,10 +39,10 @@ Keep the scope explicit. A new page or delivery review covers all applicable row
 | Audience wording | Keep necessary explanation and disclosure; move internal production commentary to its owning records. |
 | Contact and help | Exercise supplied call, message, map and help links; omit details the source does not supply. |
 | Legal and utility routes | Verify the pages required by the product’s actual collection and service arrangements. |
-| Intake | Check who receives it, what happens next and what the provider actually confirms. |
+| Intake | For a form or other intake, check who receives it, what happens next and what the provider actually confirms. |
 | Image layout and first paint | Observe reserved image space and layout shifts; identify the actual largest-paint element and its loading priority. |
 | Media and fonts | Measure delivered media against the project’s budget and inspect the face that actually rendered. |
-| Motion and preferences | Check that interface feedback follows the action it answers. An intentionally living field keeps its own declared slow clock, suspends when hidden and reduces or stills under reduced motion. Exercise pause, explicit preference and system routes where offered; judge an authored film on its own timeline. |
+| Motion and preferences | Check that interface feedback follows the action it answers. A field designed to move continuously runs on its own declared slow clock, suspends when hidden, and reduces or stills under reduced motion. Exercise pause, explicit preference and system routes where offered; judge an authored film on its own timeline. |
 | Designed renditions | Read supported dark, reduced and narrow treatments for intact meaning, hierarchy and accessible controls. |
 | Capability loss and scrubbing | Use the promised scripts-off or graphics fallback; for a scrubbed sequence compare the same settled position from both directions. |
 
@@ -50,4 +50,4 @@ A clean sweep still leaves design judgment. Use [Judge the design through its wo
 
 ## Worked example
 
-A fix to a narrow title changes its shared container. Inspect the title and the other consumer that uses that container, then follow navigation and play the transition through it. The title now fits, but an overflow rule clips the artwork during movement. Keep that finding open and repair the shared rule; the clean final still did not establish that the transition survived.
+A fix to a narrow title changes its shared container. Inspect the title and the other consumer that uses that container, then follow navigation and play the transition through it. The title now fits, but an overflow rule clips the artwork during movement. Keep that finding open and repair the shared rule: the title fitting at rest said nothing about whether the transition survived.

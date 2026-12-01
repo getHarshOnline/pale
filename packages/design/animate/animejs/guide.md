@@ -19,16 +19,16 @@ Use anime.js for ordered steps, lines that draw after their endpoints appear, or
 ## Before writing
 
 1. Read [Show what happens first](../temporal-hierarchy.md) and [Choose what advances the motion](../time-models.md). Decide what the order tells the reader. Keep a navigable list usable from the first frame.
-2. Use the [Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job). CSS can handle a control state. Use [Build a page animation with Motion](../motion/guide.md) when gestures or springs are the main job. Choose how to [Compose and check a live visual region](../../figures.md) before choosing its timeline. Give each animated property one writer.
+2. Choose the mechanism with [Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job). CSS can handle a control state. Use [Build a page animation with Motion](../motion/guide.md) when gestures or springs are the main job. Choose how to [Compose and check a live visual region](../../figures.md) before choosing its timeline. Give each animated property one writer.
 3. Read [Use tokens and reduced motion with anime.js](tokens-reduced-motion.md) for timing and easing. Pass the applicable values explicitly. The library has defaults, and its spring creates a different timing from the one the design supplies.
 4. Use [Choose a visual direction from the actual brief](../../art-direction.md) and [Choose what material and light communicate](../../surfaces.md) to decide whether this figure should carry the expressive moment. Give it a still with the same information. A figure that depicts data needs the project’s actual data.
-5. Read the [Diagnose an anime.js animation](practical-tips.md) for the part you are building, such as drawing lines, matching morph endpoints or checking a reversal.
+5. Read the tip in [Diagnose an anime.js animation](practical-tips.md) for the part you are building, such as drawing lines, matching morph endpoints or checking a reversal.
 
 ## Core rules
 
 - **Static first.** The still (raster or CSS composition) is complete without script. If the renderer disallows SVG in markup or assets, build its geometry in the mount slot. Set any undrawn start state on it and only then play ([Sequence steps and draw SVG with anime.js, “4. Geometry built in the mount slot”](timelines-svg.md#4-geometry-built-in-the-mount-slot)).
-- **Interruptible and suspended.** Pause, reverse or seek on new input; never restart from zero on a second trigger. The engine pauses when the document is hidden by default; keep it that way and pause offscreen too ([Pause work and resume from the same state](../pause-and-resume.md)).
-- **The reduced state has its own timeline.** Same labels and order, the finished geometry landing by opacity; with explicit final state and cleanup, including an immediate still when appropriate. Rules: [Design the reduced-motion alternative](../reduced-motion.md); the code is [Use tokens and reduced motion with anime.js, “3. Reduced motion through a scope”](tokens-reduced-motion.md#3-reduced-motion-through-a-scope).
+- **Interruptible and suspended.** Pause, reverse or seek on new input; never restart from zero on a second trigger. By default the engine pauses when the document is hidden; keep that default and pause offscreen too ([Pause work and resume from the same state](../pause-and-resume.md)).
+- **The reduced state has its own timeline.** It keeps the same labels and order, lands the finished geometry by opacity, and sets its final state and cleanup explicitly, with an immediate still where that fits. [Design the reduced-motion alternative](../reduced-motion.md) holds the rules, and [Use tokens and reduced motion with anime.js, “3. Reduced motion through a scope”](tokens-reduced-motion.md#3-reduced-motion-through-a-scope) holds the code.
 - **Choose the clock before playback:** [Choose what advances the motion](../time-models.md).
 - **Return to the still.** Clear the animation on a preference change. If the framework also removes the component, release observers and listeners at unmount.
 
@@ -43,7 +43,7 @@ Use anime.js for ordered steps, lines that draw after their endpoints appear, or
 
 ## Quick detection
 
-- `anime({ targets … })`, `anime.timeline`, `easing:`, `direction:`, `endDelay`, `begin:` or `complete:` → rewrite with the [Find the anime.js 4 API for your task](api-v4.md) table of anime.js 3 forms.
+- `anime({ targets … })`, `anime.timeline`, `easing:`, `direction:`, `endDelay`, `begin:` or `complete:` → rewrite with the table of anime.js 3 forms in [Move an anime.js 3 animation to version 4](migrate-animejs-3.md).
 - A shared-role value copied into `duration`, `delay`, `ease`, `stagger()` or a position → read its token; authored scene timing stays with its scene ([Use tokens and reduced motion with anime.js](tokens-reduced-motion.md)).
 - When following the example sampled-spring policy, `spring()` or `createSpring()` → use the emitted easing ([Use tokens and reduced motion with anime.js, “2. Springs: the emitted easing”](tokens-reduced-motion.md#2-springs-the-emitted-easing)).
 - `loop: true` without a chosen time model → apply [Choose what advances the motion](../time-models.md).
@@ -69,7 +69,7 @@ Here the component supplies `path`, `nodes`, `ease` and `stepMs`. The `"<"` posi
 
 ## Gotchas
 
-- anime.js takes milliseconds; Motion takes seconds. `tweenMs` carries the unit in its name; the [Build a page animation with Motion](../motion/guide.md) helper is `tweenSeconds`.
+- anime.js takes milliseconds; Motion takes seconds. The token helper `tweenMs` in [Use tokens and reduced motion with anime.js](tokens-reduced-motion.md) carries the unit in its name; the [Build a page animation with Motion](../motion/guide.md) helper is `tweenSeconds`.
 - In a timeline, `'<'` is the end of the previous child; its start is `'<<'`.
 - `engine.timeUnit` switches every animation on the page, not one island; leave it at the default.
 - `spring()` replaces the animation's duration with its own settling time.

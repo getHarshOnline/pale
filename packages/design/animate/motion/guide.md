@@ -14,13 +14,13 @@ exposure = "internal"
 
 Adapted from the Claude Skills Project’s MIT-licensed [motion-framer guide](https://github.com/freshtechbro/claudedesignskills/tree/1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd/.claude/skills/motion-framer). The licence travels with this guide.
 
-Motion (`motion` package) supplies the island engine; the design system supplies every decision. This skill holds API mechanics only: what moves, why, in what order and how fast is judged before any call is written, and the code runs that decision and nothing more. Engine constraints (vendoring, module profile, mount contract, static fallback) are the project’s theme manual scripts and islands; this skill never restates them.
+Motion (`motion` package) supplies the island engine; the design system supplies every decision. This guide holds API mechanics only: what moves, why, in what order and how fast is decided before any call is written, and the code carries out that decision and nothing more. The project’s module loading and mount guide holds the engine constraints (vendoring, module profile, mount contract, static fallback), and this guide never restates them.
 
 For film production, use [Compose a sequence people can follow](../../films.md) and the HyperFrames instructions for the project’s version.
 
 ## Before writing
 
-1. **Whether it moves and its role** → [Choose feedback roles and timing, “1. The role contract”](../feedback-roles.md#1-the-role-contract) (and expressive motion, "Earned by meaning" for an expressive moment); note the geometry or state change it explains and its role (feedback, preview, enter, leave, result, sequence, expressive). Without a named role there is no call.
+1. **Whether it moves and its role** → [Choose feedback roles and timing, “1. The role contract”](../feedback-roles.md#1-the-role-contract) (and [Give expressive motion a purpose, “Earned by meaning”](../expressive-motion.md#earned-by-meaning) for an expressive moment); note the geometry or state change it explains and its role (feedback, preview, enter, leave, result, sequence, expressive). Without a named role there is no call.
 2. **The mechanism** → [Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job); note Motion, or the lighter step that wins: a control state is CSS ([Carry a design through the web build](../../web.md)), one property with no spring may use plain WAAPI. Honour an explicit or installed engine when its pinned capabilities fit; Motion supports SVG drawing, and anime.js is a useful default for complex morphs. Coordinate ownership so each animated property has one writer.
 3. **The tokens** → [Read timing and spring roles from the system, “2. How islands take their values and the spring policy”](../read-tokens.md#2-how-islands-take-their-values-and-the-spring-policy); note the token ids for the role, read at runtime as in [Convert design tokens to Motion options](token-presets.md). Shared role values come from tokens; normalised progress, indices and authored geometry are not design-token gaps.
 4. **Whether the page may peak here** → [Choose a visual direction from the actual brief](../../art-direction.md) and [Preserve meaning across presentations](../../presentation.md); note whether `world.motion.*` may drive this moment. Productive roles never read them.
@@ -55,7 +55,7 @@ For film production, use [Compose a sequence people can follow](../../films.md) 
 - `repeat: Infinity` without a clock you chose → apply [Choose what advances the motion](../time-models.md).
 - A reduced path that zeroes every duration, or none → [Convert design tokens to Motion options, “3. Reduced motion”](token-presets.md#3-reduced-motion).
 - A library added solely for standalone hover, press or focus → prefer CSS on tokens; preserve a selected coordinated engine ([Choose the lightest animation mechanism](../motion-toolchain.md)).
-- `scroll()` on reading content, or an entrance outside the accepted direction → remove; reveals are judged in [Build a scroll-linked effect or one-time arrival](../scroll/guide.md).
+- `scroll()` on reading content, or an entrance the art direction did not choose → remove; reveals are judged in [Build a scroll-linked effect or one-time arrival](../scroll/guide.md).
 - Competing writers on one property → assign ownership ([Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job)).
 
 ## Gotchas

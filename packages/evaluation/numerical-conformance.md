@@ -2,11 +2,11 @@
 
 To claim numerical agreement, fix the governing formula or algorithm, input domain, units, arithmetic and order of reduction where it matters. Identify the profile, implementation, entry point and reference revision. Decide which fields must match exactly or in order and which permit numerical error. Choose and justify absolute, relative or scale-aware error bounds for each quantity. Test the acceptance boundary, including values near zero where relative error alone is insufficient. Keep implementation tolerance separate from measurement uncertainty and decision margins.
 
-## Bind the quantity before comparing values
+## State what each value measures before comparing
 
 State what each value measures: subject and coverage, period, units, scale and measurement basis. For a rate, ratio or weighted result, identify numerator and denominator, the counted unit and exclusions. For money, state the currency and whether fees or taxes are included. Identical labels or numbers can describe different quantities. Give blank or unavailable inputs their own result.
 
-Compare values only after these properties match or a permitted conversion makes them comparable. Identify the conversion's source, direction, inputs and effective period. Preserve source values and material intermediate values. Changing scale changes representation. Converting gross to net, a unit rate to a total or one currency to another needs the governing inputs. Aggregate rates with their required weights and a reconciled denominator. Leave values incomparable when conversions are missing or matches unsupported.
+Compare values only after these properties match or a permitted conversion makes them comparable. Identify the conversion's source, direction, inputs and effective period. Preserve source values and material intermediate values. A change of scale changes only how the value is written. Converting gross to net, a unit rate to a total or one currency to another needs the governing inputs. Aggregate rates with their required weights and a reconciled denominator. Leave values incomparable when conversions are missing or matches unsupported.
 
 Apply tolerance only after establishing comparability. Test an equivalent scale change, equal digits with incompatible bases, a missing conversion input and a weighted aggregate that differs from an unweighted average. Inspect the original value, normalized value and comparison result separately.
 
@@ -16,7 +16,7 @@ For a model that carries balances, identify the opening state, period boundaries
 
 Reconcile opening cash plus actual receipts minus cash payments to closing cash for each period and the full interval. Carry receivables and liabilities across boundaries instead of forcing them to zero. For a withholding flow whose net recipient amounts are paid in-period with no other adjustments, closing withholding liability equals opening liability plus deductions minus remittances; cash paid for that flow equals gross obligations plus opening liability minus closing liability. State these conditions. Credits, refunds, prepayments and other movements need their own supported terms. Use the owner's actual settlement rules and dates; the deduction date alone does not say when remittance leaves cash.
 
-Test a remainder mislabelled as an expense, an opening liability, a final-period deduction remitted later and receipts moved between periods without changing the full-interval total. Include gross and net amounts incorrectly counted as separate payments. Check intermediate states as well as the final sum and retain unexplained differences. Reconciliation alone does not establish accounting or legal treatment, forecast validity, funding feasibility or permission to pay.
+Test a remainder mislabelled as an expense, an opening liability, a final-period deduction remitted later and receipts moved between periods without changing the full-interval total. Include gross and net amounts incorrectly counted as separate payments. Check intermediate states as well as the final sum and retain unexplained differences. A reconciliation shows that the flows and balances agree; accounting or legal treatment, forecast validity, funding feasibility and permission to pay each need their own check.
 
 ## Establish the independent reference
 

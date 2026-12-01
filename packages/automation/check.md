@@ -20,7 +20,7 @@ In the workflow review or reply, show the affected systems and effects, the cand
 
 Declare which sources and earlier results each check needs. If extraction of one source fails, retain successful extractions and continue independent checks. Mark a dependent check **Not assessed**, with the missing prerequisite and failure reason. Do not turn it into Pass, Not applicable, a negative business answer or an omitted row. Distinguish a source that could not be read from a readable source that lacks required evidence.
 
-Report processing completion, assessed findings, evidence coverage and permission to proceed separately. A completed check can find a mismatch or missing evidence. A partially processed run can contain useful completed checks without satisfying the requirements for the overall action. Apply the owner's rule for that action and show which requirement remains unresolved.
+Report four things apart: whether processing finished, what the assessed checks found, how much of the evidence they covered, and whether the action may proceed. A completed check can find a mismatch or missing evidence. A partially processed run can contain useful completed checks without satisfying the requirements for the overall action. Apply the owner's rule for that action and show which requirement remains unresolved.
 
 For example, a run has two originals and three checks: one needs the first original, one needs the second, and one needs both. If the second extraction fails, the first check can finish; the other two remain Not assessed and the run is partial. Recovery preserves the first result and follows the frozen run's retry rules. A changed source or method needs the system's reassessment procedure and its link to the earlier run.
 

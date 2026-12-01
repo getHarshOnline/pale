@@ -1,6 +1,6 @@
 # Review a representation comparison
 
-Identify the study's question, model pair, hooks, permitted data and claimed difference. Read its original mathematical definitions and implementation. Apply the representation guide with numerical checks and protected comparisons. Distinguish a reported plot, saved source, a reproducible calculation and an independently supported interpretation.
+Identify the study's question, model pair, hooks, permitted data and claimed difference. Read its original mathematical definitions and implementation. Apply the representation guide with numerical checks and protected comparisons. Tell apart what rests on a reported plot, on saved source, on a calculation you can reproduce and on an interpretation with independent support.
 
 Find the earliest unsupported step: artifact or history, paired rows, preprocessing or use of a split, estimator, reconstruction denominator, resource match, feature matching, label or intervention. Return the supported result and scope, missing inputs, alternative explanations and smallest check that could settle each material gap. Keep custom metrics and acceptance decisions with the study's owner.
 

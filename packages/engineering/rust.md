@@ -15,7 +15,7 @@ role_uses = [{ scope = "local", resource_id = "rust" }]
 
 # Write Rust with clear ownership
 
-Apply this after [the shared engineering method](change.md) and the repository's toolchain, formatter, lint, feature and unsafe policies are known.
+Apply this after [Change code so it fits](change.md), once the repository's toolchain, formatter, lint, feature and unsafe policies are known.
 
 Use ownership to expose responsibility. Borrow when that expresses the needed lifetime, make transfers explicit, and avoid clones whose only purpose is to escape a design problem. Model closed states with enums and domain identities with newtypes; use traits for real substitution.
 

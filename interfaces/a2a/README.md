@@ -42,7 +42,7 @@ This opens the interface's local Rustdoc. For the request and attachment types, 
 
 ## Keep remote and local outcomes separate
 
-The effect-free inspection operation remains available for a supplied `Delegate` handle. It proves only canonical structure and a syntax-checked record reference. Resident custody, signatures, current authority, and disclosure still require the live attachment.
+The effect-free inspection operation works on a supplied `Delegate` handle without a resident. It checks only canonical structure and a syntax-checked record reference; resident custody, signatures, current authority and disclosure need the live attachment.
 
 The application owns admission, durable `Delegate` start and dispatch, first-response and remote-task custody, observation, cancellation, and pre-Task recovery. The native A2A transport adapter owns JSON-RPC encoding, bounded response decoding, and verified HTTPS. This interface imports neither the adapter nor its private wire types.
 
@@ -50,4 +50,4 @@ The caller must provide an attachment whose carrier authenticates the resident a
 
 The selected route is A2A v1 JSON-RPC over verified HTTPS. Streaming requires the exact admitted Agent Card's advertised support. An unidentified task remains unknown after a lost response; it must not trigger a repeated send. A cancellation response requires native read-back and does not prove Pale settlement.
 
-This crate does not discover or start a resident. It provides no server, Agent Card publication, task listing, push delivery, alternate binding, compatibility reader, installation, or activation.
+Server, Agent Card publication, task listing, push delivery, alternate bindings, a compatibility reader, installation and activation all sit outside this crate.

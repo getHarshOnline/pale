@@ -4,7 +4,7 @@ This directory documents the deterministic, generated corpus exercised by the
 feature-gated `pale-kernel` benchmark. The harness writes tab-separated rows
 to standard output; it does not create or bless a result file here.
 
-## Evidence ceiling
+## What a run can show
 
 The corpus contains generated set memberships, graph declarations,
 deterministic multi-field arena bodies, and process-local wake coordinates. It contains no
@@ -24,11 +24,7 @@ production traffic, or prove admission, activation, release, or native effect.
 
 ## Running the harness
 
-Run the full characterization in an optimized build with a stable, concise host
-description, exact source coordinate, and caller-assigned run coordinate:
-
-The source coordinate must bind the current file inventory or snapshot digest;
-HEAD alone is insufficient for an uncommitted worktree.
+The exact source coordinate must bind the current file inventory or snapshot digest, since HEAD alone does not identify an uncommitted worktree. Run the full characterization in an optimized build with a stable, concise host description, exact source coordinate, and caller-assigned run coordinate:
 
 ```text
 PALE_BENCH_RUN=1 \
@@ -49,9 +45,7 @@ PALE_BENCH_SMOKE=1 cargo bench --offline --locked \
   -p pale-kernel --bench resident_kernel --features bench
 ```
 
-Smoke mode uses five observations and emits
-`evidence_class=smoke_validation`. Its output is never characterization
-evidence and must not be retained as an accepted benchmark run.
+Smoke mode uses five observations and emits `evidence_class=smoke_validation`. Its output only shows that the benchmark compiles and runs, so do not keep it as an accepted benchmark run.
 
 The optional GraphBLAS slice reuses the same corpus and output schema:
 
@@ -91,9 +85,7 @@ cargo bench --offline --locked -p pale-kernel \
   --bench resident_kernel --features bench,graphblas
 ```
 
-Cargo's `--offline` flag governs Cargo registry access; it does not by itself
-prevent a dependency build script from using the network. The explicit local
-source coordinate is therefore mandatory for a truthful clean offline build.
+Cargo's `--offline` flag governs Cargo registry access; it does not by itself prevent a dependency build script from using the network. So a clean build is offline only when `ISSUNDB_GRAPHBLAS_SRC` points at the local source.
 
 Every row repeats the bounded source, corpus, and run coordinates. The corpus
 coordinate is the SHA-256 digest of the exact selected generated declarations,
@@ -103,11 +95,7 @@ and smoke/full choice. The default full run must emit exactly 3,192 data rows. A
 3,426. Smoke emits exactly 39 or 44 rows respectively. The harness fails closed
 on a count mismatch.
 
-Output is streamed through a bounded buffer while an incremental SHA-256 is
-computed. A successful terminal line records the exact row count, expected row
-count, three coordinates, and payload digest. The terminal line is not part of
-the digested TSV payload. Its seal proves only local payload integrity; it is
-not a repository, admission, activation, release, or publication seal.
+Output is streamed through a bounded buffer while an incremental SHA-256 is computed. A successful terminal line records the exact row count, expected row count, three coordinates, and payload digest. The terminal line is not part of the digested TSV payload. Its seal shows only that this payload is intact.
 
 ## Deterministic corpus
 
@@ -184,6 +172,4 @@ unavailable scheduler capacity and unobserved native worker counts remain empty.
 GraphBLAS's internal OpenMP work is not measured as a worker count. A call over
 several independent seed sets is not a concurrent-request throughput measurement.
 
-The harness reports elapsed-time distributions only. It does not claim
-allocation volume, peak resident memory, or mutation amplification until a
-separate measured allocator/RSS instrument supplies those observations.
+The harness reports elapsed-time distributions only. Allocation volume, peak resident memory and mutation amplification need a separate allocator and RSS instrument.

@@ -10,14 +10,14 @@ see_also = [{ scope = "local", resource_id = "recovery/acceptance" }]
 
 <a id="check"></a>
 
-Restoring old state can revive expired grants, consumed requests, deleted records or earlier policies. Keep the minimum permitted state outside the failure and restore domain it protects. Test whether backup, whole-machine restore or cloning can roll back that anchor together with the data. A co-restored copy cannot establish an independent minimum. Identify the exact permission state and checkpoint as well as its ordered position. Timestamps do not repair rollback.
+Restoring old state can revive expired grants, consumed requests, deleted records or earlier policies. Keep the minimum permitted state outside the failure and restore domain it protects, as the anchor you compare restored state with. Test whether backup, whole-machine restore or cloning can roll back that anchor together with the data. A copy restored along with the data cannot serve as an independent anchor. Identify the exact permission state and checkpoint as well as its ordered position. Timestamps do not repair rollback.
 
-Compare restored state with that independent minimum:
+Compare restored state with that independent anchor:
 
-| Observation | Recovery disposition |
+| Observation | Recovery action |
 | --- | --- |
-| Exact accepted state and preserved minimum agree | Continue the owning system's readiness checks. |
-| State is ahead with the verified pending successor or permitted contiguous chain | Complete only the outstanding marker advance, preserving original identity and outcome record. |
+| The exact accepted state and the anchor agree | Continue the owning system's readiness checks. |
+| State is ahead by the verified pending successor, or by a permitted unbroken chain of successors | Finish only the external marker advance that is still outstanding, and keep the original identity and outcome record. |
 | State is behind, equal coordinates identify different bytes, or a predecessor is missing | Refuse use and retain observations for authorised recovery. |
 | A required anchor is absent or cannot be authenticated | Block dependent effects and follow the owner's recovery policy. Starting again needs separate permission and evidence. |
 

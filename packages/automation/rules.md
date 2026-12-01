@@ -12,7 +12,7 @@ Check a policy change, scheduled run or replacement implementation against what 
 
 ## Record the rule that governed a transition
 
-Keep the requested or assigned policy separate from the exact revision and rule applied. Check the applicable condition and authority against the accepted prior state and effective time. Record the selected source and revision, exact rule or override, and enough permitted evidence to reconstruct the decision. If policy selects a calendar or clock rule, retain that selection for the affected interval. Keep policy content or an immutable reference only as its retention permission allows.
+Keep the requested or assigned policy separate from the exact revision and rule applied. Check the applicable condition and authority against the accepted prior state and effective time. Record the selected source and revision, the exact rule or override, and enough detail, as far as permission allows, to reconstruct the decision. If policy selects a calendar or clock rule, retain that selection for the affected interval. Keep policy content or an immutable reference only as its retention permission allows.
 
 Use a fallback or override when the declared policy or responsible owner’s decision permits it, and carry that permission forward. Record why it ran, which rule governed and which requested path was unavailable. If the caller requires the requested policy and it cannot be established, refuse the transition. A successful state change, assignment label or current default cannot establish which rule was used historically.
 

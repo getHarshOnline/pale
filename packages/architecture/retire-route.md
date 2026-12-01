@@ -7,7 +7,7 @@ see_also = [{ scope = "local", resource_id = "retire-copy" }]
 
 # Retire a route only after its replacement passes its own gate
 
-A route is any way a caller reaches a behaviour: an address, an endpoint, a queue, a command, a link, a scheduled job, a mailbox, or the place a copy of data is read from. Retire the old route when the domain that replaces it has passed its own acceptance gate, meaning the checks its owner applies to work that arrives that way, such as authentication, permissions, validation and recovery. The side being retired cannot declare the replacement ready, and a successful request through the new route establishes only that request.
+A route is any way a caller reaches a behaviour: an address, an endpoint, a queue, a command, a link, a scheduled job, a mailbox, or the place a copy of data is read from. Retire the old route when the domain that replaces it has passed its own acceptance gate, meaning the checks its owner applies to work that arrives that way, such as authentication, permissions, validation and recovery. The side being retired cannot declare the replacement ready, and a successful request through the new route shows only that this request went through.
 
 ## Account for the whole estate before claiming full retirement
 

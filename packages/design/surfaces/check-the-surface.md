@@ -10,13 +10,13 @@ exposure = "internal"
 
 ## Make translucency and texture earn their cost
 
-Understand what a translucent layer must reveal and why that relationship helps the task. Preserve the established functional/content-layer distinction where adopted, but do not universalize another system's material names, one-layer rule or prohibition on all translucent content. Inspect the actual stack. Several transparent layers can muddle boundaries, amplify filtering work and make text depend on an unpredictable background.
+Understand what a translucent layer must reveal and why that relationship helps the task. Where the project separates functional layers from content layers, keep that distinction, and take the material names, the number of layers and where translucency is allowed from the project rather than from another system. Inspect the actual stack. Several transparent layers can muddle boundaries, amplify filtering work and make text depend on an unpredictable background.
 
 Make the fallback legible and useful before relying on blur. Measure the actual composited foreground and ground at the limiting content, including what can scroll or move beneath the layer. A calm screenshot is insufficient when busy content can pass underneath. Increase suitable fill density or change the construction before weakening a required contrast target. Texture under running text and a bright active glow need their own relevant measurements; a palette swatch does not establish the final result.
 
 When a backdrop effect appears absent, inspect what it can actually sample. The [backdrop-filter reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter) describes the nearest backdrop-root boundary, including ancestor opacity, filters, masks and related properties. Diagnose the selected renderer and ancestor stack rather than increasing blur indefinitely. Keep its affected area as small as the intended surface permits and profile the real operation.
 
-A scroll-edge treatment can express content passing underneath a floating surface; a permanent divider may serve a different accepted hierarchy. Do not replace either mechanically. Verify the intended top, scrolled and returned states. A newer query or filtering feature needs actual compiler/browser support and a useful fallback. Source syntax acceptance alone is not rendered evidence.
+A scroll-edge treatment can express content passing underneath a floating surface; a permanent divider may serve a different accepted hierarchy. Do not replace either mechanically. Verify the intended top, scrolled and returned states. A newer query or filtering feature needs real compiler and browser support and a useful fallback, so check the rendered result as well as the source syntax.
 
 ## Make surface and state faults visible
 

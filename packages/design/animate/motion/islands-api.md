@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Use the Motion JavaScript API in a component
 
-The framework-agnostic Motion API as an island uses it. Shared design-role values come from tokens ([Convert design tokens to Motion options](token-presets.md)); authored scene action follows its selected temporal treatment ([Compose and check a live visual region](../../figures.md)). Which motion exists and why is decided first in [Design motion that helps people use the interface](../../animate.md); engine constraints (vendoring, imports, the mount contract) are the project’s module loading and mount guide.
+The framework-agnostic Motion API as an island uses it. Shared design-role values come from tokens ([Convert design tokens to Motion options](token-presets.md)); authored scene action follows its selected temporal treatment ([Compose and check a live visual region](../../figures.md)). Which motion exists and why is decided first in [Design motion that helps people use the interface](../../animate.md); the project’s module loading and mount guide holds the engine constraints (vendoring, imports, the mount contract).
 
 ## Contents
 
@@ -29,10 +29,10 @@ The framework-agnostic Motion API as an island uses it. Shared design-role value
 | Hybrid | `animate` from `motion` | HTML and SVG styles plus independent transforms (`x`, `y`, `scale`, `rotate`), CSS variables, SVG paths, sequences and plain JavaScript objects |
 | Mini | `animate` from `motion/mini` | HTML and SVG styles only, on native browser animation (CSS variables only when registered with `@property`); springs by passing the imported `spring` as `type` |
 
-- Motion runs on the browser's Web Animations API (WAAPI) wherever it can; the mini build is a thin layer over it. An island whose motion is one property with no spring, sequence or gesture may need no vendored engine at all: `element.animate()` takes the token easing strings as they are and durations in milliseconds (the ladder is [Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job)).
+- Motion runs on the browser's Web Animations API (WAAPI) wherever it can; the mini build is a thin layer over it. An island whose motion is one property with no spring, sequence or gesture may need no vendored engine at all: `element.animate()` takes the token easing strings as they are and durations in milliseconds (the mechanism ladder, lightest step first, is in [Choose the lightest animation mechanism, “2. Choose by job”](../motion-toolchain.md#2-choose-by-job)).
 - Choose mini when the island animates only opacity, full transforms or CSS variables registered with `@property`, and needs no sequence; choose hybrid when it needs independent transforms, sequences or unregistered CSS variables.
 - `inView`, `scroll`, `stagger`, `spring`, `hover` and `press` are named exports of `motion`.
-- In a theme with the same module and markup rules these names resolve through the vendored module, never the package or a URL (the project’s module loading and mount guide).
+- In a theme with the same module and markup rules, these names resolve through the vendored module, never the package or a URL (the project’s module loading and mount guide).
 
 ## 2. `animate()`
 
@@ -93,7 +93,7 @@ The example duration-based spring policy is [Read timing and spring roles from t
 
 - **Retarget, do not restart.** On new input, start a new `animate()` for the same values toward the new target; it begins from the current rendered value. Keep the latest controls and let the newest input win ([Reverse or retarget a control in flight, “Rules”](../retarget-controls.md#rules)).
 - `cancel()` snaps back, so it is for abandoning a state change entirely, not for interruption.
-- Pause on visibility loss and resume according to the clock you chose from the preserved state ([Reverse or retarget a control in flight, “Rules”](../retarget-controls.md#rules)). On failure or a motion-preference change, settle or cancel into the designed still/reduced state; `complete()` is appropriate only when that state is the intended destination. Islands retain their lifecycle contract (the project’s module loading and mount guide).
+- Pause on visibility loss and resume according to the clock you chose from the preserved state ([Reverse or retarget a control in flight, “Rules”](../retarget-controls.md#rules)). On failure or a motion-preference change, settle or cancel into the designed still/reduced state; `complete()` is appropriate only when that state is the intended destination. Islands keep the lifecycle contract the project’s module loading and mount guide sets.
 - Await `then()` only for work that genuinely follows the motion; content and focus never wait for it ([Choose feedback roles and timing, “2. Rules”](../feedback-roles.md#2-rules): never delay a destination).
 
 ## 6. `inView()` and `scroll()`

@@ -1,6 +1,6 @@
 # A2A transport adapter
 
-Send one prepared JSON-RPC request over verified HTTPS and read bounded A2A evidence. The first carrier supports text messages, task reads and cancellation requests. It does not coordinate operations or grant authority to dispatch.
+Send one prepared JSON-RPC request over verified HTTPS and read the A2A response within fixed limits. The first carrier supports text messages, task reads and cancellation requests. It does not coordinate operations or grant authority to dispatch.
 
 The application calls `prepare` before durable dispatch custody. This returns the exact encoded JSON body and its digest. After custody succeeds, it calls `start`, which verifies the body against the request and sends those unchanged bytes. The route, request context, exact limits and TLS trust input remain separately bound. The body is not an HTTP or TLS transcript.
 

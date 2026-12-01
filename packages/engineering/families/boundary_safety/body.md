@@ -18,4 +18,4 @@ Before a hard-to-reverse, destructive, public, financial, production or safety-r
 
 Check ownership by following the actual relationship: who defines the fact, who may change it, what passes to the other system and who can check the result. A project can refer to another domain, provider or product while that owner keeps its data and decisions. Removing the owner's name from code does not change that relationship.
 
-In the existing implementation plan or reply, explain any guarantee at risk, the protection it needs, shortcuts that would break it, recovery still required and decisions still with an owner. Then check the consuming system's actual enforcement; this guidance supplies the reasoning, while that system must apply it.
+In the existing implementation plan or reply, explain any guarantee at risk, the protection it needs, shortcuts that would break it, recovery still required and decisions still with an owner. Then check that the consuming system actually enforces these protections: this guidance gives the reasoning, and that system must apply it.

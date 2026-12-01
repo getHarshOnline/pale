@@ -28,7 +28,7 @@ Test a repack with identical parts but a different hash, a substituted formula w
 
 For comparisons across locations or providers, identify each output by the source identity and revision issued by its owner, exporter, options and receipt. Use the same accepted interpretation profile or a verified mapping between profiles. A current filename, location, timestamp or provider checksum does not establish the source revision or that mapping. If the exporter cannot identify the source revision for every selected part, leave that comparison unresolved.
 
-State which cells, types and features the comparison preserves and which serialization differences it may ignore. Include date basis, locale, time zone, numeric precision and calculation behaviour where they affect the result. Settle interpretation before computing a normalized digest. Keep original bytes and artifact digests with their receipts. Equivalent output establishes only equivalence of the compared model or view; it does not change source identity, custody or canonical location.
+State which cells, types and features the comparison preserves and which serialization differences it may ignore. Include date basis, locale, time zone, numeric precision and calculation behaviour where they affect the result. Settle interpretation before computing a normalized digest. Keep original bytes and artifact digests with their receipts. Equivalent output establishes only that the compared model or view is equivalent; source identity, custody and canonical location stay as they were.
 
 Test an equivalent repack and a stored value whose meaning changes under another profile, such as a date serial interpreted with a different date basis. Inspect the typed value or view in the approved reader. Distinguish equal bytes, equivalence within scope, differences and unavailable comparisons. If a required feature or interpretation is unsupported, leave the claim open and name the exact missing source or reader check. The source owner sets interpretation, comparison scope and permission to repair.
 
@@ -46,4 +46,4 @@ Give every changed part an explicit result. Test harmless renumbering, an unchan
 
 - [ ] Identify the workbook and supported model features.
 - [ ] Recalculate with the actual engine and inspect key outputs.
-- [ ] Distinguish file identity, formula behavior and displayed values.
+- [ ] Distinguish file identity, formula behaviour and displayed values.

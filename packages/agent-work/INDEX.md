@@ -44,7 +44,7 @@ A workspace selects entries from this family for the duties its people and agent
 
 ## Tasks
 
-- [Check how an agent session resumes compacts and closes](<sessions.md>) · `sessions` · `operation`
+- [Check how an agent session resumes, compacts and closes](<sessions.md>) · `sessions` · `operation`
   Check how an agent session resumes, compacts and closes through its actual host.
   Read first: [Keep required context visible](<context-inputs.md>).
 - [Decide whether to repeat an agent's work](<loops.md>) · `loops` · `operation`

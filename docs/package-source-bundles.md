@@ -2,7 +2,7 @@
 
 Use a source bundle when another checkout or host needs Pale's Package methods. The archive contains the requested Packages, their pinned dependencies, and the licences and notices that identify where the files came from.
 
-## Inventory a detached Package source set
+## List, archive and verify the Package sources
 
 From the checkout, run `python3 tools/package_corpus_inventory.py /absolute/source-root` to list each Package's declared licence, source file digests and pinned dependencies. This uses Pale's Rust reader through the CLI, so declaration and link checks agree with compilation. Creating the inventory needs the checkout's Rust toolchain and Python 3.11 or newer. The inventory includes the corpus notices and the upstream licences. It fails on an undeclared Package file, missing notices or a dependency pin it cannot resolve. The bundle does not include Pale’s runtime.
 

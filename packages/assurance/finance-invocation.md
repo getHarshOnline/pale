@@ -8,7 +8,7 @@ Describe the exact calculation, scenario, projection, comparison or finding requ
 
 Identify the requesting person or system and its authority. State the controller's scope and any narrower relationship, account, entity, resource, transaction or scenario limits. Permission to view one source or request one finding gives no authority over adjacent facts or actions.
 
-## Bind the normative basis
+## Check the accepted rules
 
 Select the exact immutable Pack of law or other governing rules, identified by its identity and content hash. State the effective period it covers and the evidence connecting those rules to the scenario. A familiar name, “latest” label, mutable URL, cache entry or candidate proposal is not a Pack identity.
 
@@ -16,7 +16,7 @@ Confirm the Pack's attestation and validation for the intended use. If applicabi
 
 <a id="bind-finance-owned-facts-and-implementation"></a>
 
-## Bind private facts and implementation
+## Check private facts and the implementation
 
 Identify the private source snapshot or reproducible reference supplied by the owning application. Its owner, permissions, capture time, scope and freshness must suit the request. Preserve conflicts among ledgers, statements, contracts, elections, classifications and other private records rather than choosing a convenient value.
 
@@ -24,7 +24,7 @@ Identify the implementation, model, code, configuration and dependencies that wi
 
 State currency, unit, scale, event period, assessment or reporting period, rounding convention, scenario assumptions and comparison basis. Resolve conflicts before invocation. If a convention can change the finding, specify it rather than relying on an implementation default.
 
-## Bind validation and effect ceiling
+## Check validation and limits on actions
 
 Identify validation evidence for the exact Pack, implementation, scenario class, units, periods and intended use. Distinguish inspection, tests, independent review, professional attestation and runtime execution; none establishes another.
 
@@ -36,7 +36,7 @@ These requirements describe meaning. They do not prescribe field names, wire for
 
 - The Package owns this reusable preflight method.
 - The Pack owner controls the exact rules, jurisdiction, effective period, authority, source history and attestation.
-- The calculation engine and its owning application retain private facts, deterministic calculation, scenario state, derived findings and execution receipts.
+- The calculation engine performs the deterministic calculation; its owning application or workspace keeps the private facts, each run's snapshot, scenario state, derived findings and run record.
 - External record and source owners retain authority over their records and sources.
 - The caller holds only the authority established for the declared purpose and scope.
 
@@ -83,4 +83,4 @@ Unavailable, unresolved, denied and proposal-only are valid completed outcomes. 
 
 A controller asks to compare two reporting scenarios for an unnamed resource during Period B. The request supplies an analysis-only purpose, authority over that resource, an accepted Pack identity and hash covering Period B, applicability findings, an authorised private snapshot, implementation release, units, rounding, scenario assumptions and validation evidence. Filing, payment, disclosure and advice are excluded.
 
-The preflight finds that one scenario uses a classification present only in a fetched candidate amendment, outside the accepted Pack. It permits evaluation of the first scenario under the exact accepted inputs, marks the second proposal-only and stops it before calculation. The eventual finding is available for review; it is neither an instruction nor evidence of an external action.
+The preflight finds that the second scenario uses a classification present only in a fetched candidate amendment, outside the accepted Pack. It permits evaluation of the first scenario under the exact accepted inputs, marks the second proposal-only and stops it before calculation. The eventual finding is available for review; it is neither an instruction nor evidence of an external action.

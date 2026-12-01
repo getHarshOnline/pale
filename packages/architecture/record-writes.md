@@ -9,7 +9,7 @@ see_also = [{ scope = "local", resource_id = "contracts/translation" }]
 
 <a id="check"></a>
 
-Identify the versions each route reads and writes. Exercise the complete read/write entry point, including nested decoders. Compare emitted field presence, numbers and versioned meanings with the accepted input and intended edit. Successful decoding can be followed by a write that drops or alters a field. Testing an isolated field does not establish the enclosing decoder's behaviour.
+An intermediary that reads a record and writes it back can decode it successfully and still drop or alter a field when it writes. Identify the versions each route reads and writes, then run the complete read/write entry point, including nested decoders. Compare emitted field presence, numbers and versioned meanings with the accepted input and intended edit. Testing an isolated field does not establish the enclosing decoder's behaviour.
 
 Use saved old and new records with a well-formed new field inside a nested variant. Distinguish refusal, read-only acceptance, lossless writing and lossy writing. For sealed records, verify the seal on the bytes actually emitted. For unsealed authored records, compare intended values and run the producer or compiler to check resulting behaviour. Shape validation alone is insufficient.
 

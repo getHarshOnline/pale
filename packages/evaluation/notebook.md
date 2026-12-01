@@ -26,8 +26,8 @@ Make the decision visible in each relevant chart and table. A lightly shaded des
 
 | If you are doing this | Read this |
 | --- | --- |
-| Run or export a Jupyter notebook | [Notebook execution and artifact checks](jupyter.md) |
-| Check that two runs used comparable inputs | [Evaluation lineage and comparability](runs.md) |
+| Run or export a Jupyter notebook | [Check notebook execution and exported results](jupyter.md) |
+| Check that two runs used comparable inputs | [Trace evaluation inputs and compare runs](runs.md) |
 
 ## Worked example
 

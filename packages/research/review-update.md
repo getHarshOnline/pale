@@ -1,6 +1,6 @@
 # Review a proposed evidence update
 
-Use the owner's accepted baseline and criteria for a material change. Apply the evidence and retrieval guides to the new evidence and counterevidence. Return findings for each claim, inspected coverage, remaining gaps and the next useful observation. The owner separately decides whether to accept the update.
+Use the owner's accepted baseline and criteria for a material change. Apply the guides [Judge what research evidence supports](evidence.md) and [Find the evidence a question still needs](sources.md) to the new evidence and counterevidence. Return findings for each claim, inspected coverage, remaining gaps and the next useful observation. The owner separately decides whether to accept the update.
 
 ## Before handing off
 

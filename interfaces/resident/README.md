@@ -22,7 +22,7 @@ Those checks cover POSIX ownership and mode bits. They do not inspect ACLs, excl
 >
 > This is a native listener library, not an installed resident service.
 
-Its Rust composition entrypoint is available; a standalone configured process still needs the selected writer/trust, connection credentials, record signer and independent anchor implementations. Ordinary CLI/hook wiring to the explicit configuration loader, native-tool-to-operation registration and provider admission remain separate unfinished integrations. No production credentials, test authority or default endpoint is built into this component.
+Its Rust composition entrypoint is available; a standalone configured process still needs the selected writer/trust, connection credentials, record signer and independent anchor implementations. The work in front is three separate integrations: ordinary CLI/hook wiring to the explicit configuration loader, native-tool-to-operation registration and provider admission. No production credentials, test authority or default endpoint is built into this component.
 
 Build and check this independent component from the repository root:
 
@@ -30,4 +30,4 @@ Build and check this independent component from the repository root:
 cargo test --manifest-path interfaces/resident/Cargo.toml --locked --offline
 ```
 
-Its socket tests use actual kernel credentials, transport signatures made with isolated fixture keys and the application-owned in-memory conformance service. They exercise the authenticated listener and protected request boundary; application authority signatures, custody and anchors are synthetic. They do not qualify a production deployment.
+Its socket tests use actual kernel credentials, transport signatures made with isolated fixture keys and the application-owned in-memory conformance service. They test the authenticated listener and protected request boundary with synthetic application authority signatures, custody and anchors, so they say nothing about a production deployment.

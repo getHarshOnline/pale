@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Move an anime.js 3 animation to version 4
 
-Translate a call written for version 3.
+The table pairs each anime.js 3 form with its version 4 equivalent, and the worked example shows a rename that changes behaviour: the loop count.
 
 ## 6. anime.js 3 forms and their 4 equivalents
 

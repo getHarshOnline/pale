@@ -30,7 +30,7 @@ Consequence for design: when a ramp step asks for more chroma than sRGB holds at
 
 ## Worked example: keep two status roles distinct in sRGB
 
-Render two wide-gamut marks on their real surface and capture the same frame in the sRGB fallback. If both marks hit the same chroma limit, move one role’s lightness or hue within the target gamut, or add a shape or label. Inspect the built tokens for unintended clipping, then measure contrast on the rendered fallback. A display enhancement can preserve the more vivid pair.
+Render two wide-gamut marks on their real surface and capture the same frame in the sRGB fallback. If both marks hit the same chroma limit, move one role’s lightness or hue within the target gamut, or add a shape or label. Inspect the built tokens for unintended clipping, then measure contrast on the rendered fallback. On capable displays, a wide-gamut enhancement such as Display P3 can still show the more vivid pair.
 
 ## Sources
 

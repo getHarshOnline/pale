@@ -32,7 +32,7 @@ Distinguish weight within one kind only for a real distinction. A featured entry
 | Citation or preview | A small identity/source/destination view connected to its trigger. |
 | Embed in another page | A bounded excerpt whose weight stays below the claim it serves. |
 
-These are uses of the same object, not permission to change its facts or invent a second identity. Keep compared records in a useful row form; give an argument, offer or project the composition its task needs. A ruled ledger is not a universal answer.
+Each row is a use of the same object, with the same facts and one identity. Keep compared records in a useful row form; give an argument, offer or project the composition its task needs. A ruled ledger is not a universal answer.
 
 Write the content's order of importance before looking at a screenshot. Blur the screenshot and compare its order of weight. Cover the words to see whether records, evidence and offers have distinguishable shapes. Then check that a reference never outweighs the claim it supports.
 

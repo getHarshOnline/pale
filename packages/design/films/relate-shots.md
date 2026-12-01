@@ -24,7 +24,7 @@ Choose what the incoming shot says about the outgoing one. A direct cut, intenti
 | Counted step | Each earlier state remains as a numbered panel | The next state in an ordered series | The new panel and number withdraw |
 | Laid down in order | Each new frame rests over the earlier ones | This followed that, and the earlier state remains | The top layer lifts away |
 
-At the cut, the eye is usually with the outgoing subject. Put the incoming subject there or use the action to lead the eye. Follow the first landing with the next one. If the viewer must find the subject twice, compare a held match. Let important words appear within the same reading path. Keep ordinary controls and dialogs governed by [Design motion that helps people use the interface](../animate.md) even when the adjacent sequence overlaps shots.
+At the cut, the eye is usually with the outgoing subject. Put the incoming subject there or use the action to lead the eye. Once the eye has landed there, plan where it lands next. If the viewer must find the subject twice, compare a held match. Let important words appear within the same reading path. Keep ordinary controls and dialogs governed by [Design motion that helps people use the interface](../animate.md) even when the adjacent sequence overlaps shots.
 
 Keep a distinctive cut because its material, light or rhythm serves the project. Palette alone rarely distinguishes the timing of two identities. When separate recordings are joined, a pointer or shape moving into an input can imply an actual transfer. Use that gesture only when the recorded action establishes it.
 

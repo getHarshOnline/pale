@@ -20,7 +20,7 @@ A meaningful check should reject a known bad input. Run it on a disposable fixtu
 | The caption has enough contrast over the image | Put part of the caption over a conflicting part of a known still or transition. Measure at the place and frame where the caption is read. |
 | Measurements come from the reviewed build | Change a fixture value at its source, rebuild and compare the tool's observation. A number typed into a report cannot show that the tool read the build. |
 
-Use the negative case when introducing a check or when its reach is in question. A working unchanged check need not replay its entire fixture suite for every local design change. Compare affected routes, previous failures and plausible new failure conditions. Say when a review used a single author and reviewer. A report on one build or cut does not confer approval to publish.
+Use the negative case when introducing a check or when its reach is in question. A working unchanged check need not replay its entire fixture suite for every local design change. Compare affected routes, previous failures and plausible new failure conditions. Say when the same person or agent wrote the work and reviewed it. A report on one build or cut does not confer approval to publish.
 
 ## Worked example
 

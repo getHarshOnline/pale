@@ -79,7 +79,7 @@ Guard the substitution with `@supports`. An invalid computed custom-property val
 }
 ```
 
-The button stays visible at every width. The chord is a hint for the desk, and hover changes a different visual part from focus. Tab to the control with a pointer still over it. Both should read. On touch, verify that tapping does not leave a misleading hover.
+The button stays visible at every width. The chord hint shows only at a desk, where the pointer is fine and can hover, and hover changes a different visual part from focus. Tab to the control with a pointer still over it. Both should read. On touch, verify that tapping does not leave a misleading hover.
 
 Draw focus with an outline or another tested indicator that survives forced colors; a box shadow alone disappears there. Keep the focused control's indicator when a surrounding group also uses `:focus-within`. Prefer a stable hit box with an animated child when the drawing's transform would move it away from the pointer. Hold the pointer at the edge: the state must not alternate because its own motion repeatedly ends hover.
 

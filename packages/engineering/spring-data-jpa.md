@@ -10,9 +10,9 @@ extends = [{ scope = "local", resource_id = "spring" }]
 role_uses = [{ scope = "local", resource_id = "spring-data-jpa" }]
 +++
 
-# Check JPA queries transactions and managed state
+# Check JPA queries, transactions and managed state
 
-Apply this guidance when Spring Data JPA is selected, after Spring, Java and the common method. Identify the library and provider versions, repository bootstrap mode, entity model, persistence unit and transaction manager. Check query validation and actual persistence through their respective running paths.
+Apply this guidance when Spring Data JPA is selected, after [Change code so it fits](change.md), [Model Java states and dependencies explicitly](java.md) and [Check the Spring service that actually runs](spring.md). Identify the library and provider versions, repository bootstrap mode, entity model, persistence unit and transaction manager. Check query validation and actual persistence through their respective running paths.
 
 ## Follow the query to its result
 
@@ -24,7 +24,7 @@ Spring Data parses derived properties at runtime. Eager, lazy and deferred repos
 
 Inherited CRUD methods and declared query methods have different transaction defaults. Follow the whole unit of work and any outer transaction through the selected Spring interception path; the outer transaction can determine the effective settings. `@Modifying` changes how a declared `@Query` executes. Establish its transaction and `readOnly` setting separately, and check writes explicitly rather than relying on a read-only hint as a universal guard.
 
-A bulk change can leave managed entities stale. Choose flushing, clearing, reloading and affected-row checks according to the required result and pending changes. In the examined API, `flushAutomatically` and `clearAutomatically` are separate controls, both false by default. Clearing can discard unflushed work. Follow later reads and committed data to check whether returned objects still represent the stored state.
+A bulk change can leave managed entities stale. Choose flushing, clearing, reloading and affected-row checks according to the required result and pending changes. In Spring Data JPA 3.5.0, `flushAutomatically` and `clearAutomatically` are separate controls, both false by default. Clearing can discard unflushed work. Follow later reads and committed data to check whether returned objects still represent the stored state.
 
 Derived deletion can load and remove entities with lifecycle callbacks; a bulk query bypasses that per-entity route. Preserve required callbacks, cascades and audit behaviour when replacing one with the other, and compare memory and execution costs at the intended scale. Keep API representations and persistence graphs separate as the owner requires.
 
@@ -34,7 +34,7 @@ Identify who creates the schema, how seed data is loaded and how long the fixtur
 
 Spring test-managed rollback covers its participating transaction and thread. Real HTTP-server work, asynchronous work, preemptive test timeouts and independent transactions can write outside it. Trace which writes participate and isolate or clean the remaining effects.
 
-Use native checks for the changed query, transaction, managed state or lifecycle. Reuse current applicable results and follow the repository's test-writing rules. Entity conventions, schema and migration authority, exact commands and production effects remain with the repository and its owner.
+Use the project's own checks for the changed query, transaction, managed state or lifecycle. Reuse results that still apply and follow the repository's test-writing rules. Entity conventions, schema and migration authority, exact commands and production effects remain with the repository and its owner.
 
 ## Read after a bulk update
 
@@ -49,4 +49,4 @@ A bulk `@Modifying` query changes status while the entity is already managed. Re
 - [Spring Framework 6.2 test-managed transactions](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
 - [Spring Boot 3.5 test server and context boundaries](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html)
 
-These describe the examined version family. Resolve the actual library, provider and database before relying on version-specific behaviour.
+These links describe Spring Data JPA 3.5, Spring Framework 6.2 and Spring Boot 3.5. Resolve the actual library, provider and database before relying on version-specific behaviour.

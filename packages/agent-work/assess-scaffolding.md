@@ -4,6 +4,6 @@ Compare doing the work directly with the proposed repeatable workflow, using the
 
 ## Before handing off
 
-- [ ] Is the recurring task and where it gets stuck clear?
+- [ ] Are the recurring task and the place where it gets stuck clear?
 - [ ] Does the workflow resolve a real problem?
 - [ ] Is it clear what can be removed once the normal path works?

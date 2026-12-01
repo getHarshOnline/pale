@@ -10,7 +10,7 @@ A voice profile describes repeatable editorial choices found in identified sourc
 
 ## Choose and understand the sources
 
-Define speaker, audience, purpose, languages, period and media. Give more weight to owner-approved first-person work and repeatedly published originals than campaign copy, third-party descriptions or isolated experiments. Attribute differences between speakers or eras. Establish the identity and scope of newly retrieved material before including it.
+Define speaker, audience, purpose, languages, period and media. Give more weight to owner-approved first-person work and repeatedly published originals than campaign copy, third-party descriptions or isolated experiments. Attribute differences between speakers or eras. Before including newly found material, establish its identity and what it covers.
 
 Use varied samples to distinguish lasting choices from topic and format. Examine sentence shape, pacing, compression, vocabulary, formality, point of view, use of evidence, humour, emotional range, metaphor, calls to action, formatting and transitions. In the proposed profile, record consistent absences as well as recurring choices.
 
@@ -24,7 +24,7 @@ Keep facts and audience needs intact even when a sample is rhetorically bold. Us
 
 Apply it to a neutral paragraph and one real destination format. Compare both with source material set aside from the derivation. Check whether they make similar choices without copying phrases or exaggerating surface quirks. Ask the owner to identify false matches or missing tensions and revise from those corrections.
 
-Return the source ranking, observed patterns, governing choices, medium adjustments, imitations to avoid, uncertainties and test examples in the proposed profile. Leave it unresolved when sources cannot be authenticated, are too sparse, are dominated by ghostwriting, contradict one another without clear attribution or are unavailable for the intended use.
+Return the proposed profile with its sources ranked by weight, the patterns observed, the governing choices, the adjustments for each medium, the imitations to avoid, what is uncertain and the test examples. Leave it unresolved when sources cannot be authenticated, are too sparse, are dominated by ghostwriting, contradict one another without clear attribution or are unavailable for the intended use.
 
 The accepted profile and approved examples belong in a Pack or the owner's private source. Samples, platform constraints, approvals and publication actions retain their own homes and owners.
 

@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Prepare a model for its actual renderer
 
-Choose the destination first. A production scene may keep cameras, lights, rigs and procedural geometry even when its delivery is a still or encoded film. A live figure needs a reason to deliver geometry and a measured budget. Compare what a made image or pose set would preserve before making that choice. See [Choose and budget a drawing layer](../figures/budget-a-scene.md).
+Choose the destination first. A production scene may keep cameras, lights, rigs and procedural geometry even when its delivery is a still or encoded film. A live figure needs a reason to deliver geometry and a measured budget. Before choosing it, compare what a rendered image or a set of poses would keep. See [Choose and budget a drawing layer](../figures/budget-a-scene.md).
 
 1. Block out in the target renderer's units. Set the origin, orientation and coordinate system for placement and rotation.
 2. Model the form at the scale where it will be seen. Preserve editable construction in the master and clean the export mesh. Check the silhouette and topology where shading or deformation exposes them.
@@ -24,6 +24,8 @@ Keep inputs, licences and repeatable export settings with the editable source. I
 ## Worked example
 
 A delivery shows the same pump in an encoded clip and an interactive exploded view. Keep the film rig and its animated light in the master. Bake the interactive base's ambient shading. Export the named parts and only the expansion track in one binary container. Check orientation and scale after loading it in the page, then test the same track with the fallback still and keyboard controls. If the phone cannot draw the busy frame on time, reduce the delivery meshes and texture sizes and measure again. Leave the master editable.
+
+## Sources
 
 - [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
 - [Blender glTF import and export](https://docs.blender.org/manual/en/4.2/addons/import_export/scene_gltf2.html)

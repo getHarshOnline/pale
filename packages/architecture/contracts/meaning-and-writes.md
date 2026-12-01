@@ -1,8 +1,8 @@
 # Keep meaning and effects through translation
 
-Use these checks when consumers interpret a contract, intermediaries rewrite records or an export selects part of a source. Keep repeatable checks in the owning tests and report results and unresolved mappings in the review.
+Use these checks when consumers interpret a contract, intermediaries rewrite records or an export selects part of a source. Keep repeatable checks in the owning system's tests and report results and unresolved mappings in the review.
 
-## Verify the meaning preserved across an edge
+## Check that meaning survives from producer to consumer
 
 State the claim that must remain true when the consumer reads the producer's output. Trace the source definition and accepted profile through the produced artifact, consumer field or symbol and actual interpretation. Include identity, units, domain limits, order, assumptions and failures where they change the claim.
 
@@ -16,7 +16,7 @@ Report mechanical and semantic results at the same pinned versions. An unresolve
 
 Preserve the historical profile, source, contracts, evaluator and result schema behind each judgment. Identify the proposed profile and dependencies the actual consumer resolves separately. List downstream uses by claim, including type-only, wire, numerical and formal uses. A consumer can use types from a pinned historical profile without adopting its successor or that successor's claims.
 
-Recheck interpretations affected by changed assumptions, domains, units, error rules or relationships. Classify each result as portable under a proved mapping, needing recheck, not portable, incomparable or unresolved. Keep the old judgment and profile readable. A compatible build, unchanged descriptor or equal result on an ordinary input cannot upgrade a historical judgment.
+Recheck interpretations affected by changed assumptions, domains, units, error rules or relationships. Classify each result as portable under a proved mapping, needing recheck, not portable, incomparable or unresolved. Keep the old judgment and profile readable. A compatible build, an unchanged descriptor or an equal result on an ordinary input cannot make a historical judgment hold under the new profile.
 
 For a proposed translation, state direction, input class, preserved obligations, excluded cases and version. Exercise old and proposed profiles with the same consumer and an input that distinguishes them at a limit or exception. Include unchanged consumer code resolving a different source and a mapping that compiles while changing meaning. Report resolved dependencies, observed behaviour and required formal or domain evidence separately.
 
@@ -38,7 +38,7 @@ Specify which requests may be narrowed and which must be refused. An explicit em
 
 Test overlapping identifiers across two sources and members outside the caller's permission. Include wrong caller or purpose, unknown source, stale revision or cursor, empty scope, unsupported flag and changes outside selected scope. Check data, counts, errors and attachments against the permitted view. Repeat on the same fixed source to check deterministic order and limits. For staged delivery, test revoked permission or invalidated source between staging and inspection under the owner's rules.
 
-Report source and output identities, effective scope, refusals exercised and gaps. The owner defines memberships, selectors, export records, visibility and delivery. Evidence that an export succeeded grants no additional downstream use.
+Report source and output identities, effective scope, refusals exercised and gaps. The owner defines memberships, selectors, export records, visibility and delivery. A successful export adds no right to use the data downstream.
 
 ## Worked example
 

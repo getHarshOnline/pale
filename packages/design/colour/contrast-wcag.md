@@ -14,7 +14,7 @@ Find the weakest text or control pair on the actual surface. Apply the criterion
 ## What the WCAG ratio measures
 
 - The ratio compares the **relative luminance** of two colours (the normative formula is in the Sources); it is a luminance gap, blind to hue and chroma.
-- It is computed in sRGB unless another colour space is known to process and display the content. A P3 value is judged as it renders in sRGB for the gate.
+- It is computed in sRGB unless another colour space is known to process and display the content. A P3 value is judged as it renders in sRGB for the WCAG gate, the minimum ratio a pair has to pass.
 - The text thresholds compensate for the contrast-sensitivity loss typical of roughly 20/40 vision. They are floors, not targets for comfortable long reading.
 - The ratio is symmetric: it does not know which colour is text and which is ground.
 
@@ -44,7 +44,7 @@ For each, the worst point under the glyphs governs; over a moving or scrubbed gr
 4. Check derived states (hover, pressed, selected, visited) as pairs of their own; a derivation that darkens a ground can break the text on it.
 5. Let the checker enforce the token-level floors, then measure rendered elements ([Make the browser task accessible](../access/web.md)); the token check catches a different class of error from the page check.
 
-## Detections
+## Common failures and what to do
 
 | Detect | Failure | Do |
 | --- | --- | --- |

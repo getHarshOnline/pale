@@ -6,4 +6,4 @@ Start with the outcome, permitted actions, governing sources and a way to check 
 
 - [ ] Are the work, tool effects and necessary human decisions clear?
 - [ ] Can the available tools enforce the intended limits?
-- [ ] Has a failure and the route back to useful state been exercised?
+- [ ] Have a failure and the route back to a useful state been exercised?

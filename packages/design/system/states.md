@@ -17,7 +17,7 @@ Inspect representative journeys rather than attractive screenshots. Compare:
 - default, focus, active, loading, empty, error, success, and disabled states;
 - responsive reflow, content stress, input modes, and accessibility;
 - feedback timing, target confidence, interruption, and recovery; and
-- decorative burden that does not communicate state or identity.
+- decoration that does not communicate state or identity.
 
 Classify each divergence as a justified extension, migration debt, or unexplained inconsistency. Locate it in the artifact and state. A screenshot cannot establish focus, motion, latency, or state-transition behavior.
 

@@ -28,7 +28,7 @@ Use this repertoire to compare treatments in the existing shot plan. It supplies
 
 If every idea becomes a path, node or card, return to the perceptual change and compare another construction. If only the palette changed while framing, glass and hierarchy stayed fixed, decide whether the brief asked for that reconstruction or needs a fuller adaptation. A camera touring an unchanged slide may need a better focal change or a deliberate hold. A production rule useful for one generated shot must not suppress coordinated authored choreography.
 
-Keep camera, object, mask and protected type on separate controls where they need independent timing. Inspect intermediate frames as well as endpoints: a correct finish can conceal clipping or a disappearing material during the join. Presenter framing comes from the shot, not a tool’s default. When identical labels name successive inputs and outputs, try keeping the labels still while the actual result changes beneath them. Keep the subject as context when opening evidence about it, and distinguish editorial labels from controls still active in the captured interface.
+Keep camera, object, mask and protected type on separate controls where they need independent timing. Inspect intermediate frames as well as endpoints: a correct finish can conceal clipping or a disappearing material during the join. Presenter framing comes from the shot, not a tool’s default. When identical labels name successive inputs and outputs, try keeping the labels still while the actual result changes beneath them. When the film opens evidence about the subject, keep the subject in view as context, and make editorial labels distinct from controls that still work in the captured interface.
 
 ## Worked example
 

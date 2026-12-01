@@ -26,24 +26,24 @@ A plan can become a useful prototype without becoming a second specification. Ch
 
 ## Choose the stage by its unresolved dependency
 
-Use only the stages the request needs. This table describes what each contributes; it does not require a fresh approval or artifact for a decision already settled.
+Use only the stages the request needs. The table says what each stage gives the next; a decision already settled keeps its approval and its artifact.
 
 | Work | Begin when | Result the next work can use |
 | --- | --- | --- |
-| Setup | Authorized execution needs an unverified capability or missing location | Observed readiness for the selected route, with relevant gaps named |
+| Setup | Authorized work needs a capability nobody has checked yet, or a location that is missing | The chosen route seen to be ready, with the relevant gaps named |
 | Intake | Intent leaves a material question open | A grounded brief with assumptions distinguished from supplied decisions |
 | Reference board | Direction is open and the brief gives a basis for comparison | Selected and annotated sources in their actual roles |
 | Alternative treatments | A useful creative choice needs comparable trials | Candidates that answer a specific unresolved question |
 | Direction | Identity or recurring treatment remains open | The applicable identity brief, shared treatment and role choices |
 | Production | Direction and sources are sufficient for the requested output | Checked assets or authored scenes for the destination |
 | Build | Selected or explicitly provisional material can be assembled | Rendered work checked through its reader journey |
-| Release | The output is qualified and the requested release is authorized | The delivered derivative and observation of the actual destination |
+| Release | The output has passed its checks and the requested release has been authorized | The delivered derivative, seen at its actual destination |
 
 Return to the stage that owns a failed result. If every trial misses the brief, revisit the sources or direction; if one crop fails, repair that crop without restarting intake. Record why the attempt failed in the existing project record. While a reserved choice is open, continue work that does not depend on it. Mark a speculative assembly as provisional, while preserving the settled status of unrelated work.
 
-Treat the source library and production workspace as responsibilities, not mandatory folder names. Keep originals and selected masters with their owner; keep editable compositions, decisions and reproducible steps in the project's working home. A renderer's local media copy should point to its source revision or hash and remain replaceable. Check pending jobs in the tool's own records before starting duplicates: a session may have stopped before updating the project's status. A hash identifies bytes; it does not turn an agent's summary into the owner's original request.
+Treat the source library and production workspace as responsibilities, not mandatory folder names. Keep originals and selected masters with their owner; keep editable compositions, decisions and reproducible steps in the project's working home. A renderer's local media copy should point to its source revision or hash and remain replaceable. Check pending jobs in the tool's own records before starting duplicates: a session may have stopped before updating the project's status. A hash identifies bytes, so a hashed summary by an agent is still only a summary of the owner's original request.
 
-Finish with the result and remaining dependencies in the project's existing homes. Keep useful production inputs and selected evidence, and remove disposable working output under the project's retention rules when its consumers are accounted for. A successful export, an accepted design and an observed publication are separate facts. A new destination needs its own applicable output checks and only the additional authority it actually requires.
+Finish with the result and remaining dependencies in the project's existing homes. Keep useful production inputs and selected evidence, and remove disposable working output under the project's retention rules when its consumers are accounted for. An export that worked, a design that was accepted and a publication seen live are three different things. A new destination needs its own applicable output checks and only the extra authority it actually requires.
 
 ## Worked example
 

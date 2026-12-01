@@ -18,5 +18,5 @@ A temporary alias needs an owner-approved mapping to the same contract, specifie
 ## Before handing off
 
 - [ ] List which names readers see and which identifiers callers send.
-- [ ] Check old identifiers at the parser and serialized output.
+- [ ] Check old identifiers at the parser and serialised output.
 - [ ] Change aliases and protocol values under their own compatibility rules.

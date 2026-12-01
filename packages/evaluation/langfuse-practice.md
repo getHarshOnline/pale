@@ -2,9 +2,9 @@
 
 For a Langfuse task, use the [official skill and native tool guidance](langfuse-tooling.md) to find the selected API and workflow. This optional reference does not select Langfuse for another backend or start additional evaluation work.
 
-For the selected trace and dataset backend, identify the exact trace and observation keys, dataset version and scoring configuration. Keep exports connected across delivery retries without creating another business attempt. Verify dataset membership and case identity before scoring. Separate deterministic identity and schema checks, model judgment and human adjudication. Use a known-bad control and independent review for consequential interpretive claims.
+For the selected trace and dataset backend, identify the exact trace and observation keys, dataset version and scoring configuration. Keep each export tied to its original run and attempt: a retried delivery sends the same export again and creates no new run attempt. Verify dataset membership and case identity before scoring. Separate deterministic identity and schema checks, model judgment and human adjudication. Use a known-bad control and independent review for consequential interpretive claims.
 
-## Bind observation identities before the first export
+## Fix observation identities before the first export
 
 Identify the receiving project and the scope within which it indexes identifiers. Carry trace context across services and assign one exporter to each observation. Preserve the mapping from original run and attempt to trace, observation and parent keys. Verify that distinct observations remain distinct at the destination, including repeated step or provider-attempt numbers in different runs or producers. A distinct trace ID alone may not suffice. Check the transport's ID format and the key actually used to retrieve the result.
 
@@ -12,7 +12,7 @@ Fix the observation map and exact export bytes before first delivery. If IDs dep
 
 Test two runs with repeated step names, reordered source rows, replay of the fixed export and a changed body offered under the same observation ID. Verify parent links, one exporter per observation and distinct retrieved records for both runs. Reconcile partial acknowledgements using original keys. A transport receipt establishes delivery; the originating system owns the result and any actions.
 
-[OpenTelemetry trace context](https://opentelemetry.io/docs/specs/otel/trace/api/#spancontext) and [Langfuse distributed tracing](https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing) define the native context and ID shapes. Confirm write and read semantics against the selected backend and configuration.
+[OpenTelemetry trace context](https://opentelemetry.io/docs/specs/otel/trace/api/#spancontext) and [Langfuse distributed tracing](https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing) define the native context and ID shapes. Check how the selected backend and configuration actually write and read these IDs.
 
 ## Map scoring to the exact observation
 
@@ -28,7 +28,7 @@ List the evidence, dependencies, provider route, execution limits and budget the
 
 For hosted model judges, verify the worker's actual model connection, retry controls and spending limits separately from the application's production adapter. Use a separately authorised evaluator when the hosted route cannot meet evidence or provider requirements. An external evaluator writes to the same accepted case and question. Verify the target and designated writer before enabling rules on either route.
 
-Test a complete case, one missing required evidence and a route unable to meet provider or budget policy. Inspect which checks ran and which scores were written. A trace exporter may retry delivery of an existing result without rerunning inference or business processing.
+Test a complete case, one missing required evidence and a route unable to meet provider or budget policy. Inspect which checks ran and which scores were written. A trace exporter may retry delivery of an existing result without rerunning the model call or the application's own processing.
 
 ## Worked example
 

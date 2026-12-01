@@ -16,15 +16,15 @@ Inspect the actual entry point and its access. Require explicit evidence inputs 
 
 ### Review and dispatch the same inputs
 
-Capture the task, target, current base, assignments of search and evaluation cases, and every instruction or auxiliary input the worker and backend can read. Review and permit use of those exact bytes. Resolve the target and dispatch from that same accepted snapshot. A reviewed flag or unchanged path cannot identify content read later. Keep omitted inputs unavailable to the worker, including automatically discovered project instructions.
+Capture the task, target, current base, assignments of search and evaluation cases, and every instruction or auxiliary input the worker and backend can read. Review and permit use of those exact bytes, then resolve the target and dispatch from that same accepted snapshot. A flag saying the inputs were reviewed, or a path that has not changed, does not tell you what content the worker and backend read later. Keep omitted inputs unavailable to the worker, including automatically discovered project instructions.
 
 Test replacement of the task between validation and dispatch, including replacement with a different reviewed revision. Substitute a link at each input path, and try an undeclared instruction file while its optional feature is disabled. Inspect what actually reaches the worker and backend. Require refusal before unapproved bytes are disclosed. Turning a feature off does not establish that surrounding inputs remain unread.
 
 ### Check saved evidence separately from worker completion
 
-Identify every required evidence destination. Check the resolved directory and file where the system writes them. Test a redirected directory, a redirected log and an unavailable destination separately. Read back the saved records and their run and candidate identities. A worker result with missing required evidence leaves this check open. Reconcile partial writes before retrying and preserve unrelated outputs.
+Identify every required evidence destination. Check the resolved directory and file where the system writes them. Test a redirected directory, a redirected log and an unavailable destination separately. Read back the saved records and check that they name the right run and candidate. If required evidence is missing, this check is not done, whatever the worker reported. Reconcile partial writes before retrying and preserve unrelated outputs.
 
-Read back the staged candidate and compare the active target with its baseline. Missing or rejected results must leave that target unchanged. Replay and validation can establish readiness for independent evaluation. Use held-out cases to measure transfer to other cases, regressions and the claimed gain over the current instruction. Keep uncertain effects and failed or inconclusive cases visible in the review.
+Read back the staged candidate and compare the active target with its baseline. Missing or rejected results must leave that target unchanged. Replay and validation can show that the candidate is ready for independent evaluation. Use the cases set aside from the search to measure how well it transfers to other cases, what regresses and the gain it claims over the current instruction. Keep uncertain effects and failed or inconclusive cases visible in the review.
 
 ## Check adoption and recovery for each target
 

@@ -2,17 +2,17 @@
 
 `pale-adapter-etcd` implements the existing `AntiRollbackAnchorPort` using the native etcd v3 JSON gateway. Transition meaning stays in [the port](../../crates/pale-ports/src/anti_rollback.rs). This adapter owns bounded HTTPS transport, exact-key representation and physical compare-and-swap. It neither provisions a cluster nor admits a deployment.
 
-## Use the admitted native inputs
+## Construct the store
 
 Construct `EtcdAnchorStore` with the exact HTTPS member origin, nonzero cluster ID, namespace, CA, account token, optional transport client identity and positive per-request timeout. The namespace begins and ends with `/`, contains an interior byte and is at most 256 bytes. Tokens are at most 16 KiB, each PEM input 64 KiB, and the timeout at most 30 seconds. Endpoint userinfo, paths, queries and fragments are refused. No defaults, ambient proxy, redirects, automatic retries, member discovery or failover participate.
 
 The supplied CA is the client's only trust root. Native credentials and network routing must be scoped to the admitted cluster; checking a response's cluster ID does not authenticate an arbitrarily rebound endpoint before a write. The administrator must provide namespace-scoped credentials through native secret handling. This adapter has no password login, token refresh, user administration, key deletion, lease, snapshot or restore operation. Run its synchronous port in the host's blocking context, outside an async executor.
 
-The JSON gateway authenticates the account token, not the client certificate's Common Name. With native account authentication enabled, a transport client certificate with a nonempty CN is rejected. Use a separate CA-issued client certificate without a CN when mTLS is required. Renewal and expired/refused credentials remain explicit native responsibilities.
+The JSON gateway authenticates the account token, not the client certificate's Common Name. With native account authentication enabled, a transport client certificate with a nonempty CN is rejected. Use a separate CA-issued client certificate without a CN when mTLS is required. Renewing credentials and handling expired or refused ones stay explicit native responsibilities, outside this adapter.
 
 ## Comparison and uncertain outcomes
 
-Each typed principal minimum or control-domain anchor has one namespaced key. Versioned canonical values retain the complete typed coordinate. Malformed, foreign, expiring or oversized custody is unavailable, never interpreted as a missing anchor. Responses are limited to 64 KiB and root response headers must identify the selected cluster, a positive member and a positive revision.
+Each typed principal minimum or control-domain anchor has one namespaced key. Versioned canonical values retain the complete typed coordinate. A malformed, foreign, expiring or oversized stored value reads as unavailable, never as a missing anchor. Responses are limited to 64 KiB and root response headers must identify the selected cluster, a positive member and a positive revision.
 
 A default linearizable exact-key read classifies the observation through the port. A missing initial anchor compares key version with zero. A successor compares both the exact predecessor value and its modification revision, so an intervening replacement cannot pass merely by restoring the same bytes. One native transaction performs the put and its read-back together; a failed compare reads the retained value without writing. An already retained exact successor is an idempotent replay.
 
@@ -36,7 +36,7 @@ The native journey requires an independently obtained and hash-verified **etcd 3
 cargo test --locked -p pale-adapter-etcd --test native -- --ignored --nocapture
 ```
 
-The test verifies the binary bytes and version before starting three owned loopback members with throwaway PKI and account authentication. It exercises initial/advancing/replayed/conflicting custody, distinct domains, foreign cluster and bad-token refusal, competing native CAS, a committed transaction whose reply is deliberately lost, member and full-quorum restart, corrupt values and the response-size ceiling. The fixture owner refreshes its token explicitly after restarts. TLS intermediaries only inject test faults; actual etcd performs the transactions. Children are stopped and owned temporary state removed on exit. No installed service, production key, real independent administration or live resident assembly is proved. A skipped native test is not native operation.
+The test verifies the binary bytes and version before starting three owned loopback members with throwaway PKI and account authentication. It exercises initial/advancing/replayed/conflicting custody, distinct domains, foreign cluster and bad-token refusal, competing native CAS, a committed transaction whose reply is deliberately lost, member and full-quorum restart, corrupt values and the response-size ceiling. The fixture owner refreshes its token explicitly after restarts. TLS intermediaries only inject test faults; actual etcd performs the transactions. Children are stopped and owned temporary state removed on exit. An installed service, a production key, real independent administration and a live resident assembly are outside what this local cluster can show. Count the native journey only when it ran, since the ordinary checks skip it.
 
 The 11 November 2026 macOS ARM64 run used the official [v3.6.16 release](https://github.com/etcd-io/etcd/releases/tag/v3.6.16), archive SHA-256 `228cbc84959a0eb3e48463a0daa3be8985b9edbba78e0d880840075a39e7b7c5`, and executable SHA-256 `69b1d6fe1a81d2735ae7b0de31add9f7f4a5dd626f54f39f67f86d9da2302714`. Tests have no dependency on that run's temporary download directory.
 

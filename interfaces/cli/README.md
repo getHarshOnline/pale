@@ -34,11 +34,11 @@ cargo run --quiet --locked -- packages check --write --root ../..
 
 Add `--caller-root /absolute/notes --caller-root /absolute/repositories` to check incoming Markdown links and qualified resource IDs from those trees. `--exclude-caller Records` skips that directory name at any depth; longer exclusions name a subtree relative to each root. A broken caller prevents index writes. The [authoring guide](../../docs/package-authoring.md) explains capture limits, default exclusions and which references are checked.
 
-`check --write` regenerates only family `INDEX.md` files. It checks sources and all index preconditions before writing, replaces each file atomically and reads the result again. It preserves authored method bodies. The update is not a transaction across files: if a write fails, inspect the reported outcome before retrying. A successful source check neither selects the guidance for a project nor activates runtime permissions.
+`check --write` regenerates only family `INDEX.md` files. It checks sources and all index preconditions before writing, replaces each file atomically and reads the result again. It preserves authored method bodies. The update is not a transaction across files: if a write fails, inspect the reported outcome before retrying. A passing source check covers the sources only: selecting guidance for a project and activating runtime permissions are separate steps.
 
 ## Review and install Package guidance before activation
 
-`guidance inspect` projects selected Package judgment through the source-only API, before a runtime execution path exists:
+`guidance inspect` shows the guidance files your selected Packages would install. It uses the source-only API, so it needs no runtime execution path:
 
 ```sh
 cargo run --quiet --locked -- --workspace /absolute/workspace/pale-workspace.toml \
@@ -62,7 +62,7 @@ cargo run --quiet --locked -- --workspace /absolute/workspace/pale-workspace.tom
   guidance apply --repository source --host codex
 ```
 
-For Claude Code, use `--host claude-code` in both commands. For removal, use `--intent remove` in both. Each apply rebuilds the source profile and observes the target again; changed inputs are refused before target writes. After a successful install, run another plan before applying again: it should show `keep`, and applying that unchanged proposal writes no guidance files. If the remembered review is missing, run plan first. Automation may still pass `--expect-plan DIGEST` explicitly; it uses the same checks. Neither saved JSON nor a retained SDK plan bypasses them. Successful publication confirms file read-back, commit and journal cleanup. It does not establish that a coding host used the guidance, or activate runtime tool admission.
+For Claude Code, use `--host claude-code` in both commands. For removal, use `--intent remove` in both. Each apply rebuilds the source profile and observes the target again; changed inputs are refused before target writes. After a successful install, run another plan before applying again: it should show `keep`, and applying that unchanged proposal writes no guidance files. If the remembered review is missing, run plan first. Automation may still pass `--expect-plan DIGEST` explicitly; it uses the same checks. Neither saved JSON nor a retained SDK plan bypasses them. A successful publication has read the files back, committed the write and cleaned up the journal. Whether a coding host then uses the guidance is outside this command, and so is activating runtime tool admission.
 
 A pending interruption journal blocks normal writes. Review recovery using `guidance recovery plan --repository source --host codex --intent restore-before` and execute that exact decision using `guidance recovery apply` with the same selectors, intent and `--expect-recovery REVIEWED_SHA256`. Both commands also accept `--intent finalize-published`: that choice retains a complete observed after-state and finishes cleanup; it does not fill missing writes. A restore keeps independent edits and conditionally removes only recorded empty directories. Conflicting state is refused for owner adjudication. A matching uncheckpointed after-image establishes data, not who wrote it. JSON recovery review includes full proposed bytes and evidence; `null` means no pending journal was observed, not that the repository or host is ready.
 
@@ -70,7 +70,7 @@ The plan includes a managed block in the root `.gitignore`, excluding `.pale-sou
 
 The temporary recovery journal contains private before-images and stays when recovery is needed; retain it until reconciled. Diagnostics distinguish writes that never started, confirmed restoration and uncertain outcomes, with coordination effects reported separately. An uncertain outcome requires native inspection before another decision, rather than a blind retry.
 
-The [repository-guidance starter](https://rawthoughts.in/pale/materialize-repository-guidance/) supplies the source declarations and setup steps. `distribution-info --lockfile` prints the native inspector's exact TOML lock to stdout, without consuming an existing lock. Review that proposed lock before replacing a workspace pin. With `--result-format json`, the result is the same TOML document as a JSON string in the ordinary envelope. No lock-writing authority is implied.
+The [repository-guidance starter](https://rawthoughts.in/pale/materialize-repository-guidance/) supplies the source declarations and setup steps. `distribution-info --lockfile` prints the native inspector's exact TOML lock to stdout, without consuming an existing lock. Review that proposed lock before replacing a workspace pin. With `--result-format json`, the result is the same TOML document as a JSON string in the ordinary envelope. Writing the lock stays your step.
 
 Runtime `plan` and `apply` retain their separate admission requirements; a source-guidance result is not their input.
 
@@ -132,7 +132,7 @@ The connection authenticates the pinned resident before sending the native event
 >
 > **The file configuration supplies a connection, not permission to run a tool.** It has no independent response authority, so the ordinary executable continues to block native work with exit status 2. It supplies no resident operation commands, signed-record access or protection against a host skipping its hook.
 
-An embedder can instead supply the SDK's `provision_admitted_hooks` attachment with independent response admission. After the resident saves preparation and dispatch and rechecks current authority, and the caller admits the exact response, the embedded hook command writes its native standard error and standard output and returns its selected exit status. It adds no result envelope. Production authority, deployment integration for interrupted-response recovery and proof through actual agent hooks remain unfinished.
+An embedder can instead supply the SDK's `provision_admitted_hooks` attachment with independent response admission. After the resident saves preparation and dispatch and rechecks current authority, and the caller admits the exact response, the embedded hook command writes its native standard error and standard output and returns its selected exit status. It adds no result envelope. Production authority, deployment integration for interrupted-response recovery and showing this working through actual agent hooks are unfinished.
 
 ## Results and failures
 
@@ -157,7 +157,7 @@ A conclusive stop produces `partial`. An unknown write outcome produces `non_ter
 
 Read the command's result, not just its exit status. For example, a completed control-store inspection can report a missing store; it does not create one or prove that a resident is running. A successful computation likewise does not prove provider availability, installation, or permission to apply a plan.
 
-Post-parse failures go to standard error. Use `--error-format json` for an indented object containing `diagnostic`, `diagnosticIdentity`, `authoringCorrections`, and `authoringLocation`. The nested diagnostic keeps its original canonical contract; its identity is supplied by the SDK. Corrections preserve the compiler's exact source precondition, replacement, field/index path and proof subject. Missing evidence is an empty correction array and a null location, not permission to guess an edit. Human output shows the same available source evidence with escaped values.
+Post-parse failures go to standard error. Use `--error-format json` for an indented object containing `diagnostic`, `diagnosticIdentity`, `authoringCorrections`, and `authoringLocation`. The nested diagnostic keeps its original canonical contract; its identity is supplied by the SDK. Corrections preserve the compiler's exact source precondition, replacement, field/index path and proof subject. When the compiler has no correction to offer, the array is empty and the location is null; do not guess an edit from that. Human output shows the same available source evidence with escaped values.
 
 This evidence is returned to the caller within the request's workspace and disclosure limits. Match the current source and review the change before writing; reporting a suggested edit neither applies it nor proves current editor contents. If the SDK cannot initialize, JSON output contains only `severity`, `code` and `summary`. SDK diagnostic and source-correction fields are unavailable. Command syntax errors and help retain Clap's own output. The [exit-status contract](src/lib.rs) distinguishes invalid input, blocked work, operational failure, and uncertain effects. Correct rejected input before retrying; reconcile an uncertain effect before attempting it again.
 

@@ -14,7 +14,7 @@ Sketch one rough frame per beat and per transition. Keep the beat map nearby and
 | --- | --- |
 | Beat and viewer task | What becomes understood or perceptible here. Name the source and what it contributes. |
 | Treatment, and the simpler one it beat | The chosen construction and why it serves the beat. When adding substantial machinery, compare a simpler viable alternative. Preserve the requested fidelity of a reconstruction. |
-| Subject and scale | What owns attention. A wide shot places it, a medium shot shows an action, a detail shows its consequential material fact. Hold one scale for a comparison if changing it would disguise the difference. |
+| Subject and scale | What owns attention. A wide shot places it, a medium shot shows an action, a detail shows the material fact the action turns on. Hold one scale for a comparison if changing it would disguise the difference. |
 | Action and timing | The main verb, then each supporting action. Mark launch, travel, arrival, settle and the reading hold. Weight, distance, framing and sound all affect duration. |
 | Camera | A push reveals a useful detail, a pull restores context, a tilt joins ground to sky, and a focus change moves attention between planes. A locked camera can carry complex action. |
 | Depth and words | What the foreground frames, what the subject does, what the ground establishes, and where the words remain readable. Count required reads, including screenshot text, captions and labels; give the beat one primary task and enough time at the smallest intended display size. |

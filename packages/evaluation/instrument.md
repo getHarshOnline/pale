@@ -28,7 +28,7 @@ Test a high-scoring candidate with a blocking condition, one with stale or missi
 
 For calibration, report how many cases were screened, eligible, scored and observed through to an outcome. Include policy and scorer versions, the counted unit and time interval, and missing or pending outcomes. If outcomes are available only for cases that advanced, restrict outcome claims to that observed group and explain the selection limit. A rank or rubric score is not automatically a probability. Before using outcomes to justify a threshold or probability claim, state the applicable group, follow-up window and controls withheld from tuning. The owning system controls policy, exceptions, final decisions and outcome receipts.
 
-## Test a rule-based checker on the consumed artifact
+## Test a rule-based checker on the artifact it actually reads
 
 Identify the artifact revision, checker and rule versions, supported representations, parsing or segmentation rules, exception boundaries and work limits. To test an entry point, run the check through that entry point on the artifact it reads. Testing a matcher directly establishes only how it handles the input passed to it.
 
@@ -36,9 +36,7 @@ Choose controls before running the check. Place a prohibited value in every repr
 
 Inspect the output in the form its reader will use, including generated or stored forms when in scope. In the check result, say what the checker observed and where. Claims beyond the rules, such as meaning conveyed by a paraphrase, need independent judgment. A clean result covers only the selected rules, inputs and entry point. The owner decides which failures block acceptance and handles repair.
 
-Return the evaluation rules, case and rubric versions, calibration evidence, candidate results, uncertainty, cost and the reason to accept, revise or stop. A score supplies evidence for a decision; it does not establish truth or permission to act.
-
-## Exercise the selected method
+## Run the method on known cases before trusting its scores
 
 Set expected results for known-good, known-bad and unknown or unavailable cases before inspecting candidate scores. Run the project's method in its approved comparison environment when available. Confirm that a control reaches the check intended to reject it: an earlier unrelated failure does not demonstrate that check. Report assigned and scored case counts separately. Keep cases used to tune the rubric out of the holdout set. Changes to cases or method require a new comparison, and changes to any fixed input require a new result. Return qualified, qualified with limits or unqualified, with the control observations and remaining limits. Qualification supports comparisons within that scope; it does not decide release or policy.
 
@@ -50,8 +48,10 @@ Choose a check that can establish the exact claim. Syntax validation, a successf
 
 For authorised execution, test the disposable runner before running the candidate. Apply the owner's limits on credentials, network, mounts, writable paths, child processes, runtime and resources. Verify that the candidate cannot alter the checker or read protected controls. Retain the runner's structured receipt identifying the executed bytes, check, outcome and verified cleanup. If the required execution isolation is unavailable, use only permitted static evidence. Keep permission to execute, acceptance of the checked property and permission to release separate.
 
+Return the evaluation rules, case and rubric versions, calibration evidence, candidate results, uncertainty, cost and the reason to accept, revise or stop. A score supplies evidence for a decision; it does not establish truth or permission to act.
+
 ## Before handing off
 
 - [ ] Run the scorer on cases it should separate.
 - [ ] Check controls, disagreements and relevant thresholds.
-- [ ] Report which claim the instrument can support.
+- [ ] Report which claim the evaluation method can support.

@@ -106,7 +106,7 @@ Return the findings in the existing research result or review artifact. This acc
 - evidence that could support a proposed set of rules next; and
 - actions that remain prohibited.
 
-State the result for each claim. Avoid one “applicable” verdict when some conditions are established and others remain unresolved. Use only approved references to private evidence. Say whether a current lookup or retained source supports a dated proposal, keeping retrieval separate from acceptance for use. Verify a proposal only when a candidate supported by sources exists. Check a calculation request only when an exact accepted basis and a request to the owning calculation engine are available.
+State the result for each claim. Avoid one “applicable” verdict when some conditions are established and others remain unresolved. Use only approved references to private evidence. Say whether a current lookup or a retained source supports a dated proposal, and keep retrieving a source separate from accepting it for use. Go on to [verify the proposal](rule-proposal.md) only when a candidate supported by sources exists, and to [check a calculation request](calculation.md) only when an exact accepted basis and a request to the owning calculation engine are available.
 
 ## Abstract worked example
 

@@ -12,7 +12,7 @@ exposure = "internal"
 
 For each destination, keep the accepted starting state, intended release and target, dispatch attempt and independent inspection in the existing release record. Check platform build or activation status separately from the bytes or behaviour served to users. A matching target reference does not prove it was served. Inspect intended routes, workloads and users, explicitly reporting missing or unavailable members.
 
-Before dispatch, define how to distinguish intended state, verified starting state, drift and uncertainty. A timeout or lost response leaves the effect uncertain. Inspect the original target and preserve that attempt before considering another action. Seeing the old state now does not erase earlier success or an unresolved attempt. Retry, compensation and rollback each need permission for the action.
+Before dispatch, define how to distinguish intended state, verified starting state, drift and uncertainty. Read the documentation, notices and operating pages for statements that hold only until the release is served. Prepare their replacements as part of the release. During read-back, report any statement the served result contradicts. A timeout or lost response leaves the effect uncertain. Inspect the original target and preserve that attempt before considering another action. Seeing the old state now does not erase earlier success or an unresolved attempt. Retry, compensation and rollback each need permission for the action.
 
 Rehearse a lost response after a real fixture update, a reachable endpoint serving the old release and a partially inspected target set. Confirm inspection detects each case. Report who can resolve each state, what permits wider exposure and which checks remain unrun.
 
@@ -30,7 +30,7 @@ Identify the attempt, intended outputs and destination of its completion record.
 
 Test a concurrent reader during record publication, changed output and a collision at the final identity. A new record must become visible complete. A collision must preserve the competing record and its supporting material. If rollback is promised, inspect the restored state and ensure cleanup affects only the failed attempt. For uncertain commit status, retain the evidence and reconcile that attempt before retrying or removing residue.
 
-Report visibility, any crash-durability claim and independent inspection separately in the release review. Transaction and storage mechanisms, recovery policy and release permission remain with their owners.
+In the release review, report separately whether the record became visible complete, any claim that it survives a crash, and what independent inspection found. Transaction and storage mechanisms, recovery policy and release permission stay with their owners.
 
 ## Worked example
 

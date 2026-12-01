@@ -10,7 +10,7 @@ see_also = [{ scope = "local", resource_id = "access/web" }, { scope = "local", 
 
 Use this when implementing or diagnosing templates, styles, modules or delivered assets. Read the project’s current components, tokens and tool manuals. Decide which source produces the result and check what the browser actually receives.
 
-This is implementation craft: native semantics, responsive input, delivery and measured runtime cost. Direction comes from the brief and selected references. A technique does not earn its place because it is fashionable, and passing these checks does not establish a considered design. Preserve the project's promised usable base when enhancements fail; an application that requires a capability needs an honest unavailable state. Shared interface values belong to their design roles, while authored geometry and algorithm constants belong to their mechanisms.
+This is implementation craft: native semantics, responsive input, delivery and measured runtime cost. Direction comes from the brief and selected references. A technique does not earn its place because it is fashionable, and passing these checks does not establish a considered design. Preserve the project's promised usable base when enhancements fail; an application that requires a capability needs an honest unavailable state. Keep shared interface values with their design roles, and authored geometry and algorithm constants with the mechanism that uses them.
 
 | If you are doing this | Read this |
 | --- | --- |

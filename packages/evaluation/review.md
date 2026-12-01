@@ -31,7 +31,7 @@ Give the generator and evaluator distinct responsibilities under the same fixed 
 
 ## Establish what an independent check can decide
 
-Use the agreed, fixed brief and candidate to decide whether the available evidence supports a judgment. Check mechanical blocking conditions directly. If the decision needs repeated or scored comparisons, first check that the evaluation method can distinguish the relevant cases, then stay within its demonstrated scope. Reviewing one candidate supplies a recommendation. The system that owns the action still controls any execution or state change.
+Use the agreed, fixed brief and candidate to decide whether the available evidence supports a judgment. Check mechanical blocking conditions directly. If the decision needs repeated or scored comparisons, first check that the evaluation method can distinguish the relevant cases, then stay within its demonstrated scope. Reviewing one candidate supplies a recommendation, and the system that owns the action controls any execution or state change.
 
 ## Before handing off
 

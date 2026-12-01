@@ -1,10 +1,6 @@
 # Native FFI characterization
 
-Use this command to measure the portable operations shared by the language
-SDKs: bundle identity, canonical diagnostic admission,
-contract validation, portable compilation, and one retained impact-page query.
-It reuses the vendored cross-leaf fixtures and proves their exact identities,
-diagnostic bytes, compilation digests, and page result before timing.
+Use this command to measure the portable operations shared by the language SDKs: bundle identity, canonical diagnostic admission, contract validation, portable compilation, and one retained impact-page query. Before timing, it checks that the vendored cross-leaf fixtures give their exact expected identities, diagnostic bytes, compilation digests and page result.
 
 Run the five-observation smoke check against the local cgo binding:
 
@@ -12,7 +8,7 @@ Run the five-observation smoke check against the local cgo binding:
 go run ./benches -smoke
 ```
 
-A 201-observation characterization requires caller-assigned coordinates:
+A 201-observation characterization needs you to name the source commit, the run and the hardware:
 
 ```sh
 PALE_FFI_BENCH_SOURCE_COORDINATE='main@full-commit-id' \
@@ -21,14 +17,7 @@ PALE_FFI_BENCH_HARDWARE='machine and CPU identity' \
 go run ./benches
 ```
 
-The command emits a checksum-sealed TSV report to standard output and stores no
-result in the repository. Latencies are absolute calls through the Go/cgo
-bridge, not a subtraction from a Rust baseline. Byte columns count only
-caller-visible payload values that must cross or be observed at the boundary.
-They are conservative copy lower bounds, not allocator traffic, ABI framing,
-resident memory, or hardware movement. Results prove only local leaf latency and
-fixture equivalence; they do not prove equal leaf eligibility, production
-workload performance, release readiness, resident admission, or native effects.
+The command emits a checksum-sealed TSV report to standard output and stores no result in the repository. Latencies are absolute calls through the Go/cgo bridge, not a subtraction from a Rust baseline. Byte columns count only caller-visible payload values that must cross or be observed at the boundary. They are conservative lower bounds on copied bytes; they do not measure allocator traffic, ABI framing, resident memory or hardware movement. Results show local leaf latency and fixture equivalence only, so they say nothing about equal leaf eligibility, production workload performance, release readiness, resident admission or native effects.
 
 Each case has three untimed warmups. A portable compilation is closed after
 each warmup and after each sample's elapsed time is recorded; its disposal is

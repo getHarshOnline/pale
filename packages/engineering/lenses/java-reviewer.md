@@ -1,6 +1,6 @@
 # Review Java service and persistence failures
 
-Apply the inherited Java guidance to the pinned version, actual build, changed files and check results supplied by the requesting task. Verify framework behaviour in the repository rather than assuming its defaults.
+Apply [the Java guidance](../java.md) to the pinned version, actual build, changed files and check results supplied by the requesting task. Verify framework behaviour in the repository rather than assuming its defaults.
 
 Look for reachable failures from:
 

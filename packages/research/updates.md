@@ -14,7 +14,7 @@ outputs = ["In the assessment: baseline, source changes, counterevidence and fin
 
 For a recurring watch, read the subject’s owning pages, existing research and sources, relevant code and open work before choosing the question. Separate its accepted position, intended design, configured state and observed results. A paused programme can still be watched; a research finding does not resume its implementation.
 
-Find sources by their identity, path or alias, following the current owner’s index when they move. A changed heading or digest is a reason to inspect the new version, not a reason to abandon the research. Treat edits to an owner page as new input, preserving the previous observation while checking what changed. A content hash can identify saved bytes; it cannot decide which version governs the subject today.
+Find sources by their identity, path or alias, following the current owner’s index when they move. When a heading or hash changes, read the new version and carry on with the research. Treat an edit to an owner page as new input: keep the previous observation and check what changed. A content hash identifies the saved copy; it cannot tell you which version governs the subject today.
 
 The workspace supplies the subject, question, schedule, permitted sources and result destination. This method supplies the research procedure. Scheduling, execution and saving a note remain the caller’s responsibilities.
 
@@ -52,7 +52,7 @@ Ask what the search was trying to confirm, which source class dominates, what wo
 
 ## Connect evidence across the claimed stages
 
-Trace observed input to the decision-relevant outcome. For each transition, define what counts as reaching the next stage and identify entity, event, observation window, unit and denominator. A stage label establishes the wording used. Check its definition and underlying records before treating a new label on the same number as movement through the process.
+Trace observed input to the decision-relevant outcome. For each transition, define what counts as reaching the next stage and identify entity, event, observation window, unit and denominator. A stage's label tells you only what it is called. Check its definition and the records behind it before you read a new label on the same number as progress through the process.
 
 Join successive stages with stable identifiers or independently checked linkage. Align eligibility, time windows, weights and measurement unit. Account for one-to-many events, repeated observations, expiry and unmatched records before calculating conversion. Distinguish unmeasured, inaccessible, pending and observed zero. Equal totals can describe different populations; a later aggregate cannot fill an earlier cohort gap.
 
@@ -62,11 +62,11 @@ Test the strongest rival explanation, including reporting lag or changed measure
 
 ## Return a proposed finding
 
-For each affected criterion, give the previous claim, new evidence, what changed and why, proposed conclusion and what would reopen review. Distinguish material change, no material change within inspected coverage and insufficient evidence. Explain coverage that limits the finding, and preserve search methods when needed to interpret or reproduce the study; an unchanged conclusion alone calls for no new record. An incomplete route that could hide a decision-changing observation remains unresolved.
+For each affected criterion, give the previous claim, new evidence, what changed and why, proposed conclusion and what would reopen review. Distinguish material change, no material change within inspected coverage and insufficient evidence. Explain coverage that limits the finding, and preserve search methods when needed to interpret or reproduce the study; an unchanged conclusion alone calls for no new record. If a search route you could not finish might hide an observation that would change the decision, that route remains unresolved.
 
 Deliver a readable brief in the subject’s requested chat or page: what was learned, why it matters to the current work, the proposed consequence, the strongest counter-case or uncertainty, and the next observation worth seeking. Keep observations, inferences and proposals distinct. Explain useful learning even when no accepted conclusion changes, and ask for a decision only when a real owner choice remains. The next research step is not an assignment to the reader.
 
-Refine the existing owning research with useful findings and source references, following the evidence guide through affected claims and uses. When the watch calls for a dated result, save it in the subject’s configured home and connect any changed interpretation to the living account. Keep storage mechanics, hashes and diagnostic output out of the brief unless a particular fact explains a practical blocker. The owner controls the accepted version and follow-on action; a scheduled research run cannot accept its own proposal.
+Refine the subject's existing research account with useful findings and source references, following the evidence guide through the claims and uses they affect. When the watch calls for a dated result, save it in the subject’s configured home and connect any changed interpretation to the living account. Keep storage mechanics, hashes and diagnostic output out of the brief unless a particular fact explains a practical blocker. The owner controls the accepted version and follow-on action; a scheduled research run cannot accept its own proposal.
 
 A failure to save or deliver a result is separate from a failure to research the question. Preserve completed findings through an authorised available route, state what was saved and what was not, and resume the failed storage or delivery step without repeating research merely to obtain a successful write. Never claim a note is saved before checking it. If the subject changed while delivery was delayed, reassess the affected claims before presenting them as current. Keep unresolved research gaps visible separately from those operational failures.
 

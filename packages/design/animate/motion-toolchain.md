@@ -9,7 +9,7 @@ exposure = "internal"
 
 # Choose the lightest animation mechanism
 
-Choose the smallest mechanism that can show the change you designed. Use the ladder below when deciding between CSS, a browser API and a library. How tokens reach each mechanism is in [Implement motion from the shared design](motion-implementation.md). Authored films use [Compose a sequence people can follow](../films.md) and the pinned film renderer, including its supported animation and drawing libraries; this page ladder is not a restriction on film choreography.
+Choose the smallest mechanism that can show the change you designed. Use the ladder below when deciding between CSS, a browser API and a library. How tokens reach each mechanism is in [Implement motion from the shared design](motion-implementation.md). Authored films use [Compose a sequence people can follow](../films.md) and the pinned film renderer, with any of its supported animation and drawing libraries; this ladder is for page motion.
 
 ## Contents
 
@@ -28,7 +28,7 @@ Each tool has its own skill for API knowledge: [Build a page animation with Moti
 3. **Prefer CSS for standalone micro-states.** Do not add a library just for hover, press, focus, selection or disclosure; preserve an already chosen engine when these belong to its coordinated choreography.
 4. **Content is never hidden before scripts run.** Any initial hidden or offset state is applied only after the script has loaded and decided to animate; with scripts off or failed, every element is visible in its final state.
 5. **Time model and interruption** follow [Choose what advances the motion](time-models.md) and [Reverse or retarget a control in flight, “Rules”](retarget-controls.md#rules); the chosen tool never changes that decision.
-6. **The grammar still governs.** Frequency gates amplitude ([Keep repeated and pending responses useful, “3. Frequency rule”](frequency-and-pending.md#3-frequency-rule)), hover never changes geometry around a control, cascades that clarify order or attention without delaying use, and productive exits on their assigned shorter role.
+6. **The motion rules still apply.** The more often an action happens, the less it travels ([Keep repeated and pending responses useful, “3. Frequency rule”](frequency-and-pending.md#3-frequency-rule)); hover never changes geometry around a control; a cascade appears only where it clarifies order or attention, without delaying use; and productive exits take their assigned shorter role.
 
 ## 2. Choose by job
 
@@ -63,7 +63,7 @@ Take the lightest step that runs the motion, in this order, while considering th
 - A blanket entrance on every section is the fade-and-slide-up anti-pattern in [Inspect an interface in its rendered context](../inspect.md); it fails whichever library draws it.
 - What draws an island's pixels is a separate choice from what advances its time: the drawing layer is [Compose and check a live visual region](../figures.md), and this ladder still decides the timing.
 - Choosing a mechanism never changes the motion decision. Name the role and its token first, then pick the lightest tool that runs it.
-- A second animation engine on a page is a reviewed decision, not a convenience. Drawing layers are separate from animation engines; the selected runtime owns how their clocks compose.
+- Add a second animation engine to a page only as a reviewed decision. Drawing layers are separate from animation engines; the selected runtime decides how their clocks combine.
 - **SVG.** Follow the renderer’s supported formats. If it disallows SVG markup or assets, build geometry inside the mounted component and retain a complete raster or CSS fallback. Other renderers may use authored SVG directly.
 
 A one-time arrival stops watching once the content has arrived. A region that pauses offscreen keeps watching so it can resume from where it left off. Check the tallest target in the shortest supported viewport before choosing a visible fraction. That fraction can be impossible to reach. Load a link to the section directly, tab into it, and turn scripts off. Content should be visible and usable in all three cases.

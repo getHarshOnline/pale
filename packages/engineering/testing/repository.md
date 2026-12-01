@@ -10,17 +10,17 @@ capability_requirements = [{ id = "verify", description = "Run the exact reposit
 
 # Run the repository check and read its result
 
-Find the project's exact check through its configured repository verifier and identify the claim it tests. Use [the execution method](../execution.md) for the actual command and result. If the process stops before the assertions, leave the behaviour claim open.
+An outer command can exit successfully while a required stage failed or never ran, so read what actually ran. Find the project's exact check through its configured repository verifier and identify the claim it tests. Use [the execution method](../execution.md) for the actual command and result. If the process stops before the assertions run, report the behaviour as untested.
 
-In the reply, name the source version or local changes checked, the command, environment, process result and omitted coverage. Compare the process exit status with the stages and assertions required by the claim. The component that owns acceptance decides whether that evidence is sufficient.
+In the reply, name the source version or local changes checked, the command, environment, process result and omitted coverage. Compare the process exit status with the stages and assertions required by the claim. The component that owns acceptance decides whether the reported result is enough.
 
 ## Check each entry point and how it reports failure
 
-Map supported entry points, bypass options and alternate routes to the checks required before an artifact is produced or used. Check the actual bytes after transformations. For each required property, establish the observation that tests it, the allowed scope and its prerequisites. Keep syntax checks, property checks, compilation and execution distinct. A partial artifact must keep the status of what actually ran.
+Map supported entry points, bypass options and alternate routes to the checks required before an artifact is produced or used. Check the actual bytes after transformations. For each required property, establish the observation that tests it, the scope you may test it in and what it needs first. Keep syntax checks, property checks, compilation and execution distinct. A partial artifact must keep the status of what actually ran.
 
 Exercise a rejected input, a skipped or unavailable check, an exception from the checker and a backend failure after verification. A failed or missing required check must prevent dependent stages from proceeding. Where a route deliberately omits verification, check that its output cannot satisfy an operation that requires it.
 
-Read the stage outcomes, artifact identity and existence, structured result and top-level status as the actual consumer receives them. Include a control where the outer command exits successfully despite a failed required stage. Report the first incomplete or failed stage and any partial result. Source tracing can identify these paths; say which were actually run under the available permission.
+Read what the consumer actually receives: each stage's outcome, whether the artifact exists and which one it is, the structured result and the top-level status. Include a control where the outer command exits successfully despite a failed required stage. Report the first incomplete or failed stage and any partial result. Source tracing can identify these paths; say which were actually run under the available permission.
 
 ## Before handing off
 
