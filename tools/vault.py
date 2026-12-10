@@ -665,8 +665,6 @@ def private_checks(policy: Policy, pages: dict[Path, str], links: dict[Path, lis
             target = local_target(path, link)
             if link.target.startswith("codex://") or (target and any(within(target[0], root) for root in policy.working_areas)):
                 add(path, link.line, "working-link", "Put the useful account on its owning page before retiring this working material.")
-            if target and target[1]:
-                add(path, link.line, "private-heading-link", "Link to the page and name the section in prose.")
             line = text.splitlines()[link.line - 1]
             if target and "Records" in target[0].parts and re.search(r"\b(reason|reasoning|rationale|explanation)\b", line, re.I):
                 add(path, link.line, "reason-in-records", "Review whether this page sends its explanation into Records.")

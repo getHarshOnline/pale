@@ -314,12 +314,16 @@ class VaultTests(unittest.TestCase):
         self.write(self.documents / "README.md", '[bad](https://[broken)\n')
         self.assertIn("read-error", self.codes())
 
-    def test_anchor_checks_and_private_heading_policy_are_distinct(self):
-        self.write(self.documents / "README.md", '# Root\n[page](page.md#absent)\n')
+    def test_heading_links_allow_existing_targets_and_report_missing_headings(self):
+        root = self.write(self.documents / "README.md",
+                          '# Root\n[self](#root)\n[page](page.md#present)\n'
+                          '[repo](../repositories/README.md#a-1)\n[broken](page.md#absent)\n')
         self.write(self.documents / "page.md", '# Present\n[back](README.md)\n')
-        self.assertTrue({"private-heading-link", "missing-heading"} <= self.codes())
         self.write(self.repositories / "README.md", '# A\n# A\n[second](#a-1)\n')
-        self.assertFalse(any(f.code == "missing-heading" and "repositories" in f.path for f in vault.check(self.policy)))
+        findings = vault.check(self.policy)
+        self.assertNotIn("private-heading-link", {finding.code for finding in findings})
+        self.assertEqual([(finding.path, finding.line) for finding in findings if finding.code == "missing-heading"],
+                         [(str(root), 5)])
 
     def test_navigation_tags_aliases_and_google_home(self):
         self.write(self.documents / "README.md", '---\ntags: [project]\n---\n[page](page.md)\nhttps://docs.google.com/document/d/abc/edit\n')
