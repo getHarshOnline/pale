@@ -20,6 +20,14 @@ Test the evaluation method itself. A mechanical checker must reject a known-bad 
 
 Compare the same case revisions, available evidence, environment, budget and aggregation rule. Report disagreement between scorers, unstable results, missing coverage, sensitivity to thresholds and regressions hidden by an average. An average cannot cancel a blocking failure.
 
+## Who made the decision?
+
+When evaluating a person or agent working with a partner, decide which choices the participant must make independently. Keep the initial brief, available tools and assistance policy comparable. Record the first attempt before giving feedback. In the evaluation result, distinguish who noticed the problem, who chose the response and who carried it out.
+
+One participant anticipates a lost reply, chooses to reuse a request identifier and writes the retry. A second chooses and implements the same response after a partner asks what happens if the reply never arrives. A third implements the partner’s suggestion to reuse the identifier. The same test can pass in all three cases. Only the first attempt shows that the participant thought to check for a lost reply.
+
+Check the rubric against two cases with the same final result, one reached independently and one with the decisive step supplied. Score the joint result and individual contributions separately. If the record misses the exchange, leave that contribution unresolved. After coaching, try a comparable unfamiliar case without the cue to see whether the participant can recognise the problem and act on it.
+
 ## Check eligibility separately from score and outcome
 
 State the exact candidate population, what counts as one case, the decision time, evidence available then, eligibility policy, score version and outcome definition. Apply mandatory conditions before scoring. Distinguish eligible, disqualified and unresolved cases, including a condition that cannot be checked with the available evidence. Follow the owner's rule for unresolved cases. In the evaluation result, retain the reason for each decision and the strongest relevant evidence against it. For eligible cases, show the score components separately from a reviewer's decision or a later outcome.
