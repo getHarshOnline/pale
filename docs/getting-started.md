@@ -9,7 +9,9 @@ Use a Pale checkout and Rust 1.94 or later with Cargo. The checkout supplies the
 ## Build the command-line tool
 
 ::::steps
+
 :::step "Build from the repository root"
+
 Run Cargo from the checkout root so it uses the checkout's dependency and target settings.
 
 ```sh
@@ -18,17 +20,25 @@ export PALE="$PWD/target/debug/pale"
 ```
 
 If your Cargo configuration uses another target directory, set `PALE` to that build's actual executable.
+
 :::
+
 :::step "Check the command"
+
 ```sh
 "$PALE" --help
 ```
 
 Look for workspace, guidance, review and action commands. Keep this terminal open so the product guides can use your `PALE` variable.
+
 :::
+
 :::step "Continue your task"
-To use Pale, follow [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/#start-with-a-guidance-workspace) or [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/#check-the-selected-world). To embed the compiler, [choose an SDK](sdks.md) and start with the three-document workspace example.
+
+To use Pale, follow [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/#start-with-a-guidance-workspace) or [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/). To embed the compiler, [choose an SDK](sdks.md) and start with the three-document workspace example.
+
 :::
+
 ::::
 
 ## Run a first computation

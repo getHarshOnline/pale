@@ -36,7 +36,7 @@ The [portable example](workspace.md#try-a-complete-portable-workspace) contains 
 
 Packages supply reusable roles, procedures and policies. The workspace names what a responsibility needs, and the compiler resolves the prerequisites. Repositories can use the same method from one maintained source.
 
-For example, change a repository's role from code work to security review. Its generated role and policy references can change while its own instructions continue to supply build commands and project facts. Inspect the proposed guidance first, then compare it with the repository's files in a file plan. The [guidance starter](https://rawthoughts.in/pale/materialize-repository-guidance/) runs this workflow without a runtime provider.
+For example, use the [guidance starter](https://rawthoughts.in/pale/materialize-repository-guidance/) to [compare code work with security review](https://rawthoughts.in/pale/inspect-your-workspace/) without a runtime provider. Switching roles can change the generated role and policy references. The repository still supplies its own build commands and project facts. Inspect the proposed guidance, then compare it with the repository’s files in a file plan.
 
 An agent uses the Markdown to make judgments. An operation gets permission from Pale's checks of the route, contract, capability bindings and caller authorization. The provider must satisfy that operation's contract. A provider name in a configuration file only identifies what to bind.
 

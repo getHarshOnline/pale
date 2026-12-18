@@ -22,7 +22,7 @@ Both hosts use the target's `AGENTS.md`, preserving local text and each other's 
 
 The [Rust SDK](../../../sdk/rust/README.md#project-package-guidance-before-runtime-activation) compiles the effective profile and renders a repository/host projection. Its native source-guidance methods additionally plan against real file baselines, remember a displayed proposal, apply that exact review and reconcile interrupted writes. The [CLI](../../../interfaces/cli/README.md#review-and-install-package-guidance-before-activation) exposes those operations with a readable text diff and a digest-free apply.
 
-Inspection only reads and a plan only proposes; files are written when you apply the reviewed plan, which confirms them. To see the coding host use that guidance, run an actual task in that host. A source-guidance result cannot be passed to runtime `apply`.
+Inspection reads the selected Packages and shows the proposed guidance without writing files. Planning compares it with the checkout. The CLI displays the plan, saves only its identity for that host and leaves the instructions untouched. Applying the plan checks the inputs again, writes the reviewed changes and verifies the result. To see which instructions the host uses, give it a task in that repository. A source-guidance result cannot be passed to runtime `apply`.
 
 ## Load the shared entry in Claude Code
 

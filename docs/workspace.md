@@ -30,7 +30,7 @@ For configuration review, compare current and candidate workspaces with the same
 
 `review-configuration impacts` lists affected and unaffected subjects a page at a time. A subject is affected if it depends on a changed input, even when its value stays the same. `accept`, `reject`, `cancel` and `stale` return a decision without writing files.
 
-Pass the complete preview summary to the CLI on standard input. It reconstructs the comparison before returning a page or a decision. If the summary no longer matches, generate a new preview. The [product review task](https://rawthoughts.in/pale/inspect-your-workspace/#compare-a-candidate-without-applying-it) shows the commands.
+Pass the complete preview summary to the CLI on standard input. It reconstructs the comparison before returning a page or a decision. If the summary no longer matches, generate a new preview. The [product review task](https://rawthoughts.in/pale/inspect-your-workspace/) shows the commands.
 
 The [MCP interface](../interfaces/mcp/README.md#results-and-limits) rebuilds each review from the supplied sources. If a source scan needs a continuation tied to its original handle, keep that handle in the SDK or editor. A copied cursor or digest cannot restore it.
 
@@ -45,7 +45,7 @@ Pale reads the documents named by the root. For a local CLI call, identify the w
 | `--execution-workspace` | ID of an execution setting linked to that project |
 | `--machine` | ID of the binding that resolves logical names to physical paths |
 
-A project can resolve differently in another execution workspace or on another machine. To generate review instructions, supply the settings that identify the Package methods and the target checkout. Runtime `summary`, `compile` and materialization also need the full runtime configuration.
+A project can resolve differently in another execution workspace or on another machine. To generate the starter’s review instructions, supply the settings that identify the Package methods and the target checkout. Runtime `summary`, `compile` and materialization also need the full runtime configuration.
 
 To check whether a connected application is running, use that application's status. The compiled profile answers which configuration would apply.
 
