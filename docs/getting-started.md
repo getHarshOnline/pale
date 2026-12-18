@@ -27,7 +27,7 @@ If your Cargo configuration uses another target directory, set `PALE` to that bu
 Look for workspace, guidance, review and action commands. Keep this terminal open so the product guides can use your `PALE` variable.
 :::
 :::step "Continue your task"
-To use Pale, follow [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/#start-with-a-guidance-workspace) or [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/#check-the-selected-world). To embed the compiler, [choose an SDK](sdks.md) and start with the three-document workspace example.
+To use Pale, follow [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/#start-with-a-guidance-workspace) or [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/#check-the-selected-world). To embed the compiler, [choose an SDK](sdks.md) and start with the three-document workspace example.
 :::
 ::::
 

@@ -1,6 +1,6 @@
 # Pale CLI
 
-Use the `pale` command to check workspace configuration, inspect generated plans, or run a selected built-in computation. The commands below describe the interface directly and assume its declared Rust dependencies are available. For a task walkthrough instead, start with [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/) or [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). The [architecture](../../docs/architecture.md) explains why compilation, review and application are separate operations.
+Use the `pale` command to check workspace configuration, inspect generated plans, or run a selected built-in computation. The commands below describe the interface directly and assume its declared Rust dependencies are available. For a task walkthrough instead, start with [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/) or [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). The [architecture](../../docs/architecture.md) explains why compilation, review and application are separate operations.
 
 With Rust 1.94 or later and the dependencies available, run these commands from this directory to build the CLI and discover its commands and action inputs:
 

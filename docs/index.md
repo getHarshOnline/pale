@@ -22,10 +22,10 @@ Find the protocol that fits your host and check what the caller supplies.
 :::
 ::::
 
-To inspect a workspace or install coding instructions in a repository, start with the [product guides](https://rawthoughts.in/pale/).
+To inspect a workspace or install review instructions in a repository, start with the [product guides](https://rawthoughts.in/pale/).
 
 ## What can run locally {#understand-the-boundaries}
 
-The local tools compile and inspect configuration, compare proposed changes and write shared coding instructions to repositories. See [Working with a workspace](workspace.md) for the inputs and comparisons, and [Package authoring](package-authoring.md) for how to compose guidance from a single source.
+The local tools compile and inspect configuration, compare proposed changes and write review instructions to repositories. See [Working with a workspace](workspace.md) for the inputs and comparisons, and [Package authoring](package-authoring.md) for how to compose guidance from a single source.
 
 A complete resident deployment needs an authenticated connection, configured trust and a managed lifecycle. The compiled configuration describes the connections. The applications themselves control access and must be started separately. [Pale architecture](architecture.md) follows a change from compilation to a repository update.

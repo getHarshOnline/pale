@@ -2,7 +2,7 @@
 
 Use this complete example to inspect or integrate Pale's source-guidance route. It chooses Engineering's `change` role and four Engineering/Governance policy families for one repository. It contains no operation, provider, lifecycle hook or runtime execution path.
 
-For copying the starter, setting machine paths, inspecting guidance and applying a reviewed plan, follow [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). That product task owns the installation procedure.
+For copying the starter, setting machine paths, inspecting guidance and applying a reviewed plan, follow [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). That product task owns the installation procedure.
 
 ## What the inputs describe
 

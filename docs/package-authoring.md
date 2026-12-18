@@ -1,6 +1,6 @@
 # Select and author Package resources
 
-Write a Package when several projects need the same role, procedure or policy. The Package owns that method; a workspace chooses where it applies. Start with an exported resource, follow its prerequisites and change its source rather than the generated host files. For ordinary repository generation, use [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/).
+Write a Package when several projects need the same role, procedure or policy. The Package owns that method; a workspace chooses where it applies. Start with an exported resource, follow its prerequisites and change its source rather than the generated host files. For ordinary repository generation, use [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/).
 
 ## Shape a family around the work
 

@@ -2,7 +2,7 @@
 
 To compile a Pale workspace, give the SDK the root `pale-workspace.toml` and the documents it names. An editor can pass the documents it already has. A local client that reads from disk can use the filesystem adapter. The resulting compilation describes people, projects, responsibilities and the systems they use.
 
-Start with the portable example below to compile documents and compare an edit. For command-line work, follow [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/) or [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). To extend the declarations, see [local module authoring](#author-local-modules-before-publication) and [project owners and repository duties](#name-a-projects-owner-and-repository-duties).
+Start with the portable example below to compile documents and compare an edit. For command-line work, follow [Inspect your workspace](https://rawthoughts.in/pale/inspect-your-workspace/) or [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/). To extend the declarations, see [local module authoring](#author-local-modules-before-publication) and [project owners and repository duties](#name-a-projects-owner-and-repository-duties).
 
 ## Try a complete portable workspace
 
@@ -45,7 +45,7 @@ Pale reads the documents named by the root. For a local CLI call, identify the w
 | `--execution-workspace` | ID of an execution setting linked to that project |
 | `--machine` | ID of the binding that resolves logical names to physical paths |
 
-A project can resolve differently in another execution workspace or on another machine. To generate coding instructions, supply the settings that identify the Package methods and the target checkout. Runtime `summary`, `compile` and materialization also need the full runtime configuration.
+A project can resolve differently in another execution workspace or on another machine. To generate review instructions, supply the settings that identify the Package methods and the target checkout. Runtime `summary`, `compile` and materialization also need the full runtime configuration.
 
 To check whether a connected application is running, use that application's status. The compiled profile answers which configuration would apply.
 

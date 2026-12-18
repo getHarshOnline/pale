@@ -48,7 +48,7 @@ A review compares the current compilation with the proposed one. It identifies w
 
 To write guidance after a review, create a file plan against the repository's current files. The CLI shows the differences and remembers that proposal for `guidance apply`; SDK callers can also pass its digest explicitly. Pale checks the inputs and files again, preserves project instructions and refuses conflicting files or changes to files it manages. If a write is interrupted, use recovery to determine what happened before trying again.
 
-Runtime materialization makes its own file plan and checks write permissions separately. To take over a file Pale does not manage, request adoption explicitly. Removing an adopted whole file later deletes it without restoring an earlier backup. See [workspace planning](workspace.md#check-plan-and-apply) for both kinds of plan, or [Add coding instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/) for the installation walkthrough.
+Runtime materialization makes its own file plan and checks write permissions separately. To take over a file Pale does not manage, request adoption explicitly. Removing an adopted whole file later deletes it without restoring an earlier backup. See [workspace planning](workspace.md#check-plan-and-apply) for both kinds of plan, or [Add review instructions to a repository](https://rawthoughts.in/pale/materialize-repository-guidance/) for the installation walkthrough.
 
 ## Carry operations across interruptions
 
