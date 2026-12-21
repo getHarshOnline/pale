@@ -1,5 +1,5 @@
 +++
-description = "Review the inputs, effects, independent evaluation and adoption of a proposed instruction."
+description = "Review how a search for better instructions uses examples, tests a draft and keeps it separate from the instructions in use."
 
 [task]
 uses = [{ scope = "local", resource_id = "regression" }]
@@ -8,7 +8,7 @@ outputs = ["In the review: search inputs, observed writes and the staged candida
 
 # Review a search for better instructions
 
-Identify the instruction and current base, evidence the search may use and its permitted purposes, search method, budget and staging destination. Set aside evaluation cases the search cannot see. Name the effect limits and who may approve adoption. Keep the original draft, search-generated candidate, independent evaluation and active instruction separately identifiable.
+Which instructions did the search start with? Identify the current version, permitted evidence and purposes, search method, budget, staging destination, limits on effects and who may approve adoption. Reserve evaluation cases the search cannot see. Keep the original, the proposed revision, its independent evaluation and the instructions in use separately identifiable.
 
 ## Check what the search can read and write
 

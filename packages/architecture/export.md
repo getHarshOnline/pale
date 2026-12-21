@@ -15,6 +15,8 @@ Specify which requests may be narrowed and which must be refused. An explicit em
 
 Test overlapping identifiers across two sources and members outside the caller's permission. Include wrong caller or purpose, unknown source, stale revision or cursor, empty scope, unsupported flag and changes outside selected scope. Check data, counts, errors and attachments against the permitted view. Repeat on the same fixed source to check deterministic order and limits. For staged delivery, test revoked permission or invalidated source between staging and inspection under the owner's rules.
 
+Give two tenants the same local record number and give both callers the same role. Follow the authorised tenant through selection, export, download and any later retrieval. At each entry point, change only the tenant. Then restore the original tenant and try a role without permission. Inspect filenames, metadata, counts and saved results as well as the response. Repeat on the path that saves or replaces an export and check the other tenant’s records stayed intact.
+
 Report source and output identities, effective scope, refusals exercised and gaps. The owner defines memberships, selectors, export records, visibility and delivery. A successful export gives no permission for further use downstream.
 
 ## Before handing off

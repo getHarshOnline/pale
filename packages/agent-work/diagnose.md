@@ -33,7 +33,9 @@ When local records and an external effect may differ, read the provider's record
 
 Choose a response that fits the failure: a limited retry for a known temporary failure on an idempotent path; corrected input or scope on a sound route; an equivalent, permitted replacement for a failed provider; rollback or reconciliation for contained partial state; or an owner decision when permission, privacy or the effect itself remains uncertain.
 
-Return the case, trace, first divergence, competing explanations, checks, best-supported cause and confidence, smallest correction or recovery scope, validation still needed and remaining unknowns. Distinguish immediate containment, a lasting fix, recovery of affected cases, prevention, observability and the check that could disprove the fix. Name who may authorise each consequential action.
+In the diagnosis, give the case, trace, first divergence, competing explanations, checks and best-supported cause with its uncertainty. Separate containment, a lasting fix, recovery of affected cases and prevention. Name the smallest correction, what to observe, what might disprove it and who can authorise each action.
+
+When someone else sets the expected behaviour, explain what you observed, which checks failed or remain open and which choice changes the repair. “The form kept the previous delivery date when I changed branches. I haven’t checked the saved order yet. Should the date carry over to the new branch?” Continue the checks that do not depend on the answer.
 
 Stop the affected diagnosis or recovery when evidence cannot separate causes, required logs or identities are missing, inputs keep changing, replay could repeat harm or recovery exceeds permission. State what would allow it to continue. Describe the repaired case's result within the scope actually checked.
 

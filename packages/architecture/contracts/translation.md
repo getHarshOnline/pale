@@ -1,5 +1,5 @@
 +++
-description = "When consumers interpret a contract, intermediaries rewrite records or an export takes part of a source, to check that meaning and effects survive."
+description = "Check that meaning and effects survive when a consumer interprets a contract, a relay rewrites a record or an export selects part of a source."
 uses = [{ scope = "local", resource_id = "contracts" }]
 
 [guide]

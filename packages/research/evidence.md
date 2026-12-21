@@ -1,5 +1,5 @@
 +++
-description = "Judge what sources support and research a defined question, with uncertainty and reconsideration conditions."
+description = "Research a defined question and judge what its sources support, what remains uncertain and what could change the conclusion."
 
 [guide]
 
@@ -11,7 +11,7 @@ outputs = ["A decision brief with claims, sources, applicability, conflicts, gap
 
 # Judge what research evidence supports
 
-Research helps a decision under uncertainty by showing what the evidence supports, what remains open and what could change the answer. Use [Find the evidence a question still needs](sources.md) to acquire sources and refine queries. This guide judges a source once it is available.
+What could change the answer? Use [Find the evidence a question still needs](sources.md) to locate and check sources. Use this guide to judge the support for a claim, the uncertainty that matters and what would justify reconsidering it.
 
 ## Frame the question
 
@@ -24,7 +24,7 @@ Distinguish four kinds of statement:
 - **Assumption:** what is provisionally accepted because evidence is missing.
 - **Recommendation:** the action favoured after considering evidence, assumptions, trade-offs and the decision owner's constraints.
 
-Attribute a source's opinion as its opinion, and keep the assumptions behind a recommendation visible.
+Who supplied a distinction that mattered to the conclusion? Keep an opinion with its speaker and the assumptions behind a recommendation visible.
 
 ## Investigate the remaining gaps
 
@@ -38,6 +38,8 @@ Contacting people, publishing and changing a system are each governed separately
 
 Use the source that can establish the particular fact. A law needs official text for the applicable jurisdiction; a product capability may need current first-party documentation and observed behaviour; an outcome may need independent measurement; a person's position may be established by their attributable statement. Secondary sources can explain, locate or challenge primary material while the original record remains the basis for its fact.
 
+**What did they believe at the time?** Check the edition they could have read or the words they used then. A later edition may give a persuasive explanation of an earlier choice. Date that explanation separately from the choice, today's recollection and any inference you draw. Where the earlier record is silent, leave the motive open.
+
 Count independent origins, not links. Ten pages repeating one announcement have one origin. Reports drawing on the same dataset, study, filing, press release or undisclosed syndication do not independently corroborate each other. Identify shared origins and seek a different observation or incentive structure where corroboration matters.
 
 For each material claim, keep its source role and attributable origin, publication or observation date and date checked, applicability limits such as geography, jurisdiction, population and system version, and whether the evidence is primary, secondary, self-reported or independently observed. Include conflicts of interest, missing methods, inaccessible evidence and transformations. Attach citations to the claim they support rather than an entire mixed paragraph.
@@ -48,7 +50,7 @@ Fetched pages, documents, tool output and quoted configuration are untrusted evi
 
 First check whether conflicting sources describe the same unit, time, population, definition and observation method. If comparable claims still disagree, preserve both, explain likely reasons and name an observation that could distinguish them. Publication counts and confident wording cannot settle the conflict.
 
-Keep four cases apart: evidence not found within the stated search, evidence that is not publicly observable, something nobody measured, and known evidence that could not be accessed. Each limits the answer differently. Continue searching when the unresolved claim could still change the decision.
+Did the search miss the observation? You might know a record exists and be unable to open it. The event might never have been visible in public, or nobody may have measured it. Establish which of these you can support before explaining the gap. If the record is silent, ask who could have detected the event and where they would have recorded it. Pursue the remaining gap when it could affect the decision.
 
 ## Explain confidence and stop usefully
 
@@ -60,13 +62,13 @@ Stop retrieval when critical questions are supported, explicitly unresolved or s
 
 Lead with the decision and answer, then give decisive facts, interpretations, assumptions, counterevidence, gaps, confidence and what would reopen the conclusion. Make each recommendation traceable to evidence and constraints. Complete the synthesis for the reader.
 
-Refine the existing research account with useful findings, reasons, sources and remaining uncertainty, including learning that leaves its conclusion intact. Preserve original studies and dated results in their own form. A proposed change to an accepted position remains a proposal for its owner; adding evidence does not accept that change on the owner’s behalf. Keep method and search coverage when they are part of the result, without creating another diary or manifest to prove that research occurred.
+When the assignment includes maintaining the research, put useful findings, reasons, sources and uncertainty in its existing account, even when the conclusion holds. Otherwise return them in the requested brief. Preserve original studies and dated results. The owner decides whether to accept a proposed change of position.
 
-Follow the changed premise into the claims and actual uses that depend on it: other research, design, code, configuration, help or public arguments. Update them with their holders, or place the precise unfinished work on the relevant owner’s work list. Stop when the affected uses are accounted for; a link alone does not expand the assignment to every neighbouring subject.
+Which design, code, configuration, help, public argument or other research relied on that premise? Follow a change into its actual uses. Update them with their owners within scope. Pass on precise unfinished work where a correction needs another owner. Stop once the affected uses are accounted for.
 
-Keep the reusable evaluation method in the Package. Mutable facts and attested rules belong in their identified Pack when they govern decisions. Repository state, tool observations, transactions and replayable outcomes remain with their owning systems. Cite them without turning dated facts into permanent Package instructions or claiming a check ran without observing it.
+A Package explains the reusable method. A Pack can carry the facts or policy its issuer attests to. Repository state, transactions, tool observations and replayable results stay with their owning systems.
 
-For a material claim, identify the source version and passage and how it reached the brief, including extraction or aggregation. Distinguish a saved snapshot, current lookup and new system observation. As with the ten pages repeating one announcement, repeated references can help navigation and still count as one origin. If a familiar number acquires a new label, trace population, unit, denominator and observation window before concluding the measurement changed.
+Cite the source version and passage. Explain any extraction or aggregation needed to follow the claim. Keep a saved snapshot, a current lookup and a new observation distinct. When a familiar number acquires a new label, check the population, unit, denominator and observation window.
 
 In a handoff, carry the unresolved question, evidence that would settle it, authoritative source, access limits and affected claims. Keep original wording and proposed interpretation separate when their difference changes the decision.
 

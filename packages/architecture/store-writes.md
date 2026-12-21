@@ -16,6 +16,8 @@ Test malformed values and references to missing or wrong-type targets. Validate 
 
 Inject failure between dependent writes, including removal and replacement, using the real save path and a fault after its first mutation. Through a fresh connection, inspect committed records, references and revision after failure and reopening. Confirm no success record or derived current result was published. A successful control must commit the intended replacement, advance its revision and return the corresponding outcome record. Report adapter behaviour, storage enforcement and owner permission separately. Leave failed inputs and correction records with their owners.
 
+When a rebuilt index or faster projection will answer for the store, generate a repeatable sequence of accepted, rejected, repeated and interrupted changes. Compare with the reference after each prefix, including the empty start. Interrupt at each point a durable change could be partly visible, recover and compare again. Two missed updates can cancel by the last step. Repeat at working and enlarged sizes. Keep the reference in charge wherever equivalence remains open.
+
 ## Before handing off
 
 - [ ] Rehearse strict decoding of a damaged or unsupported record.

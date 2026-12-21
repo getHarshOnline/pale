@@ -8,9 +8,22 @@ outputs = ["A question the workspace can run: the book owner, the permitted sour
 
 # Frame a money question
 
-A money question asks whether an owner can meet its obligations and goals, at what monthly amount, with which choices still open and which fails first. Name the owner whose books it reads: a person, or an organisation acting through the seat that holds the question. A question over several owners reads each set of books under its own grant and records nothing of its own.
+Can the owner meet the obligations and goals at the proposed monthly amount? Which choices stay open, and what, if anything, fails first? Name the person or organisation whose books the question uses. For an organisation, identify the seat authorised to ask it. A question over several owners reads each set of books under its own grant and records nothing of its own.
 
-Write the question so a run can refuse it. It names the facts it needs and the page or statement that owns each one, the grant that permits reading it, the Pack of rule values selected by identity and hash for the period, the observation date and the scenarios it compares. An unknown enters only when the question declares it swept across a range; any other missing, stale or conflicting fact stops the run and is reported with its owner, never guessed. An owner's own choices, such as what counts as a reserve or when a loss counts as recovered, stay as guidance a reader interprets, not values the engine computes on.
+Which facts can the run use? Give each fact its source and permission to read it. Identify the Pack of rule values for the period by identity and hash. Set the observation date, scenarios and failure conditions before calculating. Declare which unknowns the run may vary across a range. Stop on any other missing, stale or conflicting input and name who can resolve it. If timing matters, check that the run can distinguish the events in question.
+
+The owner may have a particular meaning for a reserve or a recovered loss. Keep those judgements with the question so the reader can interpret the result. The engine does not calculate with them.
+
+```mermaid
+flowchart TD
+    Q["Whose obligation might fail, and when?"] --> S["Dated facts and permission for each source"]
+    Q --> R["Rules for this period and proposed scenarios"]
+    S --> C{"Can the run answer this question?"}
+    R --> C
+    C -->|No| H["Return the gap to the responsible owner"]
+    C -->|Yes| A["Compare scenarios and report any failure the run can locate"]
+    A --> D["The owner weighs the trade-offs and decides"]
+```
 
 A scenario is a declared intervention: a dated change to the books, never an observed fact. The scenarios a question compares are its arms. Income enters two ways: swept like the amount set aside, or as dated income scenarios, each marked known, unknown or hypothetical with its source.
 

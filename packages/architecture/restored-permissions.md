@@ -1,5 +1,5 @@
 +++
-description = "Prevent restored data from reviving permissions or state older than the independent recovery minimum."
+description = "Check a restore against the minimum state the owner recorded independently of the backup, including permissions revoked since the backup."
 uses = [{ scope = "local", resource_id = "verified-input" }]
 see_also = [{ scope = "local", resource_id = "recovery/acceptance" }]
 

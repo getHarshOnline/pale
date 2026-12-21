@@ -20,6 +20,8 @@ Image-to-image strength changes how far a pass can depart from its input, and in
 
 ## Spend a round on one open production question
 
+To decide where a shadow should fall, vary the direction of the light in small studies of the same subject with the framing fixed. Once the direction holds, repeat it at delivery size. If the question is whether a fine edge survives, work at that size from the start. The quick study cannot answer it.
+
 | Round | Question it answers | Result that closes it |
 | --- | --- | --- |
 | Territory | Which direction serves the brief? | The owner selects qualities from comparable studies. There is no approved treatment to enforce yet. |

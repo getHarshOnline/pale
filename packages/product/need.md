@@ -24,7 +24,7 @@ In your assessment, recommend proceeding, investigating, reframing or declining.
 
 ## Worked example
 
-Users ask for a new status dashboard. Observe how often they leave their current task to find out whether a request finished and what they do when the status is unclear. Compare a status link in the existing view with a new dashboard. Decide what to pursue based on whether people can find the result and resume their task.
+People ask for a dashboard. How often do they leave their work to check whether a request finished? Watch what they do when the answer is unclear. Try a link in the existing view as well as the dashboard. Can they find the result and resume the work? If both routes say “complete” and people still call the office, listen to the question. They may already know the request went through and need to know when they can collect the item.
 
 ## Before handing off
 

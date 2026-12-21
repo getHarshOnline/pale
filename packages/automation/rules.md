@@ -1,5 +1,5 @@
 +++
-description = "Check the rule applied, scheduled runs and replacement behaviour."
+description = "Check applied rules, scheduled runs and the evidence needed to move from shadow decisions to automation."
 
 uses = [{ scope = "local", resource_id = "workflow" }]
 
@@ -37,6 +37,15 @@ Test delayed and repeated wake-ups, downtime beyond the backlog limit, an edit o
 Agree what inputs, outputs, effects, identities and errors mean to the caller. Compare old and replacement implementations on the same selected inputs, including retries, uncertain outcomes, replay and adverse responses. Distinguish authored, generated, installed and active revisions. A different runtime may replace the implementation when it satisfies this contract and the required operating checks.
 
 Keep deployment environment separate from execution mode. For replay, fix the method, input evidence and clock where time affects the result. Record intended consequences in an isolated destination. Replay establishes behaviour on those inputs; test real delivery and state changes separately through the permitted system route.
+
+## When may the replacement decide?
+
+Before each stage, agree which cases qualify, the coverage needed, acceptable disagreement or override rates, hard limits and the trigger for returning control. Rehearse that return. Stop on a hard-limit breach. Advance only when the evidence meets the agreed conditions and the owner authorises the next step.
+
+1. **Shadow.** Only the existing decision-maker acts. Compare decisions on the same cases and investigate harmful differences. If no disputed case occurred, agreement tells you nothing about disputes.
+2. **Assistance.** A person sees the recommendation and decides. Count overrides against all eligible decisions where intervention was possible. Report any cases where the person could not intervene separately.
+3. **Limited pilot.** Let the replacement act only for the approved population. Check actual outcomes, override rates and the operator’s ability to take back control.
+4. **Automation.** Extend authority only to cases supported by the evidence. Continue checking the limits and return affected cases to whoever is authorised to take over when the agreed trigger is reached.
 
 ## Worked example
 

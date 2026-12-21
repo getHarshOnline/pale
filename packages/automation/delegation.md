@@ -28,15 +28,15 @@ Where settlement requires both sides, read their results and acceptances indepen
 
 ## Open a provisional record and bind one handoff
 
-Before opening a provisional record, identify its issuing system and namespace, execution identity, reservation and the generation guard that excludes superseded attempts. A parent work item, delivery receipt or short run ID cannot identify the issuer by itself. Specify which facts belong on the provisional record and which arrive with the accepted handoff. A lookup must not create provisional state without a separate request to open it.
+Before opening a provisional record, identify its issuing system and namespace, execution identity, reservation and the check that prevents a replaced attempt from acting. For example, when a run restarts, the owner may assign it a new number called a generation. A write must still match the generation the owner permits when the write takes effect. A parent work item, delivery receipt or short run ID cannot identify the issuer by itself. Specify which facts belong on the provisional record and which arrive with the accepted handoff. A lookup must not create provisional state without a separate request to open it.
 
-Commit the opening, request identity and original receipt together. When several requests try to open a record for the same native identity, make them compete for that one record, so only one opening wins. Before binding a handoff, verify the exact predecessor revision and digest and current permission. Bind the selected handoff and evidence once, committing the binding and receipt together. Later updates preserve these facts and add only permitted evidence.
+Commit the opening, request identity and original receipt together. When several requests try to open a record for the same execution in the issuing system, make them compete for that one record, so only one opening wins. Before binding a handoff, verify the exact predecessor revision and digest and current permission. Bind the selected handoff and evidence once, committing the binding and receipt together. Later updates preserve these facts and add only permitted evidence.
 
 Test two issuers using the same run ID, competing openings and a binding with the right revision but wrong digest. Reject changed bytes under a reused request identity. Replay the exact opening and binding after the record advances; verify the original outcomes return without creating new state. Offer a final result to a provisional record and to one bound to another handoff. Inspect each current revision, receipt, dependent effect count and accepted final evidence separately. The owner defines record types, signatures, retention and acceptance rules.
 
 ## Reconcile the owner attempt with its execution artifacts
 
-Before resuming, replacing or cleaning up an interrupted attempt, read its committed launch, current generation guard and final outcome from the execution owner. Separately inspect its worker, checkout, spool or output and the exact branch, checkpoint or artifact receipt the owner expects. Distinguish an unavailable read from confirmed absence. A process, a familiar path, a reusable holder name or output that looks right cannot identify the current attempt.
+Before resuming, replacing or cleaning up an interrupted attempt, check the execution owner’s records. Did it commit the launch? Which generation may still act? Is there a final outcome? Separately inspect its worker, checkout, spool or output and the exact branch, checkpoint or artifact receipt the owner expects. Distinguish an unavailable read from confirmed absence. A process, a familiar path, a reusable holder name or output that looks right cannot identify the current attempt.
 
 | What the owner and artifact reads show | Required check |
 | --- | --- |
@@ -51,7 +51,7 @@ Test both one-sided losses from the table (the attempt without its artifact, and
 
 ## Replace an attempt without weakening its successor
 
-Identify the predecessor's owner, attempt and generation guard, expected revision, and the transition that ends its right to start new effects. Read the committed outcome before permitting replacement. Check the resulting revision and any work or artifacts still held. Verify required signatures against the selected owner authority. Elapsed time, an expired reservation or a lost observer cannot establish the owner's decision.
+Identify the owner, attempt and expected revision of the work being replaced. Which transition ends its right to start new effects? Where does the owner check the generation before allowing another effect? Read the committed outcome before permitting replacement. Check the resulting revision and any work or artifacts still held. Verify required signatures against the selected owner authority. Elapsed time, an expired reservation or a lost observer cannot establish the owner's decision.
 
 Inspect the actual write that releases or updates the claim. A condition using only a holder name can clear a later claim when the name is reused. Require the exact attempt or generation in that conditional write, including when the host can choose among adapters or transports. Follow the selected route from caller to write: an earlier claim check does not establish that the later release is protected.
 

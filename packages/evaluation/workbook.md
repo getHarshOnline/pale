@@ -11,7 +11,7 @@ outputs = ["Exact artifact and source identity.", "Findings about the model, sav
 
 # Check a workbook export or reconstructed view
 
-Identify the source revision, exporter and options, exact output and receipt, intended consumer and calculation engine. State which properties the decision requires you to preserve. Keep original bytes and observations separate from new exports or reconstructed views.
+Which workbook did the reader receive? Match the source revision, exporter, options and exact output to the export record, called a receipt here. Identify the reader and calculation engine. Decide which properties must survive. Keep the original file and observations separate from new exports and reconstructed views.
 
 | Question | Check |
 | --- | --- |

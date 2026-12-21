@@ -39,6 +39,8 @@ Test exact retry, the same short ID in two partitions, a re-prepared run whose o
 
 ## Retry reporting from the committed result
 
+Yesterday the report contained thirty fewer failures. Did the work improve, or did reporting stop halfway through the batch? Compare the committed attempts with the observations the destination accepted. If those observations also inform a later model, check permission for that use and account for the missing cases before drawing a lesson.
+
 For reporting that must survive a crash, commit the completed result and pending export together or derive the export obligation from the committed log. Retain the originating execution, attempt and observation identity. A retry sends the stored result under the same observation identity with a separate delivery attempt. It must neither regenerate the result nor invoke the business continuation.
 
 Check what the destination's acknowledgement covers. Partial batch acknowledgement leaves the rest unresolved. After a lost acknowledgement, reconcile the same observation or use verified destination deduplication before retrying. Test an outage after source commit, partial acceptance and a lost response. Inspect the original result, export status and effect count separately.

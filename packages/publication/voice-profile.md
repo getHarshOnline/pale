@@ -10,7 +10,7 @@ A voice profile describes repeatable editorial choices found in identified sourc
 
 ## Choose and understand the sources
 
-Define speaker, audience, purpose, languages, period and media. Give more weight to owner-approved first-person work and repeatedly published originals than campaign copy, third-party descriptions or isolated experiments. Attribute differences between speakers or eras. Before including newly found material, establish its identity and what it covers.
+Identify the speaker, audience, purpose, languages, period and media. Give more weight to approved first-person work and repeatedly published originals than campaign copy, third-party descriptions or isolated experiments. Check the edition. An author can endorse an interviewer’s interpretation without ever having used the interviewer’s words. Use the endorsement as evidence of a view. Use the author’s own words to study their voice. Attribute differences between speakers or eras.
 
 Use varied samples to distinguish lasting choices from topic and format. Examine sentence shape, pacing, compression, vocabulary, formality, point of view, use of evidence, humour, emotional range, metaphor, calls to action, formatting and transitions. In the proposed profile, record consistent absences as well as recurring choices.
 

@@ -27,7 +27,7 @@ Choose how the parts can proceed:
 | Preparation before integration | Prepare independently; combine only when the common prerequisite is ready. |
 | Shared state or risk | Take turns. |
 
-Urgency leaves those dependencies intact. Several readers can judge the same source independently; two writers changing it at once need coordination.
+Urgency leaves those dependencies intact. Several readers may examine the same source. If the question is what each reader notices unaided, check what the host passes on before dispatch. Keep the actual task, evidence, constraints and permissions intact. Save proposed explanations and earlier findings for comparison after the first attempts. Even a question in an inherited brief can give away the discovery.
 
 ## Use the smallest useful team
 
@@ -45,7 +45,7 @@ Use a generic reviewer only when substitution is permitted and the host can star
 
 ## Join the results once
 
-First check that each result used the agreed sources and version and stayed within its write scope. Then assess its substance against the task's completion criteria. Reject stale or widened work, preserve useful dissent, resolve conflicts explicitly and check the combined result. Separate local passes do not check how their changes work together.
+Check each result against the agreed sources, version, write scope and completion criteria. Reject stale or widened work, preserve useful dissent and resolve conflicts explicitly. Check the combined result against the original request. Follow the affected tasks across the places where one worker’s result becomes another’s input. One writer may have shortened the instructions because a guide explains the check. Another may have removed the only link that told a reader when to use it. Can someone starting from the original request still reach the check?
 
 Return the useful result, its supporting evidence, unresolved disagreements and the next handoff where the task already lives. Use a graph only when it makes the dependencies easier to understand. Stop the affected part of the work, or have its workers take turns, when permissions are unclear, writes overlap, inputs change, a result cannot be checked, no integrator exists or coordination costs more than it saves. Continue independent work.
 

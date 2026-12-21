@@ -4,28 +4,28 @@ Package ID: `pale.product` · [Manifest](package.toml)
 
 Understand a user need, define what the product must enable and check how an offer speaks to its audience.
 
-A workspace selects entries from this family for the duties its people and agents perform. To read it directly, open the page for your task and follow its reading links.
+Find the title or path without `.md`. Read the shared guides and those for your use. An internal guide supports another entry. A workspace selects exported uses.
 
 ## Guides
 
-- [Define what a product must enable](<capability.md>) · `capability` · `doctrine`
+- [Define what a product must enable](<capability.md>) · `capability` <a id="method-capability"></a>
   Define what a product must enable before choosing how to build it.
-- [Find the need behind a product request](<need.md>) · `need` · `doctrine`
+  - Uses · guide, task
+- [Find the need behind a product request](<need.md>) · `need` <a id="method-need"></a>
   Find the need behind a product request and compare the alternatives.
+  - Uses · guide, task
+  - For the task, first read [Judge what research evidence supports](<../research/evidence.md>).
 
 ## Tasks
 
-- [Define what a product must enable](<capability.md>) · `capability` · `operation`
-  Define what a product must enable before choosing how to build it.
-- [Find the need behind a product request](<need.md>) · `need` · `operation`
-  Find the need behind a product request and compare the alternatives.
-  Read first: [Judge what research evidence supports](<../research/evidence.md>).
-- [Review how an offer speaks to its audience](<positioning.md>) · `positioning` · `operation`
+- [Define what a product must enable](#method-capability)
+- [Find the need behind a product request](#method-need)
+- [Review how an offer speaks to its audience](<positioning.md>) · `positioning` <a id="method-positioning"></a>
   Check how an offer speaks to its audience and what supports each claim.
-  Read first: [Form an audience hypothesis from discovery evidence](<../research/audience.md>).
-  Read as needed: [Review how an offer speaks to its audience](<positioning.md>).
+  - Uses · task, role
+  - For the task, first read [Form an audience hypothesis from discovery evidence](<../research/audience.md>).
+  - The task can call on the role on this page.
 
 ## Roles
 
-- [Review how an offer speaks to its audience](<positioning.md>) · `positioning` · `role`
-  Check how an offer speaks to its audience and what supports each claim.
+- [Review how an offer speaks to its audience](#method-positioning)

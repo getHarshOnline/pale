@@ -14,7 +14,7 @@ Keep every assigned case in the fixed comparison, including failures, abstention
 
 ### Reach every outcome route before selecting reviews
 
-Check selection on ordinary success, no-action answers, rejection, holds, failed processing and eligible recovery routes. A branch that returns early must still reach its required observation and sampling decision. Otherwise a sample of created work can hide missed work in cases labelled No action. Keep the source evidence needed to judge that omission available under its own disclosure rules.
+An empty review queue might mean every case went well. What if the only cases that reached the queue were those that created work? Follow an ordinary success, a no-action answer, a rejection, a hold, a failed attempt and an eligible recovery through observation and sampling. Check early returns. Before interpreting silence in an alert channel or dashboard, verify the source period, last successful delivery and which cases the current filters and pages cover. Preserve the permitted evidence needed to check an omission.
 
 For example, an illustrative policy samples 25% of eligible assessments with a cap of five new review reservations per UTC day. Twenty eligible cases do not guarantee five reviewed cases: random selection, the cap, failed delivery and incomplete review affect different counts. Preserve each count and its denominator. Continue independently required activity reporting after review capacity is exhausted, and resume reporting failures without rerunning the business work. Oversampling failures for diagnosis needs its own label before those cases are used to estimate routine quality.
 
@@ -30,7 +30,7 @@ Return the policy, paths, observed fields and destinations that remain unchecked
 
 Identify the controller or account, trace or run, observation and parent using keys actually enforced at the origin and destination. Check whether a run identifier can recur under different accounts and whether several events describe one run. A stored parent value proposes a relationship; resolve it within the permitted namespace. Distinguish explicit roots, late arrivals, missing or ambiguous parents, cycles and references outside scope. A cross-trace link is separate from structural parentage.
 
-Test a valid root and child, a late or missing parent, self-parentage, a longer cycle and the same identifier under another account. Compare the exact chains in the source system and evaluator input. An unresolved parent leaves the chain incomplete and blocks claims that depend on it. Check the caller's permissions separately from the selected account. A filtered response establishes membership under that filter; authorisation needs evidence from where access is enforced, including a test with a mismatched caller and account selector.
+Test a valid root and child, a late or missing parent, self-parentage, a longer cycle and the same identifier under another account. Compare the exact chains in the source system and evaluator input. An unresolved parent leaves the chain incomplete and blocks claims that depend on it. Check the caller's permissions separately from the selected account. A filtered response establishes membership under that filter; authorisation needs evidence from where access is enforced. Exercise the right role in the wrong account and the wrong role in the right account on each relevant read and write path. Check what was disclosed and what changed.
 
 ### Reserve review capacity before delivery
 

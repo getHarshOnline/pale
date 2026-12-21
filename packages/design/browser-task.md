@@ -35,25 +35,15 @@ Exercise a readable but unavailable control, an intercepted input and a delayed 
 
 ### Verify delayed responses after the view changes
 
-Tie each request to the record it belongs to and to the view or request generation that may use its result. Apply the same eligibility check before it shows success, shows failure, clears the pending state or starts a follow-up request. A matching record identifier alone cannot distinguish an earlier visit to that same record. Transport cancellation can reduce work. Verify the receiving guard even when an old response can still arrive.
-
-Hold a request open. Switch to another record and let that view settle. Deliver the older success and failure in separate cases. Repeat after leaving and returning to the same record, and compare with an eligible current response. When several requests can run within one visit, use the project's declared ordering policy and include an older request finishing after a newer one.
-
-Read back the current selection, visible data and status, error and pending feedback, and the coordinates of any follow-up requests. Verify that an ineligible result cannot replace, clear or act through the current view. Retain an earlier result under its original identity when the contract calls for it. A mocked service can qualify client handling. Claims about server authority, cancellation or durable effects need native evidence.
+Open another order while a reply is pending, then return to the first order. When the old reply arrives, check which order, error and pending indicator the person sees. Which order would the next action affect? For a race, a lost selection or a link that opens the wrong record, trace the application using Engineering’s journey review (`pale.engineering:review/journeys`).
 
 ## Verify captured inputs and staged completion
 
-For an input that is reset or reused, follow its selected items through the immediate event, deferred update and visible retained state. Exercise single and multiple selection where supported, empty or cancelled selection, and re-selection under the product's declared deduplication policy. Read back item identities and counts rather than inferring success from an Add label. A synthetic deferred update can test whether selected inputs survive that delay. The actual app and browser are needed to establish the complete upload journey.
-
-For a staged Apply, identify whether the product promises to commit all selected items together or permits a partial result. Compare the visible readiness, actual activation and committed result for complete, empty, missing and invalid assignments. Change or remove an item after readiness and include busy or late completion when relevant. Inspect the native handler's own checks separately from the button gate. A direct handler probe can reveal a bypass even when the browser blocks a click. Verify which items changed, what remained staged and whether correction is still possible. Keep those observations separate from service authorization and durable persistence. Use the shared web judgment for the implementation boundary; report any current limitation without broadening the verdict.
+Choose files, let the input reset and inspect the retained items. Change the selection after Apply becomes available. Compare what the button promises with the items actually committed and what the person can still correct. Use the shared web guidance for event capture and validation.
 
 ## Check a link and the state it restores
 
-Identify which path, query and fragment fields can address a resource or select a view. Keep transient inputs and private payloads in their owning state. A link that locates a saved record still requires the recipient's normal access checks. Apply the route contract before loading or changing owner data. Treat incoming URL fields as untrusted input: they neither grant authority nor show where the data came from.
-
-Exercise both the link emitted by the interface and direct navigation to it. Compare opening it in the current tab, a fresh session, and a reload where those states matter. Test unknown keys, repeated keys, unsupported values, and combinations that are valid only in another view. Verify what is accepted, rejected or normalized under the project's contract. Include a saved-record link with a conflicting selector and a link without the local draft it would need.
-
-Read back the final address, displayed selection and relevant request or state changes separately. Inspect copied links and any logs or referrers in scope for private values. A router or mocked host test can prove parsing and state selection within that fixture. Use the actual browser and native service when the claim depends on history, sharing across sessions, or access enforcement.
+Follow the emitted link in the same tab, on reload and in a fresh session where relevant. Check the final address, selection and visible state. Check the browser’s history and verify access with the service that enforces it. Keep private values out of shared links.
 
 ## Verify search discovery through to its destination
 
@@ -61,7 +51,7 @@ When the claim includes a search palette or navigation catalog, follow one inten
 
 Exercise the relevant keyboard and pointer paths. Read back the resolved resource, selected view and section after loading settles. Compare same-page activation, cross-page navigation and a copied or fresh-tab link when offered. Router-local state may activate a tab without surviving URL sharing or reload; verify that difference against the declared contract. Reuse the link checks above rather than treating a changed address as a reached destination.
 
-For entries that perform an action, verify the currently registered handler, unavailable feedback and remount or cleanup behavior when relevant. As with activation above, check separately that the action was dispatched and that it completed durably. Use synthetic checks for pure index or registration rules, and the actual browser for focus, scrolling and navigation. Catalog contents, ranking, exclusions and native actions stay with the consuming product.
+For entries that perform an action, verify the currently registered handler, unavailable feedback and remount or cleanup behavior when relevant. As with activation above, check separately that the action was dispatched and that it completed durably. Use synthetic checks for pure index or registration rules, and the actual browser for focus, scrolling and navigation. Catalog contents, ranking, exclusions and the actions behind each entry stay with the consuming product.
 
 ## Before handing off
 

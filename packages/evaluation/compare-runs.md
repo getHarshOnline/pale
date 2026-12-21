@@ -20,6 +20,14 @@ Identify the initial state and its digest, event identities and bytes in order, 
 
 Test omitted, repeated and reordered events, a changed starting state and an incompatible implementation or schema. Verify rejection through the relevant entry point. Locate the first divergence and preserve its evidence in the check result. Matching final output does not establish that the required events ran in order. Keep deterministic agreement separate from release, live recovery and permission to act.
 
+### Compare a rebuilt view after every step
+
+An index misses an addition and then sees the deletion of the same entry. At the end it agrees with the source. What would a lookup between those events have returned?
+
+Generate a repeatable history with additions, updates, removals and boundary cases. Fix the starting state, ordering, seed and permitted observations. Compare the candidate with a trusted reconstruction before any event and after each successive event. Interrupt at each point where one write could survive without the next. On restart, establish which events committed and compare with the reference for that prefix. Check both the visible answers and the state used for the next step.
+
+Repeat at normal and larger scales. Report the first difference, the history needed to reproduce it and which interruptions and sizes remain unchecked. Leave the trusted view in control wherever equivalence remains open.
+
 ## Explain a past run with the versions it used
 
 Read the run's retained method and prompt content, input snapshot, expanded plan, implementation and configuration versions, provider receipts, decision thresholds and applied results. Resolve these from the run's own references. The current default or a prompt labelled Latest cannot explain an earlier decision. Preserve an older run's policy even when the current method uses a different threshold or exemption.

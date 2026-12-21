@@ -19,7 +19,9 @@ For each finding, identify the criterion, candidate, evidence, observer or check
 
 ## Preserve the decision across rounds
 
-Keep the review history: candidate versions, findings, responses, evidence changes, rejected paths and the reason for another revision. Each revised artifact is a new candidate. Keep the rubric stable after scores arrive, blocking failures separate from averages, dissent visible and abandoned paths identifiable when they informed the next choice.
+Keep candidate versions, findings, replies, evidence changes, rejected paths and the reason for another revision where the review lives. Suppose a reviewer found an omission in draft three, the writer revised draft four and draft six is now current. Return to three to understand the finding. Compare the revision with its selected parent, four, to see what the writer changed. Did four already contain the missing passage? Check whether the revision addresses the finding and whether it still fits six. A missing version leaves the comparison that needs it open.
+
+Each revision is a new candidate. Keep the rubric stable after scores arrive, blocking failures separate from averages, dissent visible and abandoned paths identifiable when they informed the next choice.
 
 Continue while evidence shows acceptance gaps shrinking or new evidence could change a material judgment. Stop on acceptance, exhausted budget, repeated lack of progress, conflicting authority, unavailable evidence or a candidate that needs actions beyond the permitted scope.
 

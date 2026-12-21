@@ -15,15 +15,15 @@ Turn source material into the requested content while preserving the author's me
 
 ## Establish the source and purpose
 
-Identify the available sources, audience, communication objective, reader question, medium, voice Pack or profile, and claims or disclosures that must remain exact. Keep missing proof visible.
+Who is speaking, to whom and for what purpose? Identify the available sources, medium, voice Pack or profile and any exact claims or disclosures. If examples guide the voice, [check whose choices they show](voice-profile.md). Keep gaps in evidence visible.
 
 Read the original request and corrections with the owning account and intended audience's existing copy. Distinguish source statements, interpretations and defaults. Reuse an adequate brief. A reference can demonstrate a particular quality without establishing product facts or permission to reuse its assets.
 
 ## Develop a coherent artifact
 
-Find the defensible claims, observations, examples or scenes in the sources. Choose a governing idea and a structure suited to the medium. Compress only where claims remain true; expand explanation without inventing evidence. Preserve characteristic expression where it carries meaning and avoid generic platform habits that displace substance.
+Choose an idea the sources support. For a long argument, [follow the reader’s question through the article](articles.md). For a procedure or reference, [follow the reader’s actual job](documentation.md). Shorten the explanation only where the claim and its reasoning survive. Keep the writer’s characteristic expression where it carries meaning.
 
-For several outputs, derive each from the same sources and supported claims rather than repeatedly adapting a draft. Keep the source trace in the existing brief or owning account. Identify support for material assertions and significant changes in order, density or presentation required by the medium.
+When one piece travels across formats, return to the same sources and supported claims for each. A personal letter can say what surprised its writer. A company sharing it can ask what a team would do differently. Check who can speak for the company before turning a personal view into its position. Keep the source and reasons for significant changes of order, emphasis or form in the existing brief or owning account.
 
 ## Preserve the subject's scope
 

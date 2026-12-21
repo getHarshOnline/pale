@@ -29,6 +29,8 @@ In the capability proposal, include who uses it, their outcomes, the conditions 
 
 A requester needs to find the outcome of work submitted earlier. Describe the ability to retrieve the current status and next available action for their own request. An old link must still show whether the request is pending, complete or no longer available. Test those outcomes and a link to a request the caller cannot see. Choose the interface once the required behavior is clear.
 
+Now watch someone come back a week later. If they find the status but still submit the same request again, what did the status leave uncertain? Compare the action they take and any follow-up the operator inherits with the existing route. A demonstration can establish that the link works. Evidence about repeat requests bears on the improvement that justified building it.
+
 ## Before handing off
 
 - [ ] Does the proposal answer an accepted need?

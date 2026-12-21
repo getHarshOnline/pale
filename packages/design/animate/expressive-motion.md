@@ -74,7 +74,7 @@ A project with a numeric range can use it to distinguish a minimum presence from
 ## Distinguishing worlds
 
 - Worlds differ in expressive curve family, amplitude range and which axes they use, never only in duration. Detect worlds whose motion differs by a multiplier alone.
-- Check that the implementation reads each world's expressive tokens; motion written for a world only in prose is not done, since it has no effect until the code reads them.
+- Watch the same gesture in each supported world. In a controlled copy, change one world’s curve or amplitude token. Does the gesture respond there and stay unchanged elsewhere? A hardcoded curve can survive a change of duration.
 
 ## Worked example: show a relationship
 
@@ -82,7 +82,7 @@ An exhibit compares two surfaces that warm at different rates. The figure brings
 
 ## Check what the moment contributes
 
-State the moment’s meaning in one sentence from the content, then compare the result without motion. Identify what would be lost: relation, orientation, rhythm or atmosphere. Check that timing and repetition suit the intended moment or ambient treatment without competing with the task. Explain useful choices and rejected alternatives from the relevant opportunities in the existing plan. Verify that the implementation reads the world’s expressive tokens instead of hardcoding them.
+State the moment’s meaning in one sentence from the content, then compare the result without motion. Identify what would be lost: relation, orientation, rhythm or atmosphere. Check that timing and repetition suit the intended moment or ambient treatment without competing with the task. Explain useful choices and rejected alternatives from the relevant opportunities in the existing plan.
 
 ## Sources
 

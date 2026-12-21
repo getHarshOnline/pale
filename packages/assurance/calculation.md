@@ -35,7 +35,9 @@ State currency, unit, scale, event period, assessment or reporting period, round
 
 ## Check validation and limits on actions
 
-Identify validation evidence for the exact Pack, implementation, scenario class, units, periods and intended use. Distinguish inspection, tests, independent review, professional attestation and runtime execution; none establishes another.
+Read the validation record for this exact Pack, implementation, scenario class, units, periods and use. Where the rule requires a quantity to rise with its input, look for cases on either side of a threshold, allowing for rounding and caps. Did replay with the same versioned inputs reproduce the result? Did an independent calculation agree? A value just below a hard floor must fail even if the display rounds it up. Hold the affected request if required evidence is missing.
+
+Distinguish inspection, tests, independent review, professional attestation and runtime execution. Each establishes only its own finding.
 
 Set explicit limits on permitted actions, such as analysis only, scenario comparison only or preparation of a finding for review. Exclude every action not separately authorised. Invocation itself grants no permission for disclosure, filing, payment, allocation, trading, signing, publication, advice or approval.
 

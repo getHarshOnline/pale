@@ -24,7 +24,8 @@ For a breaking change, identify old and new versions, which producers emit them,
 | Check names, locators, version pins or binding decisions. | [Keep contract identity and permissions intact](contracts/identities.md) |
 | Check resolution, generation or which validator checks ran. | [Check the definition and validation used by a consumer](contracts/definitions.md) |
 | Check semantic compatibility, intermediary writes or exports. | [Keep meaning and effects through translation](contracts/translation.md) |
-| <a id="separate-tuning-controls-from-contract-changes"></a>Check protocol, inherited behavior or a tuning change. | [Compare actual behavior across contract profiles](settings.md#check) |
+| Compare protocol choices or inherited behaviour. | [Compare actual behaviour across contract profiles](contracts/profiles.md) |
+| <a id="separate-tuning-controls-from-contract-changes"></a>Could adjusting a setting change what a caller can rely on? | [Separate tuning controls from contract changes](settings.md#check) |
 
 Pin the accepted earlier version and the proposed one. Explain each finding through an actual caller, triggering input and consequence, and name the negative and compatibility tests required before release. State what ran, what failed and who owns the remaining checks. Use the HTTP guidance only when the interface uses HTTP.
 

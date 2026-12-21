@@ -18,7 +18,9 @@ Test an early child failing before a later one succeeds, and a failed rebuild wi
 
 ## Check inputs before reusing cached output
 
-Identify all resolved inputs that can change the output: transitive files, resolution order, tool and recipe versions, configuration and relevant environment. Associate paths with content identity and include required members and absences. File times are hints. If complete inputs cannot be established, rebuild in the permitted environment and state that gap in the result.
+Which working copy produced the output? Match the build to the files the tool actually read, including local and generated inputs outside the recorded revision. Two working copies at one commit can contain different drafts.
+
+Identify transitive files, resolution order, tool and recipe versions, configuration and relevant environment. Match paths to contents, including required files and absences. File times are hints. If you cannot establish the full inputs, rebuild in the permitted environment and state the gap.
 
 For a cache hit, check that the saved build record covers current inputs and that output matches its inventory and digests. Separately recheck current permission and destination. Permitted reuse can provide bytes without a fresh render observation. A failed successor build cannot make an old output valid for that successor.
 

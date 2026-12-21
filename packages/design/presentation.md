@@ -1,5 +1,5 @@
 +++
-description = "Keep claims, roles, relationships, qualifications and lifecycle meaning intact across media, presentations and capability loss."
+description = "Keep claims, roles, relationships, qualifications and stages clear when the medium changes or a feature becomes unavailable."
 uses = [{ scope = "local", resource_id = "design" }]
 see_also = [{ scope = "local", resource_id = "access" }, { scope = "local", resource_id = "presentation/resolve-the-inputs" }, { scope = "local", resource_id = "presentation/preserve-the-payload" }, { scope = "local", resource_id = "presentation/show-an-honest-gap" }, { scope = "local", resource_id = "presentation/compare-forms" }, { scope = "local", resource_id = "presentation/choose-a-reading-mode" }]
 

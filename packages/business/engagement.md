@@ -3,12 +3,12 @@ description = "Keep each party\u2019s role, outstanding commitments and permissi
 uses = [{ scope = "local", resource_id = "review" }]
 
 [task]
-outputs = ["On the engagement\u2019s owning page: introduction, contracting, delivery and payment, with settled commitments and evidence for changes.", "On its owner\u2019s work list: remaining authorised work and any specific missing choice, with its decision-maker."]
+outputs = ["In the assessment: who introduced, contracted, delivered and was paid, what remains due, what may proceed and who can settle each change.", "When the assignment includes maintaining the account: the authorised updates to the engagement record and each owner's work list."]
 +++
 
 # Check what an engagement permits
 
-Use this before the next step in an engagement, to keep each party’s role, outstanding commitments and permission for the requested work clear.
+A customer pays the final invoice and asks for one more demonstration. Is it already owed? Start with the agreement. A handover can still be due after payment. A demonstration for a different audience may need a new decision about what can be shown.
 
 ## Keep each party's role clear
 
@@ -26,10 +26,10 @@ Discovery, source access, testing, delivery and publication each have their own 
 
 Read the latest owner instruction alongside the earlier agreement and the actual project state. Keep the remaining tasks with their responsible owners, including personal work or favours, and preserve why they are paused. A request to resume agreed work carries its existing scope and approvals forward. Reconcile changed access, counterparties or responsibilities where they affect the next action; ask once about any unresolved change.
 
-Write the result on the engagement's owning page: the four roles, the settled commitments, what has been done, what remains and the evidence for any change. Put remaining work on its owner's list. Name a missing decision and its decision-maker beside the affected step so the rest of the authorised work can continue.
+For an assessment, explain the four roles, settled commitments, work completed and still due, and the evidence for any change. Identify who can settle each missing choice and what can proceed meanwhile. When asked and authorised to maintain the account, update the engagement record and the responsible owners’ work lists within that scope.
 
 ## Before handing off
 
 - [ ] Are introduction, contracting, delivery and payment stated separately?
-- [ ] Do the work list and handoff retain the owner's commitments and existing approvals?
+- [ ] Can the next person find the commitments and existing approvals in the assessment or authorised handoff?
 - [ ] Does each open question name the actual change or missing choice and who can settle it?

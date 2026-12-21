@@ -1,5 +1,5 @@
 +++
-description = "Check snapshot coverage, permitted removals and the generation consumers actually see."
+description = "Check snapshot coverage, incomplete legacy records, quiet feeds, permitted removals and the generation consumers see."
 
 [guide]
 
@@ -9,11 +9,15 @@ outputs = ["In the review reply: source coverage, record identities and permissi
 
 # Check snapshot coverage, removals and activation
 
-Use this when a store takes a snapshot of a source and replaces what its readers see. Check three things: that the snapshot covers what the source held, that every removal was permitted, and that readers see the previous generation or the new one whole.
+Use this when a store takes a snapshot of a source and replaces what its readers see. Does the snapshot contain the required records within each permitted scope? Was every removal allowed? Readers should see either generation whole.
 
 ## Establish what the source actually covered
 
 Identify the producer, receiving store, contract and ownership scope. Then identify the source owner, namespace, permitted visibility, record identities and manifest, along with which generation of the snapshot this is and which predecessor it replaces. Compare declared coverage with the source query and captured results. Fully transferring a partial view does not make it complete. Missing pages, changed permissions or filters and source outages can hide records that still exist. Ordered changes and complete record sets need different handling.
+
+An old register has no field for a second reviewer. Preserve each source identity, its original revision and the missing field. A blank imported value tells you neither that a second reviewer agreed nor that the record met today’s submission rules.
+
+An empty alert queue poses the same question. Was the source quiet or did collection stop before the interval in question? Check partitions, pagination, filters and the last observed source position. Trace a permitted known event through to the display. If you cannot establish coverage, report the gap alongside the count.
 
 ## Verify freshness at the consumer
 

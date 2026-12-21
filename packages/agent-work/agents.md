@@ -17,16 +17,19 @@ In the proposed plan or reply, name the chosen approach and why, the capabilitie
 
 ## Choose a guide
 
-| If you are doing this | Read this |
+| When the next question is… | Follow it here |
 | --- | --- |
-| Give an agent tools or control of a repeatable job | [Design the tools and controls around an agent](harness.md) |
-| Check whether an instruction or tool change fixes a recurring failure | [Check recurring behaviour after an AI-assisted change](regression.md) |
+| How will the agent detect a change or recover from a failed action? | [Design the tools and controls around an agent](harness.md) |
+| Would the same mistake recur after an instruction or tool change? | [Check recurring behaviour after an AI-assisted change](regression.md) |
+| What can the next owner or session pick up? | [Plan work that can continue across sessions](plan.md) |
 
-For work that resumes across sessions or owners, use [Plan work that can continue across sessions](plan.md).
+**Would the answer change what you do next?** A new source, an unexpected result or a change of permission can make another method useful halfway through the task. Follow the question it raises within the agreed scope, then bring the finding back to the original decision.
 
 ## Worked example
 
-A request asks to verify that generated links resolve and explain one surprising destination. Run the repository's link check directly. Use judgment to follow the source of the surprising link and explain where its target comes from. If the target is another team's page, leave that team the source and proposed correction. The link check and the explanation have separate ways to verify the result.
+Suppose you have to check the links in a guide and explain one surprising destination. Run the repository’s link check. The address works. Did the article move, or does the new page describe a different product?
+
+If the same article moved, a verified new address may settle the question. If a different product took its place, examine the claim that depends on the link. Tell the reader which claim still holds. Give another team the source and proposed correction when the page is theirs.
 
 ## Before handing off
 

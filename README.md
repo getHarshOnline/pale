@@ -2,7 +2,7 @@
 
 Every coding tool asks for permissions and context. When you work across repositories, companies and clients, the same rules follow you into every session. Pale lets you write them once in a workspace. It resolves who is involved, what belongs to whom, how the work connects and what each participant may do. Today its local tools answer what applies to a repository, what a proposed change would affect and which guidance files it would generate.
 
-Pale supplies the language and compiler. Your workspace is the program. Pale is a meta harness. Its design coordinates Weave, Scope, Counsel, RawFish and Gazette through the tools you already use. RawFish and Gazette also run on their own. The next step is to connect Claude Code and Codex hooks to Pale’s resident service on your machine and show that the hosts enforce its answers. The same design can coordinate people’s identities, access and work without agents.
+Pale supplies the language and compiler. Your workspace is the program. Pale is a meta harness. Its design coordinates Weave, Scope, Counsel, RawFish and Gazette through the tools you already use. RawFish and Gazette also run on their own. Weave is designed to work independently. Through Weave’s planned read interface, Scope would be able to read permitted records with or without Pale. The next step is to connect Claude Code and Codex hooks to Pale’s resident service on your machine and show that the hosts enforce its answers. The same design can coordinate people’s identities, access and work without agents.
 
 Pale holds the declared world steady during a run and checks proposed changes before a new version takes over. What happens in a run can inform later changes. Evaluating a change, adopting it and releasing it in the product that owns it are separate steps.
 
@@ -12,7 +12,7 @@ Pale 0.0.1 is unreleased. Build it from source. Harsh Joshi is its author and or
 
 ## What you can try now
 
-The local tools compile Pale Workspace declarations and Packages, inspect the resulting configuration, compare a proposed change and prepare repository guidance. Packages combine reusable Markdown methods with typed TOML declarations. The command line, agents, editors and language SDKs use the same Rust application behavior.
+The local tools compile Pale Workspace declarations and Packages, inspect the resulting configuration, compare a proposed change and prepare repository guidance. A Package pairs a reusable Markdown method with a typed TOML declaration. A Pack carries facts or policy attested by its issuer. Your workspace chooses the methods for a duty and pins the exact releases it uses. The planned standard library would tell a method which product supplies a capability in each mode. The command line, agents, editors and language SDKs use the same Rust application behavior.
 
 Start with [Getting started](docs/getting-started.md) to build the CLI and try a built-in computation that normalizes a path list without reading or changing files. Then use the [workspace example](docs/workspace.md#try-a-complete-portable-workspace) to compile declarations, or the [repository-guidance starter](docs/examples/guidance-workspace/README.md) to review and install selected instructions for Codex or Claude Code while preserving the repository's own instructions. The [Package library](packages/README.md) holds the reusable methods.
 

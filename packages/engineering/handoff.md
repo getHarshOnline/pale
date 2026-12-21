@@ -1,5 +1,5 @@
 +++
-description = "Prepare a handoff that lets the next worker continue the agreed task with its sources, limits and current state."
+description = "Pass on the task, sources and permissions. Decide when a diagnosis helps the next worker and when it would give away what they should find unaided."
 
 [guide]
 
@@ -13,6 +13,8 @@ Use this when another session, role, agent host or owner must continue a particu
 
 Name the goal, recipient, constraints, scope and exclusions. Point to the source that owns the intent, the files or system that hold current state, and whoever can authorise the next consequential action. Distinguish observations, proposals, assumptions and historical context. Keep parallel work and different owners clear so the recipient can continue without colliding with another writer.
 
+Suppose the owner approved sending yesterday’s draft to one customer. Pass on the instruction, the version, the recipient and any conditions. The next worker can rely on that approval for the same action. A revised offer or a second recipient needs its own basis.
+
 In the requested brief or handoff message, include what the recipient needs:
 
 - the exact revision or local state and how to reproduce it;
@@ -25,7 +27,11 @@ In the requested brief or handoff message, include what the recipient needs:
 - the check that will establish the result; and
 - the change that would make this handoff stale.
 
-For independent review, supply the original request and later corrections separately from the candidate, the work under review. For each required input, identify what it contributes, the exact source or section and how the candidate handles it. Distinguish choosing a tool or method, running it and using its result. Give a delegated role only the sources, permitted actions and budget it needs.
+For independent review, supply the original request and corrections separately from the candidate. Give a delegated role only the sources, permitted actions and budget it needs.
+
+If the question is what another engineer will notice unaided, give them the permitted evidence and the task first. “Check whether the linked file survived” supplies a clue that “Can we resume from this restore?” leaves them to find. Keep their first explanation before giving them the diagnosis. A repair handoff should give them the diagnosis straight away.
+
+When comparing the candidate with the request, show how it handles each required input, where to find the source and why it matters. Distinguish choosing a tool or method, running it and using its result.
 
 Link to sources and state settled decisions instead of copying entire documents. Confirm the recipient can open the sources needed to continue. Include private material only when the recipient may access it and needs it for the task. Keep credentials, unrelated personal data and unrelated conversation out of the handoff.
 

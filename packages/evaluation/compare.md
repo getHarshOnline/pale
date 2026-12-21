@@ -7,11 +7,20 @@ description = "Compare changes separately and together under matched conditions,
 
 # Compare changes separately and together
 
-Name the decision and its owner. Fix the current candidate, the components being changed and the inputs held constant. Before inspecting outcomes, record the eligible cases, primary measures, blocking criteria, uncertainty method, budget and stopping conditions in the study's protocol. Check that protected evidence is suitable and permitted for this comparison.
+What decision would a difference change? Agree with its owner on the starting version, proposed changes and fixed inputs. Before seeing results, record in the study protocol the eligible cases, primary measures, failures that rule out acceptance, how to assess uncertainty, the budget and when to stop. Check that the protected evidence suits the comparison and that you may use it.
 
-For one change, compare the new candidate with the current one while holding everything else fixed. For two changes, use matched cases in four configurations: neither change, each change alone and both together. Identify the exact component versions and settings for each. Keep cases, budgets, measurements and the rest of the environment comparable. Report the difference for each single change and for the joint change. When subtraction is meaningful for the measure, compare the joint difference with the sum of the two single differences, including uncertainty. Show missing or invalid configurations. Comparing only the original and joint configurations cannot attribute the difference to either component or their interaction.
+For one change, vary only that component. For two, run matched cases with neither, each alone and both together. Identify the versions and settings. Keep the cases, budget, measurements and environment comparable. Report both single differences and the joint difference. Where subtraction makes sense, compare the joint difference with the sum of the two single differences and give the uncertainty. Show missing or invalid combinations. With only the original and joint results, the contribution of either change and their interaction remain open.
 
-Identify who or what generated candidates and rewards, who evaluated them, and any models, data, prompts or reviewers those steps share. If a generator or reward scorer supplies acceptance evidence, require a separately tested check using protected evidence. Renaming a scorer, calling it again on the same tuned cases or copying its judgment adds no independence. Keep generation scores, independent observations, unresolved criteria and the owner's decision distinct. A strong aggregate or joint score cannot settle a blocking failure or replace a required check.
+Who proposed the candidates, scored them and judged them suitable? Identify shared models, data, prompts and reviewers. If a generator or reward scorer supplies acceptance evidence, require a separate, tested check on protected evidence. Repeating or relabelling its judgment on tuned cases adds no independence. Keep generation scores, independent observations, unresolved criteria and the owner’s decision separate. Even a high aggregate leaves every required check and blocking failure in force.
+
+| If you want to know… | Start here |
+| --- | --- |
+| Did one provider do better, and which answer did we use? | [Compare providers](#compare-providers-without-changing-which-answer-controls-the-work) |
+| Does the pattern extend beyond a simulated setting? | [Identify what the simulation measured](#say-what-a-simulation-comparison-can-show) |
+| Did the revised prediction improve? | [Match both forecasts to the outcome](#match-forecasts-to-eligible-observations) |
+| Did the work improve or did the judge change? | [Score the same result under both rules](#compare-results-when-the-evaluator-changes) |
+| Was the test case really new? | [Trace earlier exposure](#check-what-the-candidate-saw-before-calling-a-score-held-out) |
+| Did our action cause the difference? | [Check the intervention](#check-an-intervention-claim) |
 
 ## Compare providers without changing which answer controls the work
 
@@ -38,6 +47,8 @@ Separate three claims. Conditional variation describes reruns of the selected sc
 For sensitivity, fix the baseline, perturbations, method, budget for valid runs and observed coverage. Use actual runs to claim how the selected simulator responds. Label a surrogate's result as a separate estimate and check it against matched actual runs. Changing one factor at a time tests only those contrasts. Test matched joint changes when interaction matters to the decision. Report missing or failed configurations, the observed range and the uncertainty method, including its resampling unit and assumptions. Keep the owner's decision separate from the comparison.
 
 ## Match forecasts to eligible observations
+
+A forecaster raised the chance of an on-time delivery from 40% to 70%. The two dated forecasts tell us when the prediction changed. Did it improve? Agree on which delivery, what counts as on time and how to score it. If it arrived on time, squared error for that event fell from 0.36 to 0.09. If it arrived late, the same revision raised the error from 0.16 to 0.49. One event says little about the forecaster’s general skill.
 
 Fix the issued forecast, subject and population, target quantity and unit, forecast origin and information cutoff, time basis, target window or deadline, and model, policy and input revisions. In historical replay, reconstruct only information available at each forecast origin, including reporting delays and later revisions. Give the benchmark the same information and target. Distinguish fitted residuals, issued forecasts and retrospective reconstructions.
 
@@ -68,6 +79,8 @@ Test the leakage check with a disguised duplicate, a transformed descendant and 
 ## Check an intervention claim
 
 Distinguish a proxy signal, a measured difference between intervention and control, and an identified causal effect. State the intervention and control, assignment and analysis units, outcome, target population or environment, and the effect being estimated. Fix the task, data and split, artifact versions, policy, configuration, intervention timing, seed schedule, repeat count and budget. Preserve the signed difference and uncertainty before converting results into scores or credit.
+
+Suppose two dispatch policies draw on the same drivers. Assigning individual orders can leave one policy with fewer drivers because of the other. Can you randomise independent depots instead? If using time blocks, randomise their order, allow for work spilling into later blocks and check that the assignment separated the policies. Measure outcomes by original assignment, including overrides and their reasons. Account for clustering and time dependence in uncertainty. Set stopping rules and any non-inferiority margin in advance. Apply mandatory limits to every arm.
 
 Explain what allows the design to identify the effect, including relevant assumptions about confounding, assignment, measurement and interference. Show how the baseline and counterfactual were constructed, what stayed fixed and how leakage and contamination were checked. Exercise a sham or negative control and plausible rival explanations where the design permits. Name the uncertainty method and its independent or paired unit. Before interpreting multiple tests, declare the family of comparisons, error criterion and any correction. Show missing configurations and failed controls beside the estimate.
 

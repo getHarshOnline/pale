@@ -29,6 +29,8 @@ Use export-frame coordinates to plan a safe working area for captions, identifie
 
 ## Work a crop and overlay together
 
+Try a 1920 × 1080 frame in a 360-pixel-wide player. Fitting the whole picture gives it about 203 pixels of height. A 32-pixel label in the source now occupies roughly six pixels. If someone must read it to follow the demonstration, compare a closer shot with a separate detail. Check the actual player with its controls visible before settling the cut.
+
 In a 1080 × 1920 vertical example, suppose an observed overlay leaves a shared working area from x 120 to 840 and y 320 to 1216. Its usable centre is x 480. Keep titles, visible hands and the change in that area during entry, hold and exit. A four-column layout with 168 px columns and 16 px gaps uses the width from x 120 to 840. These guides apply to the example; measure each real playback surface before using them.
 
 A centred 4:5 crop of that frame keeps y 285 to 1635. A centred square crop keeps y 420 to 1500. A cover that also needs to work under the example playback overlay can place its title and focal point in the intersection, x 120 to 840 and y 420 to 1216. Check the real cover separately. A feed may choose a different crop, and the viewer can open different controls in the same player.

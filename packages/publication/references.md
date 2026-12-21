@@ -15,7 +15,9 @@ Check each route separately:
 - **Find affected references:** start at the resolved target and query incoming occurrences in the chosen corpus. State whether the declaration is included and preserve each source revision and range. Treat absence as a finding only when results are complete for that corpus. Stale, refused, partial or limit-exhausted queries leave the question open.
 - **Follow the reader's link:** use the actual build output and inspect the emitted address, target identity where available and fragment. Check how this output mode resolves aliases and base addresses. Where serving or interaction matters, follow the link in the intended presentation and observe the landing. Check the configuration, the generated link and whether the destination can be reached, each on its own.
 
-Where the editor supports overlays, test a changed or missing target and stale source generation. Test a link with the correct label but wrong route or fragment. After a repair, repeat affected checks using the corrected inputs and keep editor, incoming-reference and output findings distinct. Use the owning tools for supported syntax and results. Editorial relationships, edit permissions and release approval stay with their owners.
+An editor signed in to a private archive may see a page that public readers cannot open. For a public citation, follow the published link with the access a reader has. When the source is restricted, keep its private location out of public copy. Find a permitted reference that supports the claim or flag the gap for the publisher.
+
+Try a link whose label and destination both look right. Did it open the edition that actually contains the quoted sentence? Then check a wrong route and a wrong fragment. Where overlays are supported, try a changed or missing target and an older source generation. After repair, check the corrected inputs through the owning tools. Keep editor, incoming references and reader findings distinct. Editorial relationships, editing rights and release decisions stay with their owners.
 
 ## Before handing off
 

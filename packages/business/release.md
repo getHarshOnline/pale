@@ -41,6 +41,8 @@ Give particular attention to irreversible loss, unsafe behavior, security exposu
 
 ## Define what can proceed and under which conditions
 
+A proposed replacement agrees with every decision made during a trial. Which decisions actually occurred? If the trial contained no disputed cases, the owner can keep those with a person and assess the rest for a limited rollout. Specify how an override or a breach of a firm limit would change that decision.
+
 Classify findings by their consequence for this rollout:
 
 - A **blocking condition** must be resolved because no workable limit on the rollout makes the remaining risk acceptable.
@@ -58,7 +60,7 @@ Return the exact release and operating scope, evidence, material risks, missing 
 - **Block:** evidence establishes a condition that prevents this rollout. Keep other unresolved claims visible separately.
 - **Unresolved:** missing, stale or inconclusive evidence prevents a recommendation. Name the observation needed and leave approval of the proposed rollout open.
 
-Finish when every readiness claim and material risk has a clear result the decision-maker can use. Keep the owner's actual release decision separate from the recommendation. Dated results and release facts stay with their source system or a Pack pinned to the assessed version.
+Finish when every readiness claim and material risk has a clear result the decision-maker can use. Keep the owner's actual release decision separate from the recommendation. Keep dated results with the system that ran the checks. If an issuer attests results, release facts or policy in a Pack, identify the exact Pack and the release it covers.
 
 ## Before handing off
 

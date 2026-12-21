@@ -21,7 +21,8 @@ Follow the verified-input method to ensure the restore consumes the bytes that w
 | --- | --- |
 | Check which bytes the restore actually opens. | [Consume the bytes you verified](verified-input.md) |
 | Identify a backup, target and restored components. | [Restore the intended backup into the intended target](recovery/targets.md) |
-| <a id="verify-recovered-references-from-their-original-base"></a>Find the earlier record and what it actually linked to. | [Recover historical records and their references](historical-links.md#check) |
+| Find the earlier record, its location and its metadata. | [Recover historical records and their references](recovery/history.md) |
+| <a id="verify-recovered-references-from-their-original-base"></a>Does a moved document still point to what it did at the time? | [Verify recovered references from their original base](historical-links.md#check) |
 | Recover an archive, ordered stream or several records stored together. | [Rebuild archive containers and shared storage](recovery/containers.md) |
 | Verify a committed frontier, owner permissions or retirement. | [Check the commit and the next recovery path](recovery/acceptance.md) |
 

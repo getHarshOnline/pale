@@ -12,6 +12,8 @@ A signal is anything that arrives and might matter: an email, an alert, a status
 
 A signal that only informs stays where people read it: a dashboard, a digest or a log. Admitting it would turn the work queue into one more unread inbox, and the items that need action would sink among the ones that do not. If a person or a rule later shows that an informational signal needs action, promote it then and record the promotion.
 
+**Which earlier decision depended on this?** A supplier’s bulletin mentions a new delivery route. If a branch ruled out that supplier only because it lay outside the delivery area, compare the new coverage with that reason. An existing instruction to reconsider eligible suppliers can now call for review. Keep the original decision, the new evidence and who recognised the connection distinct. A route that still misses the branch leaves the decision alone. If the bulletin omits the coverage map, flag the gap and let unrelated work continue. Reconsideration grants no authority to place an order.
+
 ## Give admitted work an owner, a deadline and an escalation
 
 An admitted item needs all three before it is shown as work.

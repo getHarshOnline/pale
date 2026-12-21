@@ -45,17 +45,17 @@ Keep a comparison's fixed inputs unchanged when a reference is later corrected. 
 
 ## Check version and permission before using an external reference
 
-Before using an external reference, verify its exact version and digest, current status and permission for the consumer, purpose, data scope, destination, model use and time. Proposal, curator acceptance and creation of a dataset version are different steps. A use grant establishes eligibility; a use receipt identifies the version actually consumed by that run. When both owners record a handoff, match the source's use receipt with the consumer's fixed input and run identity.
+Check the exact revision, digest and current status. Who may use it, for what purpose, with which data, destination and model, and for how long? Proposing a reference, obtaining curator acceptance and creating a dataset version are separate decisions. The owner’s permission establishes eligibility. The record of use, sometimes called a receipt, identifies what a particular run actually consumed. When both parties record the handoff, match that receipt to the consumer’s fixed input and run identity.
 
-Leave a required reference unresolved when current eligibility or evidence of use is missing. Substitute only if the comparison owner permits changed inputs, making that change explicit. Preserve earlier use receipts. Apply withdrawal, replacement and expiry to subsequent use, and send affected derived evidence to its owner for handling under the applicable policy.
+When eligibility or evidence of use is missing, leave the reference unresolved. Substitute only with the comparison owner’s permission and identify the changed inputs. Preserve earlier records of use. Apply withdrawal, replacement and expiry to subsequent use. Refer affected derived evidence to its owner under the applicable policy.
 
 Test a matching use, permission for another purpose or destination, an expired or withdrawn revision, and a receipt for another version or run. Report permission and actual use separately from evaluation results.
 
 ### Recheck retained reference use and result delivery
 
-Distinguish inspecting a historical receipt, reconstructing its recorded inputs and consuming those bytes in a new run. Each action requires permission for what it reads, processes or discloses. A signature, unchanged digest or earlier use receipt can establish an earlier event without making a retained copy eligible today. A retry may recover the same recorded outcome where policy permits. Delivering protected bytes again still needs permission for that delivery.
+Distinguish inspecting a historical receipt, reconstructing its recorded inputs and consuming those bytes in a new run. Each action requires permission for what it reads, processes or discloses. A signature, unchanged digest or earlier record of use can establish an earlier event without making a retained copy eligible today. A retry may recover the same recorded outcome where policy permits. Delivering protected bytes again still needs permission for that delivery.
 
-Before new consumption, check the retained revision against the current grant, status and revocations from the authorities that own them. A restored snapshot, cached grant or local receipt cannot override their current decision. Hold dependent use if current authority cannot be established. Any permitted substitute needs separately accepted inputs and its own receipt.
+Before new consumption, check the retained revision against the current permission, status and revocations from the authorities that own them. A restored snapshot, cached permission or local receipt cannot override their current decision. Hold dependent use if current authority cannot be established. Any permitted substitute needs separately accepted inputs and its own receipt.
 
 For work in progress, establish how an effective permission change reaches the run and where it must be rechecked. Before exposing the final result, verify the selected recipient, result and current permission. Resolve a race with withdrawal using the owning system's ordering or conditional acceptance rule. Distinguish processing already observed, evidence allowed to remain, withheld delivery and the handling of downstream results. The owners decide whether affected work must stop, be isolated or be otherwise disposed of.
 

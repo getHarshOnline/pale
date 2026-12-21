@@ -18,9 +18,24 @@ Read the intended outcome and exclusions, the current files and repository revis
 
 ## Give each part a result and a restart point
 
-For each independently useful result, identify the inputs, permitted changes, expected artifact, owner, acceptance check, dependencies and when control returns. Order parts by the outputs they need, rather than by an assumed calendar. Work can run in parallel when write scopes are separate and neither part waits for evidence from the other.
+Give each result its inputs, owner, permitted changes, expected artifact, acceptance check and point of return. Order the work by what each part needs. Work can proceed in parallel with separate write scopes and no outstanding dependency between the parts.
 
-Where review is required, the next part uses the named, accepted version. A claim that the previous task finished is insufficient. If evidence changes how work should be divided, update the affected downstream steps in the existing plan, keeping the original decision and the reason for changing it.
+When review is required, give the next worker the named, accepted version. If new evidence changes the plan, update the steps that depend on it. Keep the earlier choice and the reason for revisiting it.
+
+## Resume from a decision
+
+Suppose a client approved the figures in a report and asked you to hold distribution. A new analyst corrects a column label. Does the correction change which figures readers would compare? Follow that question back to the evidence and the scope of the review. Reopen only the affected decisions. The hold on distribution still applies.
+
+```mermaid
+flowchart TD
+    A["What was accepted?"] --> B{"Does the new evidence matter to this step?"}
+    B -->|Yes| C["Recheck the premise and affected decisions"]
+    C --> D{"Does the step still have the evidence and authority it needs?"}
+    B -->|No| D
+    D -->|Yes| E["Continue from the accepted work"]
+    D -->|No| F["Return the open question to its owner"]
+    F --> G["Continue independent work"]
+```
 
 ## Return a usable plan
 

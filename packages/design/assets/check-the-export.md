@@ -1,5 +1,5 @@
 +++
-description = "Use it to produce the variants a surface actually needs and to inspect the delivered bytes after resizing, encoding and integration."
+description = "Inspect a paged document for missing meaning and hidden material. Check each required variant after resizing, encoding and integration."
 uses = [{ scope = "local", resource_id = "assets" }]
 see_also = [{ scope = "local", resource_id = "presentation" }]
 
@@ -10,6 +10,8 @@ exposure = "internal"
 # Check the required asset variants where they will appear
 
 ## Deliver the necessary variants and inspect their bytes
+
+For a paged document, inspect the saved file page by page. Check page breaks, clipped tables and captions. Extract the text and compare its reading order, numbers and symbols with the intended copy. A minus sign can be present in the picture and absent in copied text. Inspect embedded metadata, comments and attachments for material outside the approved delivery. Preserve required credits, correct the derivative and repeat the checks on the exact version to be shared.
 
 Produce the resolutions, crops, backgrounds, modes or formats the consuming surface actually needs. Avoid an automatic matrix of unused variants. Keep masters and derivatives identifiable, with what each was made from and which revision it is. Documentary originals and original evidence remain unchanged; a retouched illustration must not quietly replace them.
 

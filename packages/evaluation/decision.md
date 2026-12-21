@@ -15,6 +15,10 @@ Set thresholds for each question and its consequences, rather than adopting one 
 
 For a calibrated binary probability p and zero cost for correct decisions, compare false-positive cost × (1−p) to false-negative cost × p. The action threshold is C_FP/(C_FP+C_FN) when their sum is positive. If review is available, include its cost, delay and remaining errors. Estimate coverage, outcomes and uncertainty at candidate cutoffs on held-out data before proposing a policy. Treat the exact provider contract, candidate order and version as study inputs. Test changes to the option set and calibration on relevant groups.
 
+**When can this case proceed automatically?** A confident answer may rely on an expired record. Check input completeness and freshness, evidence from comparable cases, applicable rules, uncertainty and the distance to each hard limit. Was a missing input [estimated](runs/inputs.md#freeze-what-was-available-at-decision-time)? Keep the observed total beside the adjusted one. An estimate cannot stand in for an observation or set a hard limit. Use the owner’s approved conditions for proceeding. Check calibration and outcomes in each operating segment. Keep the reason each case was held or referred for review beside the decision.
+
+Suppose a model gives 100 cases a 90% chance of being correct and only 60 are right. Those cases could still rank above a group where 40 out of 100 are right. The ranking alone gives little reason to trust the stated probability. Which outcomes did you check? If reviewers saw only referrals and nobody checked the automatic decisions, their error rate remains open.
+
 ## Check rounding before applying a choice threshold
 
 Identify the exact exclusive option set, chosen answer and provider contract. Check that every option appears exactly once and that values are finite and in range before considering normalization. Derive any rounding allowance from the declared representation and its error model. If each of $n$ coordinates is rounded to the nearest increment $q$, the rounding contribution to the sum error is bounded by $nq/2$. Keep floating-point tolerance separate. Reject zero mass, missing or duplicated options and sum errors beyond the allowance.
@@ -57,7 +61,7 @@ When a judgment requires interpreting evidence and then choosing a decision cate
 
 Keep exact identities, arithmetic and established applicability rules in code. A date comparison can establish ordering; it cannot resolve an ambiguous date in the source. A code-only result need not pass through both model calls. Apply the threshold for the particular decision and preserve the raw answer, applied category, requested action and permission to proceed separately.
 
-Count this structure before assigning a budget. With $F$ extracted originals, $I$ interpreted findings and $R$ retained-evidence checks that need classification alone, the ordinary path uses $F + 2I + R$ calls, before retries or comparison calls. An illustrative run with two originals, three interpreted findings and two classification-only checks uses $2 + 6 + 2 = 10$ calls. Expand per-record checks before counting; the number of named audit types does not establish the number of requests. Deterministic checks add no model call.
+Count this structure before assigning a budget. With $F$ extracted originals, $I$ interpreted findings and $R$ retained-evidence checks that need classification alone, the ordinary path uses $F + 2I + R$ calls, before retries or comparison calls. An illustrative run with two originals, three interpreted findings and two classification-only checks uses $2 + 6 + 2 = 10$ calls. Expand per-record checks before counting. Several records can require the same kind of check. Deterministic checks add no model call.
 
 ## Before handing off
 

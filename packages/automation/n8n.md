@@ -1,5 +1,5 @@
 +++
-description = "Use it to compare the authored workflow, generated export, imported revision and active revision, and to test worker and webhook routing and queue recovery."
+description = "Compare generated, imported and active n8n workflows, preserve the operator’s canvas, diagnose slow loops and check routing and recovery."
 see_also = [{ scope = "local", resource_id = "workflow" }]
 official_sources = [{ label = "n8n native documentation", url = "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode/" }]
 
@@ -12,6 +12,8 @@ official_sources = [{ label = "n8n native documentation", url = "https://docs.n8
 
 For a node-based engine such as n8n, compare the authored workflow, generated export, imported revision and active revision separately. Test worker and webhook routing, credential references, retries and queue recovery on the intended deployment. Include every child route and error workflow. Queue capacity and a successful execution do not establish that the destination applied the change. Use the selected version's documentation for deployment details.
 
+Before regenerating a canvas the operator arranged, read the saved revision. Match nodes by name and type, resolve ambiguous matches and carry each matched node’s identity, position and notes forward. Take parameters and connections from the generated source. Compare the candidate with the saved workflow before import. If the saved revision changed, stop and reconcile it before importing. An older export can undo an operator’s work.
+
 For generated JavaScript Code nodes, lint each body in the function context the workflow supplies. When collecting its helper functions, use a parser to identify references that the body does not define itself. The shared local Code checker uses the consuming project's locked formatter and linter. That project supplies the export selection, formatting options and runtime-global overrides. Include only helpers reachable from the body or explicitly selected roots, visit each once, and preserve the project's chosen output order and serialization. Reject an unknown explicit root. These static checks do not run the workflow or establish that the target provides every allowed global.
 
 ## Check the selected node's actual capability and credentials
@@ -23,6 +25,12 @@ Inspect the installed node type and version, supported operation, accepted param
 Resolve credentials by the target instance's exact credential ID and type, then verify the intended account and environment through an allowed connection check. A display name can be duplicated or changed. Keep secret values in the connection store. Check each child workflow and regenerated or imported node; a credential reference from another instance needs an explicit mapping.
 
 When the workflow owns the attempt budget, switch off automatic node-level retries and account for retries in any underlying client. For example, a controller permitting two attempts cannot allow each attempt to trigger two hidden requests: that path could make four provider calls. Verify actual request counts in a failure case, including the fallback branch, and check the active workflow's settings after import.
+
+## Where does the loop spend time and memory?
+
+Measure execution data size and time per step on a representative run. Separate time waiting for a provider from time spent moving and retaining data. What does the installed version keep when a later node refers to an earlier one? A worker can exhaust its memory retaining a full snapshot from every pass even when each pass takes the same time. Compare memory growth with a run that passes compact references and loads detail only where needed.
+
+For a finite list, try emitting items and calling a sub-workflow once per item. Keep each Code node to one job and connect each node’s error output to a route that records the failure.
 
 ## Verify the Code batch before updating the workflow
 

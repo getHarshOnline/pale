@@ -6,13 +6,15 @@ description = "Use the request's existing permissions, preserve other people's w
 
 # Do the agreed work and check its result
 
-Start from the authorised request and the current target. Know the outcome, owner, source version, permitted reads and changes, protected files or systems, required checks, any budget and what ends the task. Use the existing request or task record for this; an ordinary change needs no separate planning file. Access shows what a tool can reach, while the request and its owner's permissions define what you may do.
+What result did the owner ask for? Check the current target and source version, permitted reads and changes, protected systems, required checks, budget and stopping point in the existing request or task record. A tool can reach more than the assignment permits.
 
 ## Keep the change within the request
 
 Read the current target before changing it and distinguish existing work from your own edits. Keep a colleague's unrelated changes. Resolve a conflict rather than discarding, normalising, publishing or reinterpreting another owner's state to make your implementation easier. If the work needs a change outside its agreed repository, data, policy, publication or financial scope, prepare that change for its owner and continue what is already authorised.
 
-Analysis, proposals, local edits, external messages, release, activation and irreversible actions have different consequences. Use permission already given for the relevant action; do not ask again or infer wider permission from it. Keep a recovery path proportionate to the consequence. If the intended target cannot be identified, resolve it before acting instead of substituting a wildcard, broader destination or remembered state.
+Analysis, proposals, edits, sending, release, activation and irreversible actions carry different consequences. Use existing permission for the exact action, version, destination and conditions it covers. Resolve an uncertain target before acting. Keep a recovery path proportionate to the consequence.
+
+A procedure ends with “update the register”. An assessment calls for the finding and proposed entry in the reply. If the assignment includes maintaining the register, update the authorised entry and check it there.
 
 ## Say what the check establishes
 

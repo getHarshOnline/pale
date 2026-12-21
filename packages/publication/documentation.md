@@ -33,11 +33,13 @@ Put current availability and consequential limits beside the affected behavior o
 
 ## Follow the actual reader path
 
-When reducing an existing page, use the diff to compare every removed reason, tradeoff and example with the original. Have a reader who understands the subject check that its useful meaning survives in the finished account or a link to its owning explanation. Keep this comparison in the existing review.
+After a cut, compare the example with the question that introduced it. A guide used to ask which responsibilities depended on a procedure. Its new table shows whose settings changed. Could a responsibility depend on the procedure and end up with the same settings? A reader needs to know how to find that case too.
+
+Use the diff to check each removed reason, trade-off and example against the revised explanation. Have a knowledgeable reader follow any replacement link and check what still makes sense at that point. Keep the findings in the existing review.
 
 Check the page from an ordinary entrypoint and a direct search arrival. Follow the required links rather than assuming a configured address works. Where product help and developer depth are separate, verify the precise task-to-prerequisite handoff and a purposeful return. When both the selected local preview and the public route are required, test each on its own: a link served exactly as written, a symbolic reference and a link translated automatically between outputs each work differently. Close a gap you have seen with the smallest mechanism the tool already provides.
 
-Read the complete rendered body in its intended order, including examples and qualifications. A skim of headings, a source hash or separate section checks do not establish a coherent explanation. Without supplying missing context, can the reader explain the mechanism, perform the task or find the answer with the stated inputs and recognize the result? Keep the useful depth, and take the internal proofs and release qualifications out of the reader's path. A link check shows only that the links still resolve, and a successful build only that the page compiled; reading the page is what shows whether the journey and the writing work. Where a usability claim depends on how the task goes, base it on watching the task done, and say plainly which hosting, behaviour and approval you have not seen.
+Read the rendered body in order, including examples and qualifications. What can a reader explain, perform or find without your help? How will they recognise success? A working link can take them to a page that answers a different question. For a usability claim, watch someone do the task. Report which hosting, behaviour or approval you could not verify. Keep internal proofs and release checks where maintainers need them.
 
 ## References to study
 

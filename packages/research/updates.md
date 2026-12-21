@@ -12,27 +12,44 @@ outputs = ["In the assessment: baseline, source changes, counterevidence and fin
 
 ## Start from the subject as it is now
 
-For a recurring watch, read the subject’s owning pages, existing research and sources, relevant code and open work before choosing the question. Separate its accepted position, intended design, configured state and observed results. A paused programme can still be watched; a research finding does not resume its implementation.
+When a report moves, what else has changed? Start with the subject’s own account, research, sources, relevant code and open work. Separate the accepted position, intended design, configuration and observed results. A paused programme can still be watched. Its owner decides whether implementation resumes.
 
-Find sources by their identity, path or alias, following the current owner’s index when they move. When a heading or hash changes, read the new version and carry on with the research. Treat an edit to an owner page as new input: keep the previous observation and check what changed. A content hash identifies the saved copy; it cannot tell you which version governs the subject today.
+Follow the owner’s [index, aliases and source identifiers](sources.md#follow-an-index-to-the-saved-source) to the current report. Keep the earlier observation. A hash can identify the saved copy. To know what governs the subject today, read the change.
 
-The workspace supplies the subject, question, schedule, permitted sources and result destination. This method supplies the research procedure. Scheduling, execution and saving a note remain the caller’s responsibilities.
+Suppose the report still says 80% of orders arrived on time. If only its address changed, check the new location and carry on. If the denominator changed from all orders due to orders delivered, which conclusion about late orders survives?
+
+Use the subject, question, schedule, permitted sources, search budget, history window and destination the owner supplies directly or through the workspace. Scheduling, execution and storage remain with the caller.
 
 ## Establish the accepted claim
 
-Identify the claim and baseline version, owner, previous evidence, conditions that make a change material and possible decisions. Distinguish the accepted position, proposed interpretations and earlier observations. Before screening new material, state what would strengthen, narrow, contradict or leave the claim intact. If the baseline cannot be identified, preserve the new evidence and hold the update.
+Identify the accepted claim, baseline version, owner, supporting evidence and possible decisions. Before screening new material, say what would strengthen, narrow, contradict or leave the claim intact. If the baseline is missing, keep the new evidence and hold the update.
+
+```mermaid
+flowchart TD
+    A["Identify the accepted claim and baseline"] --> B{"Can we compare the observations?"}
+    B -->|No| C["Keep the finding and withhold the comparison"]
+    C --> H{"Does the mismatch undermine an earlier premise?"}
+    H -->|Yes| F
+    H -->|Unclear or no| I["Name what would allow a comparison"]
+    B -->|Yes| D{"Does it change a premise?"}
+    D -->|No| E["Keep the claim within the coverage checked"]
+    D -->|Yes| F["Follow the premise into affected decisions"]
+    F --> G["Propose a revision to the owner"]
+```
 
 ## Compare source changes and applicability
 
-Distinguish an independent origin, a revision or correction to the same origin, and a new location or commentary. Identify each revision and compare the actual passage, population, units, time and method. A correction can invalidate a claim without adding an independent source. In the review, identify claims that relied on superseded evidence and the correction's scope.
+Compare the passage, population, units, period and method in each revision. Separate a new location or commentary, a correction to the same source and an independent observation. One correction can invalidate a claim. Identify which conclusions relied on the earlier version.
+
+A later observation can also reveal an unsuspected connection between two accurate reports. Explain what led you to compare them, which decision could change and what would show the connection was accidental. Keep the earlier accounts intact.
 
 Compare direct follow-up with the strongest available contradictory or null finding. Examine neglected populations, alternative explanations or a plausible reverse causal direction when they could change the decision. Use another domain's work when the mapping and a test that could disprove it are explicit. Novelty, recency, citation counts and resemblance alone cannot change an accepted claim. Identify gaps and inaccessible counterevidence.
 
 ## Change the angle deliberately
 
-Start with roughly 60% of search effort on the current question and dominant explanation, 25% on its strongest rival, simpler substitute or negative result, and 15% outside the current frame. Adjust to the question and evidence. These are effort weights, not quotas for findings: a weak result deserves neither a stronger conclusion nor space in the main answer merely to fill a category.
+If a recurring search turns up the same evidence, which challenge has it neglected? Spend effort where a finding could change the answer. The strongest challenge can be a simpler way of doing the work.
 
-Use the existing research and recent watch results to choose an underused challenge:
+Choose from the gaps in the research so far.
 
 - **The existing approach may be enough.** Compare ordinary configuration, a native feature, a managed service, a mature framework or a simpler workflow.
 - **The buyer may have no reason to change.** Look for absent budget, low urgency, poor margins, a long sales cycle, support costs or a preference that defeats the offer.
@@ -42,7 +59,13 @@ Use the existing research and recent watch results to choose an underused challe
 - **Another field may expose the limit.** Name the source and target objects, what relationship survives the mapping and how to test it. Resemblance alone carries no conclusion.
 - **The strongest test may refute the idea.** Seek the observation or experiment most likely to overturn the current explanation.
 
-Use the last seven completed watch results to favour the least-used angle, then the least recently used; use the order above to break a remaining tie. Avoid the same angle for more than two consecutive runs. Keep the chosen challenge and any consequential coverage gap with the watch’s existing result so the next run can choose differently. An unsuccessful search supplies no support for the claim and needs no separate diary. When there is no previous history, start with the challenge most likely to change the answer.
+Keep the owner’s agreed searches, allocation and rotation. A challenge can shape a required search. It cannot excuse skipping one.
+
+For watches that use this method’s defaults, start with roughly 60% of search effort on the current question and dominant explanation, 25% on its strongest rival, simpler substitute or negative result and 15% outside that frame. Adjust the effort to the question and evidence. A weak finding earns no extra weight to fill a quota.
+
+Look at the last seven completed watch results. Favour the least used challenge, then the least recently used. Break any remaining tie in the order above. Avoid using the same challenge more than twice in succession.
+
+With no history, start with the challenge most likely to change the answer. Keep the chosen challenge and material gaps with the existing result. A fruitless search adds no support for a claim. Skip a separate diary of ordinary searches.
 
 Search original research, corrections, replications and useful technical discussion. Check whether the recent evidence is dominated by one author, vendor, dataset or publication. Compare announced capability with shipped use and measured outcomes, internal architecture with independent users, and category demand with residual pain, willingness to pay and voluntary repeat use. Include relevant local and international evidence. Gaps change where effort goes; they never lower the standard for a finding.
 
@@ -62,11 +85,11 @@ Test the strongest rival explanation, including reporting lag or changed measure
 
 ## Return a proposed finding
 
-For each affected criterion, give the previous claim, new evidence, what changed and why, proposed conclusion and what would reopen review. Distinguish material change, no material change within inspected coverage and insufficient evidence. Explain coverage that limits the finding, and preserve search methods when needed to interpret or reproduce the study; an unchanged conclusion alone calls for no new record. If a search route you could not finish might hide an observation that would change the decision, that route remains unresolved.
+For each affected criterion, give the previous claim, the new evidence, how it affects the claim, the proposed conclusion and what would reopen review. Distinguish material change, no material change within inspected coverage and insufficient evidence. Preserve the methods and coverage needed to reproduce the study. Leave a failed route open when it could conceal a decisive observation.
 
-Deliver a readable brief in the subject’s requested chat or page: what was learned, why it matters to the current work, the proposed consequence, the strongest counter-case or uncertainty, and the next observation worth seeking. Keep observations, inferences and proposals distinct. Explain useful learning even when no accepted conclusion changes, and ask for a decision only when a real owner choice remains. The next research step is not an assignment to the reader.
+In the requested brief, explain what you learnt, why it matters, the strongest counterexample or uncertainty and what to check next. Separate observations, inferences and proposals. A useful finding can leave the accepted position intact. An unchanged conclusion alone needs no new record. Ask for a decision only where an owner has a choice to make.
 
-Refine the subject's existing research account with useful findings and source references, following the evidence guide through the claims and uses they affect. When the watch calls for a dated result, save it in the subject’s configured home and connect any changed interpretation to the living account. Keep storage mechanics, hashes and diagnostic output out of the brief unless a particular fact explains a practical blocker. The owner controls the accepted version and follow-on action; a scheduled research run cannot accept its own proposal.
+Update the research account when the assignment includes it. Check [which decisions and explanations depended on the premise](evidence.md#deliver-the-supported-answer). For a dated watch result, use the configured home and connect a changed interpretation to the living account. Include storage details only when they explain a blocker. The owner decides which proposal to accept and what follows.
 
 A failure to save or deliver a result is separate from a failure to research the question. Preserve completed findings through an authorised available route, state what was saved and what was not, and resume the failed storage or delivery step without repeating research merely to obtain a successful write. Never claim a note is saved before checking it. If the subject changed while delivery was delayed, reassess the affected claims before presenting them as current. Keep unresolved research gaps visible separately from those operational failures.
 

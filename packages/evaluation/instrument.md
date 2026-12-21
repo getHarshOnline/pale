@@ -26,7 +26,21 @@ When evaluating a person or agent working with a partner, decide which choices t
 
 One participant anticipates a lost reply, chooses to reuse a request identifier and writes the retry. A second chooses and implements the same response after a partner asks what happens if the reply never arrives. A third implements the partner’s suggestion to reuse the identifier. The same test can pass in all three cases. Only the first attempt shows that the participant thought to check for a lost reply.
 
-Check the rubric against two cases with the same final result, one reached independently and one with the decisive step supplied. Score the joint result and individual contributions separately. If the record misses the exchange, leave that contribution unresolved. After coaching, try a comparable unfamiliar case without the cue to see whether the participant can recognise the problem and act on it.
+Try the rubric on the same result reached independently and with the decisive step supplied. Check what each participant actually received, including earlier answers, examples and hints passed on by the host. Score the joint result and each contribution separately. When part of the exchange is missing, leave that contribution open and check the steps you can still establish.
+
+```mermaid
+flowchart TD
+    A["What reached the participant before the first attempt?"] --> B{"Who raised the issue?"}
+    B -->|Participant| C["Who chose the response?"]
+    B -->|Partner| C
+    B -->|Both| C
+    B -->|Unknown| D["Leave recognition open"]
+    D --> C
+    C --> E["Who carried it out?"]
+    E --> F["Check the outcome independently"]
+```
+
+A reviewer who sees a proposed explanation can judge whether it accounts for the evidence. To find out who would discover it, let a fresh reviewer see the evidence first. After coaching, try an unfamiliar case without the cue. Include a nearby case where the supposed problem is absent. Check whether the participant can still complete the unaffected work.
 
 ## Check eligibility separately from score and outcome
 

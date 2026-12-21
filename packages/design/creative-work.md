@@ -20,6 +20,8 @@ For a necessary handoff, name the action, why it is needed now, exact steps, cos
 
 On resume, compare the current request and source revisions with the application's state, pending jobs and existing run records before starting another job. A saved stage may lag a completed run. Reopen only decisions and observations affected by a changed premise, retaining unaffected approval and historical results. Put enduring decisions in the project's existing brief or records and use its configured tools; keep assets with their owner instead of making another archive.
 
+Before asking the owner to choose, name what the choice settles. A board can establish a quality of light without settling the camera angle. If the direction is open, compare alternatives on the same material. Carry the selected qualities into a finished frame or working interaction. Check it in place before extending the treatment. If the crop fails there, reopen the framing first. A change to the subject itself may take you back to the brief.
+
 ## Before handing off
 
 - [ ] Does the result answer the current brief and preserve the settled direction?

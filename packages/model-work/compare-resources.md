@@ -1,5 +1,6 @@
 +++
 description = "Compare model routes using the same resource budget, required capabilities and controls."
+see_also = [{ scope = "external", resource = { package_id = "pale.evaluation", resource_id = "instrument" } }]
 
 [guide]
 
@@ -13,6 +14,8 @@ outputs = ["In the review: matched resources, requirements, limits and evidence 
 Use this guide to compare model routes fairly: every route gets the same resource budget, the same required capabilities and the same controls.
 
 ## Define the claim and comparison
+
+If the claim concerns discovery, ask whether the model must spot a discrepancy or explain one somebody has identified. Compare routes under the same brief without the hint. To measure what the hint buys, name the discrepancy for both in a separate comparison. Use fresh participants or sessions for each condition and check for inherited answers. Include a similar case where the records agree. Keep the results apart. To judge who contributed which step, use the `instrument` guide in `pale.evaluation`.
 
 State the claim and decision it could change. Fix the cases, input and tool access, scoring rule, minimum required capability, baseline and alternatives before inspecting results. Choose a strong current method and a control that removes the mechanism being credited. A route that misses a critical capability requirement is ineligible even if it costs less.
 

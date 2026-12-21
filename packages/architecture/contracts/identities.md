@@ -1,5 +1,5 @@
 +++
-description = "When you change a name, location, pinned contract version or identity binding, to check that identity and permissions survive."
+description = "Check that identity and permissions survive a change of name, location, contract version or binding."
 uses = [{ scope = "local", resource_id = "contracts" }]
 
 [guide]

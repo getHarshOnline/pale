@@ -7,7 +7,9 @@ uses = [{ scope = "local", resource_id = "design" }]
 
 # Review the current design independently
 
-Use this method when an independent review is requested or required. Work in the brief, change or review that already exists, in its format. Pass the resolved harness root and its applicable procedure to the reviewer. Use the supplied root directly. If it still needs resolution, read the root field and open other binding fields only when the review needs them. Keep a read-only review within the permitted sources. Supply the original request, corrections, selected references and their roles, approvals, and open findings separately from the exact plan, build or encode. Identify the revision, scope, permitted checks and requested return. Keep owner requirements distinct from the author's choices.
+When an independent review is requested or required, use the existing brief, change or review and its format. Identify the exact plan, build or encode, its revision, the scope, permitted checks and requested return. Supply the original request, corrections, selected references and their roles, and approvals separately from the author’s interpretation. Where the task calls for an unaided reading, have the critic record it before opening explanations or earlier findings. Then reconcile that reading with the brief and every relevant open finding in the existing review.
+
+Give the reviewer the procedure and the root directory for the review tools. Use that directory directly. If it is missing, look up the root field in the project’s tool settings and read only the other fields needed for this review. Keep a read-only review within the permitted sources.
 
 ## Match the verdict to the decision
 
@@ -21,7 +23,9 @@ If no independent route can open the originals, a reviewer may assess the suppli
 
 ### Review from captured text
 
-When the selected review contract uses sealed captured text, have its native owner admit the exact packet bytes and bind their digest to the review. This branch qualifies that captured-source boundary; it does not require a helper or new snapshot for every ordinary source review. The packet holds each captured source text under a named slot. Give the reviewer the slot names and the packet's expected digest (its SHA-256 hash), and a reader that refuses any slot outside the selection and any old digest. Before relying on the reader, ask it for an excluded source and for an old packet and see both refused. Pale's review packet helper validates the packet and source digests and returns only the selected captured bytes. The owner still supplies the native binding, source-use authority and current revision evidence. Record a captured read at its captured revision. A claim about the source as it is now needs a native read-back of the live source.
+When a review uses sealed captures, have the owner bind the exact packet bytes to this review. Get the expected SHA-256 digest through the owner’s trusted route. A replacement packet can carry a matching digest of its own. The owner establishes permission to use each source and supplies evidence of its revision.
+
+Give the reviewer the selected slot names, expected digest and a reader restricted to those slots. Try an excluded slot and an earlier packet and verify both are refused. Pale’s review packet helper checks the packet and source digests and returns the selected text. Record the revision read. A claim about a source today needs a current reading from its owner. Ordinary reviews of the originals need no capture step.
 
 On resume, compare every current input with the packet the reviewer actually saw. A changed request, correction, reference, approval, finding or artifact reopens the affected findings. Where those findings require independent review, supply the current inputs through the selected independent route. Use a fresh reviewer where the contract or independence risk requires it; do not reopen an unaffected verdict merely because an unrelated source changed. Retain the earlier verdict with its scope and link it from the successor. Restoring the parent session carries context for the earlier review.
 

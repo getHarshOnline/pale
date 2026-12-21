@@ -25,6 +25,8 @@ pub use navigation::CatalogIndex;
 pub struct CatalogPackage {
     directory: String,
     manifest: AgentSurfacePackageV1,
+    #[serde(skip)]
+    reasoning: navigation::Orders,
 }
 
 /// A checked resource, its authored declaration and the body it owns.
@@ -43,6 +45,10 @@ pub struct CatalogResource {
     text: Option<String>,
     read_first: Vec<PackageResourceRefV1>,
     related: Vec<PackageResourceRefV1>,
+    // A task can select a role on the same page. Keep that typed relationship
+    // apart from optional reading, without changing the catalog wire fields.
+    #[serde(skip)]
+    companions: Vec<super::PackageResourceUse>,
 }
 
 impl CatalogResource {
@@ -64,6 +70,7 @@ impl CatalogResource {
             text: None,
             read_first: Vec::new(),
             related: Vec::new(),
+            companions: Vec::new(),
         }
     }
 }
@@ -98,39 +105,32 @@ impl PackageCatalog {
     pub fn indexes(&self) -> &[CatalogIndex] {
         &self.indexes
     }
-    /// Show one authored body together with its declared reading route.
+    /// Show one authored body, the reading shared by its uses and what each adds.
     ///
     /// The key is `package-id:resource-id`. Data-only resources return no body.
     #[must_use]
     pub fn show(&self, key: &str) -> Option<String> {
-        let resource = self
+        let (package, id) = key.split_once(':')?;
+        let mut uses = self
             .resources
             .iter()
-            .find(|resource| format!("{}:{}", resource.package, resource.id) == key)?;
+            .filter(|resource| {
+                resource.package.as_str() == package
+                    && resource.id.as_str() == id
+                    && resource.text.is_some()
+            })
+            .collect::<Vec<_>>();
+        uses.sort_by_key(|resource| resource.kind);
+        let resource = *uses.first()?;
         let text = resource.text.as_ref()?;
         let origin = self.source_path(resource)?;
-        let origin = origin.parent()?;
-        let mut reading = Vec::new();
-        for (label, references) in [
-            ("Read first", &resource.read_first),
-            ("Read as needed", &resource.related),
-        ] {
-            let links = references
-                .iter()
-                .filter_map(|reference| {
-                    let target = self.resources.iter().find(|target| {
-                        target.package == reference.package_id && target.id == reference.resource_id
-                    })?;
-                    let path = self.source_path(target)?;
-                    let label = target.title.replace('[', "\\[").replace(']', "\\]");
-                    Some(format!("[{label}](<{}>)", relative_path(origin, &path)))
-                })
-                .collect::<Vec<_>>();
-            if !links.is_empty() {
-                reading.push(format!("{label}: {}.", links.join(", ")));
-            }
-        }
-        if reading.is_empty() {
+        let reading = self.reading_lines(&uses, origin.parent()?);
+        // Keep an exported standalone body byte-for-byte for SDK callers.
+        // An internal guide still needs its visibility label.
+        if resource.exposure == PackageResourceExposureV1::Exported
+            && uses.len() == 1
+            && reading.len() == 1
+        {
             return Some(text.clone());
         }
         let display = text.trim_start_matches(['\r', '\n']);
@@ -207,11 +207,12 @@ pub(crate) fn read_snapshot(
         .map(|release| release.id.clone())
         .collect::<Vec<_>>();
     let sources = index.select(&lock, &seeds)?;
-    let packages = sources
+    let mut packages: Vec<_> = sources
         .packages()
         .map(|(_, package)| CatalogPackage {
             directory: package.directory().to_string_lossy().into_owned(),
             manifest: package.manifest().clone(),
+            reasoning: Default::default(),
         })
         .collect();
     let mut resources = Vec::new();
@@ -221,16 +222,30 @@ pub(crate) fn read_snapshot(
         &mut Default::default(),
         Some(&mut resources),
     )?;
+    for package in &mut packages {
+        package.reasoning = navigation::reasoning_orders(&graph, &package.manifest.package.id)?;
+    }
     for resource in &mut resources {
         let key = PackageResourceRefV1 {
             package_id: resource.package.clone(),
             resource_id: resource.id.clone(),
         };
-        let node = &graph.resources[&super::PackageResourceUse::new(key.clone(), resource.kind)];
+        let usage = super::PackageResourceUse::new(key.clone(), resource.kind);
+        let node = &graph.resources[&usage];
         let required = node
             .page
             .as_ref()
             .map_or_else(|| node.requirements(), |page| page.required.clone());
+        // Page reading already includes the nearest authored parent. Role and
+        // stack composition can require another use, even on this very page.
+        if node.page.is_some() {
+            resource.companions = node
+                .resource
+                .required_uses()
+                .into_iter()
+                .filter(|usage| graph.bodies.contains_key(&usage.resource))
+                .collect();
+        }
         resource.related = node
             .dependencies()
             .into_iter()
@@ -272,7 +287,7 @@ pub(crate) fn read_snapshot(
                 .insert(path, Some(crate::markdown::project(text)));
         }
     }
-    catalog.indexes = catalog.render_indexes(snapshot, &graph)?;
+    catalog.indexes = catalog.render_indexes(snapshot)?;
     // Caller checks must also hold after regeneration removes an old heading.
     for index in &catalog.indexes {
         catalog.incoming_targets.insert(

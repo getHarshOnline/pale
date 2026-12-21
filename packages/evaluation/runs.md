@@ -12,11 +12,15 @@ Keep replay inputs comparable and trace each result to its run. Start by fixing 
 
 For a replay of one stage, hold upstream outputs fixed and vary the target stage. For an end-to-end replay, regenerate upstream outputs under the candidate. Pair cases when the question and data permit it. Exclude later labels and outcomes from decision-time inputs, and prevent replay from taking live actions. Count failed attempts, retries, fallback, shadow calls and review in cost and coverage. Resolve disputed labels with independent evidence; leave unresolved cases visible instead of treating them as negative outcomes.
 
-| If you need to do this | Read this |
+| What needs explaining? | Where to check |
 | --- | --- |
-| Identify which release, method and run support the claim | [Read the guide](runs/identity.md) |
-| Freeze the decision-time inputs for a fair replay | [Read the guide](runs/inputs.md) |
-| Check trace coverage, sampling and review costs | [Read the guide](runs/coverage.md) |
+| A release passed. Did we run it? | [Compare release evidence with the runtime record](runs/identity.md#verify-release-and-runtime-evidence-separately) |
+| Two results have the same label, yet the numbers differ. | [Check the measurement definition](runs/identity.md#check-a-versioned-measurement-definition) and [which method ran](runs/identity.md#check-the-managed-method-that-ran). |
+| Did the assigned policy govern the attempt? | [Compare assignment with execution](runs/identity.md#separate-assigned-policy-from-observed-execution) |
+| A correction arrived after the decision. | [Reconstruct what the decision-maker could see then](runs/inputs.md#freeze-what-was-available-at-decision-time) |
+| Two studies cite the same protocol number. | [Check which comparison each protocol defines](runs/inputs.md#resolve-a-reused-protocol-identifier) |
+| Can we include a run from another team? | [Check the external run and what it can establish](runs/inputs.md#admit-an-external-run-without-changing-its-evidence-class) |
+| A quiet dashboard suggests fewer failures. | [Trace review coverage, sampling, delivery and cost](runs/coverage.md) |
 
 ## Before handing off
 

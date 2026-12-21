@@ -32,6 +32,8 @@ In the review or reply, state what the regression checks, where its fixture came
 
 A review agent used a generated summary where the request required reading the source table. Give it a case where the summary and source disagree. Check that it opens the actual source and reports which row changes the result. Accept different wording that supports the same decision. Separately test whether the harness can open that source and whether its read-only tool blocks a write.
 
+Now give the reviewer a case where the summary happens to agree. A correct answer can hide the same omission. If the task explicitly requires the original, check whether the reviewer opened it in both cases. Opening a source alone leaves its influence uncertain. Hold the summary fixed and change the decisive row in a fresh case. Does the decision follow the row? Change an unrelated row in another case and check that the decision holds. If another task asks only what the summary says, the extra lookup may be unnecessary.
+
 ## Before handing off
 
 - [ ] Are the required behaviour and acceptable variation clear?

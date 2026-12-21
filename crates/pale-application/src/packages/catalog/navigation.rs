@@ -40,11 +40,86 @@ impl CatalogIndex {
     }
 }
 
+type MethodUse = crate::packages::PackageResourceUse;
+
+pub(super) type Orders = BTreeMap<MethodUse, Vec<Vec<MethodUse>>>;
+
+/// A reasoning order belongs to a use. Reading its guide does not select its role.
+pub(super) fn reasoning_orders(
+    graph: &AdmittedPackageGraph,
+    contributor: &PackageIdV1,
+) -> Result<Orders, PackageError> {
+    let contributions = graph
+        .governing
+        .iter()
+        .filter(|(reference, _)| &reference.package_id == contributor)
+        .map(|(_, contribution)| ResolvedGoverningContributionV1 {
+            constraints: Vec::new(),
+            obligations: Vec::new(),
+            exclusive_authority: Vec::new(),
+            narrowing: Vec::new(),
+            order: contribution
+                .order
+                .iter()
+                .filter(|edge| edge.purpose == SemanticOrderPurposeV1::Reasoning)
+                .cloned()
+                .collect(),
+        });
+    let order = ResolvedGoverningContributionV1::compose(contributions, &BTreeMap::new())?;
+    let mut scopes = BTreeMap::<MethodUse, BTreeMap<MethodUse, BTreeSet<MethodUse>>>::new();
+    for edge in order.order() {
+        let scope = scopes.entry(edge.scope.clone()).or_default();
+        scope.entry(edge.before.clone()).or_default();
+        scope
+            .entry(edge.after.clone())
+            .or_default()
+            .insert(edge.before.clone());
+    }
+    let mut result = BTreeMap::new();
+    for (scope, mut pending) in scopes {
+        // A single chain reads well as a sequence. If several steps are
+        // available at once, give only the actual precedence pairs.
+        let pairs = pending
+            .iter()
+            .flat_map(|(after, parents)| {
+                parents
+                    .iter()
+                    .map(move |before| vec![before.clone(), after.clone()])
+            })
+            .collect::<Vec<_>>();
+        let mut chain = Vec::new();
+        while !pending.is_empty() {
+            let mut ready = pending.iter().filter(|(_, parents)| parents.is_empty());
+            let Some((first, _)) = ready.next() else {
+                // The order algebra has already rejected cycles.
+                break;
+            };
+            if ready.next().is_some() {
+                break;
+            }
+            let first = first.clone();
+            pending.remove(&first);
+            for predecessors in pending.values_mut() {
+                predecessors.remove(&first);
+            }
+            chain.push(first);
+        }
+        result.insert(
+            scope,
+            if pending.is_empty() {
+                vec![chain]
+            } else {
+                pairs
+            },
+        );
+    }
+    Ok(result)
+}
+
 impl PackageCatalog {
     pub(super) fn render_indexes(
         &self,
         snapshot: &DistributionSnapshot,
-        graph: &AdmittedPackageGraph,
     ) -> Result<Vec<CatalogIndex>, PackageError> {
         self.packages
             .iter()
@@ -64,136 +139,65 @@ impl PackageCatalog {
                     String::new(),
                     meta.description.clone(),
                     String::new(),
-                    "A workspace selects entries from this family for the duties its people and agents perform. To read it directly, open the page for your task and follow its reading links.".to_owned(),
+                    "Find the title or path without `.md`. Read the shared guides and those for your use. An internal guide supports another entry. A workspace selects exported uses.".to_owned(),
                 ];
-                let contributions = graph
-                    .governing
-                    .iter()
-                    .filter(|(reference, _)| reference.package_id == meta.id)
-                    .map(|(_, contribution)| ResolvedGoverningContributionV1 {
-                        constraints: Vec::new(),
-                        obligations: Vec::new(),
-                        exclusive_authority: Vec::new(),
-                        narrowing: Vec::new(),
-                        order: contribution
-                            .order
-                            .iter()
-                            .filter(|edge| edge.purpose == SemanticOrderPurposeV1::Reasoning)
-                            .cloned()
-                            .collect(),
-                    });
-                let order =
-                    ResolvedGoverningContributionV1::compose(contributions, &BTreeMap::new())?;
-                let mut scopes = BTreeMap::<
-                    crate::packages::PackageResourceUse,
-                    BTreeMap<
-                        crate::packages::PackageResourceUse,
-                        BTreeSet<crate::packages::PackageResourceUse>,
-                    >,
-                >::new();
-                for edge in order.order() {
-                    let scope = scopes.entry(edge.scope.clone()).or_default();
-                    scope.entry(edge.before.clone()).or_default();
-                    scope
-                        .entry(edge.after.clone())
-                        .or_default()
-                        .insert(edge.before.clone());
-                }
-                for (scope, mut pending) in scopes {
-                    lines.extend([
-                        String::new(),
-                        format!(
-                            "Start with {}. Its reasoning order is:",
-                            self.reference_link(&scope.resource, folder)
-                        ),
-                        String::new(),
-                    ]);
-                    let mut position = 1;
-                    while !pending.is_empty() {
-                        // The core order algebra has already rejected cycles.
-                        let ready = pending
-                            .iter()
-                            .filter(|(_, predecessors)| predecessors.is_empty())
-                            .map(|(key, _)| key.clone())
-                            .collect::<Vec<_>>();
-                        for key in ready {
-                            pending.remove(&key);
-                            for predecessors in pending.values_mut() {
-                                predecessors.remove(&key);
-                            }
-                            lines.push(format!(
-                                "{position}. {}",
-                                self.reference_link(&key.resource, folder)
-                            ));
-                            position += 1;
-                        }
+                // A downstream Package can add an order for a role it imports.
+                // The upstream archive must still be readable on its own.
+                for (scope, steps) in &package.reasoning {
+                    if scope.resource.package_id != meta.id {
+                        lines.extend([String::new(),format!(
+                            "When this Package contributes to the {} {}, follow this reasoning order: {}.",
+                            self.reference_link(&scope.resource, folder),use_name(scope.kind),
+                            self.order_links(steps,folder)
+                        )]);
                     }
                 }
-                let mut members = self
-                    .resources
-                    .iter()
-                    .filter(|resource| resource.package == meta.id)
-                    .collect::<Vec<_>>();
-                members
-                    .sort_by_key(|resource| (resource.title.to_lowercase(), resource.id.clone()));
+                let mut by_page = BTreeMap::<_, Vec<_>>::new();
+                for resource in self.resources.iter().filter(|r| r.package == meta.id) {
+                    by_page.entry(&resource.id).or_default().push(resource);
+                }
+                let mut entries = by_page.into_values().collect::<Vec<_>>();
+                for uses in &mut entries {
+                    uses.sort_by_key(|r| r.kind);
+                }
+                entries.sort_by_cached_key(|uses| uses[0].title.to_lowercase());
                 for (group, name) in [
                     "Guides",
                     "Tasks",
                     "Roles",
                     "Stacks and tools",
                     "Policies and other resources",
+                    "Other supporting resources",
                 ]
                 .into_iter()
                 .enumerate()
                 {
-                    let entries = members
-                        .iter()
-                        .copied()
-                        .filter(|resource| {
-                            resource.exposure == PackageResourceExposureV1::Exported
-                                && resource_group(resource.kind) == group
-                        })
-                        .collect::<Vec<_>>();
-                    if entries.is_empty() {
-                        continue;
-                    }
-                    lines.extend([String::new(), format!("## {name}"), String::new()]);
-                    for resource in entries {
-                        self.index_row(resource, folder, &mut lines);
-                    }
-                }
-                let mut reached = BTreeSet::new();
-                let mut pending = members
-                    .iter()
-                    .filter(|resource| resource.exposure == PackageResourceExposureV1::Exported)
-                    .copied()
-                    .collect::<Vec<_>>();
-                while let Some(resource) = pending.pop() {
-                    if !reached.insert(resource.id.clone()) {
-                        continue;
-                    }
-                    for reference in resource.read_first.iter().chain(&resource.related) {
-                        if reference.package_id == meta.id {
-                            pending.push(self.resource(reference));
+                    let mut first = true;
+                    for uses in &entries {
+                        let groups = uses
+                            .iter()
+                            .filter(|r| r.exposure == PackageResourceExposureV1::Exported)
+                            .map(|r| resource_group(r.kind))
+                            .collect::<BTreeSet<_>>();
+                        let primary = groups.first().copied().unwrap_or(5);
+                        if group != primary && !groups.contains(&group) {
+                            continue;
                         }
-                    }
-                }
-                let internal = members
-                    .iter()
-                    .copied()
-                    .filter(|resource| {
-                        resource.exposure == PackageResourceExposureV1::Internal
-                            && !reached.contains(&resource.id)
-                    })
-                    .collect::<Vec<_>>();
-                if !internal.is_empty() {
-                    lines.extend([
-                        String::new(),
-                        "## Other supporting resources".to_owned(),
-                        String::new(),
-                    ]);
-                    for resource in internal {
-                        self.index_row(resource, folder, &mut lines);
+                        if first {
+                            lines.extend([String::new(), format!("## {name}"), String::new()]);
+                            first = false;
+                        }
+                        let page = uses[0];
+                        if group == primary {
+                            self.index_row(uses, folder, &mut lines);
+                        } else {
+                            // Keep each category browsable without repeating the method.
+                            lines.push(format!(
+                                "- [{}](#method-{})",
+                                link_title(page),
+                                page.id
+                            ));
+                        }
                     }
                 }
                 let notices = meta
@@ -254,23 +258,23 @@ impl PackageCatalog {
         let path = self.source_path(resource).expect("checked source owner");
         format!(
             "[{}](<{}>)",
-            resource.title.replace('[', "\\[").replace(']', "\\]"),
+            link_title(resource),
             relative_path(origin, &path)
         )
     }
 
-    fn index_row(&self, resource: &CatalogResource, folder: &Path, lines: &mut Vec<String>) {
-        let kind = serde_json::to_value(resource.kind).expect("resource kind is a wire string");
+    fn index_row(&self, uses: &[&CatalogResource], folder: &Path, lines: &mut Vec<String>) {
+        let page = uses[0];
         lines.push(format!(
-            "- {} · `{}` · `{}`",
-            self.resource_link(resource, folder),
-            resource.id,
-            kind.as_str().expect("resource kind string")
+            "- {} · `{}` <a id=\"method-{}\"></a>",
+            self.resource_link(page, folder),
+            page.id,
+            page.id
         ));
-        if let Some(description) = resource
+        if let Some(description) = page
             .record
             .get("description")
-            .or_else(|| resource.record.get("purpose"))
+            .or_else(|| page.record.get("purpose"))
             .and_then(serde_json::Value::as_str)
         {
             lines.push(format!(
@@ -278,20 +282,202 @@ impl PackageCatalog {
                 description.split_whitespace().collect::<Vec<_>>().join(" ")
             ));
         }
-        for (label, references) in [
-            ("Read first", &resource.read_first),
-            ("Read as needed", &resource.related),
-        ] {
-            let mut seen = BTreeSet::new();
-            let links = references
-                .iter()
-                .filter(|reference| seen.insert(*reference))
-                .map(|reference| self.reference_link(reference, folder))
-                .collect::<Vec<_>>();
-            if !links.is_empty() {
-                lines.push(format!("  {label}: {}.", links.join(", ")));
+        // A single exported guide, task or role is already named by its section.
+        let section_names_use = uses.len() == 1
+            && page.exposure == PackageResourceExposureV1::Exported
+            && resource_group(page.kind) < 3;
+        let reading = self.reading_lines(uses, folder);
+        for line in reading.into_iter().skip(usize::from(section_names_use)) {
+            lines.push(format!("  - {line}"));
+        }
+    }
+
+    // A guide can also be cited in the body two steps away. Keep that link
+    // in the inventory without telling a reader the prerequisite is optional.
+    fn inherited_reading<'a>(
+        &'a self,
+        usage: &'a CatalogResource,
+    ) -> BTreeSet<&'a PackageResourceRefV1> {
+        let mut pending = usage.read_first.iter().collect::<Vec<_>>();
+        let mut seen = BTreeSet::new();
+        while let Some(target) = pending.pop() {
+            if !seen.insert(target) {
+                continue;
+            }
+            if let Some(guide) = self.resources.iter().find(|r| {
+                r.package == target.package_id
+                    && r.id == target.resource_id
+                    && r.kind == PackageResourceKindV1::Doctrine
+            }) {
+                pending.extend(&guide.read_first);
             }
         }
+        seen
+    }
+
+    /// Both source previews and indexes start with the same admitted uses.
+    /// Only factor out a common prefix so each reading order stays intact.
+    pub(super) fn reading_lines(&self, uses: &[&CatalogResource], origin: &Path) -> Vec<String> {
+        let labels = uses
+            .iter()
+            .map(|usage| {
+                let name = use_name(usage.kind);
+                if usage.exposure == PackageResourceExposureV1::Internal {
+                    format!("{name} (internal)")
+                } else {
+                    name.to_owned()
+                }
+            })
+            .collect::<Vec<_>>();
+        let mut lines = vec![format!("Uses · {}", labels.join(", "))];
+        for (label, optional) in [("Read first", false), ("Read as needed", true)] {
+            let routes = uses
+                .iter()
+                .map(|usage| {
+                    if !optional {
+                        let mut seen = BTreeSet::new();
+                        return usage
+                            .read_first
+                            .iter()
+                            .filter(|id| seen.insert(*id))
+                            .collect::<Vec<_>>();
+                    }
+                    // The catalog records all dependencies, including roles on
+                    // this page. Only reading belongs in the optional list.
+                    let required = self.inherited_reading(usage);
+                    usage
+                        .related
+                        .iter()
+                        .filter(|target| {
+                            !required.contains(*target)
+                                && (target.package_id != usage.package
+                                    || target.resource_id != usage.id)
+                                && !usage
+                                    .companions
+                                    .iter()
+                                    .any(|other| &other.resource == *target)
+                        })
+                        .collect()
+                })
+                .collect::<Vec<_>>();
+            let shared = routes[0]
+                .iter()
+                .enumerate()
+                .take_while(|(i, target)| routes.iter().all(|route| route.get(*i) == Some(*target)))
+                .count();
+            let links = |refs: &[&PackageResourceRefV1]| {
+                refs.iter()
+                    .map(|target| self.reference_link(target, origin))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            };
+            if shared > 0 {
+                lines.push(format!("{label}: {}.", links(&routes[0][..shared])));
+            }
+            for (name, route) in labels.iter().zip(routes) {
+                if route.len() > shared {
+                    let rest = links(&route[shared..]);
+                    lines.push(if optional {
+                        format!("For the {name}, consult {rest} as needed.")
+                    } else {
+                        format!("For the {name}, first read {rest}.")
+                    });
+                }
+            }
+        }
+        for usage in uses {
+            use PackageResourceKindV1 as Kind;
+            for companion in &usage.companions {
+                let target = &companion.resource;
+                let same_page =
+                    target.package_id == usage.package && target.resource_id == usage.id;
+                let location = if same_page {
+                    "on this page".to_owned()
+                } else {
+                    format!("from {}", self.reference_link(target, origin))
+                };
+                lines.push(match (usage.kind, companion.kind) {
+                    (Kind::Role, Kind::Stack) => {
+                        format!("For this role, follow the specialist reading for the stack {location}.")
+                    }
+                    (Kind::Operation, Kind::Role) => {
+                        format!("The task can call on the role {location}.")
+                    }
+                    (Kind::Stack, Kind::Doctrine) => {
+                        format!("A read-only specialist for this stack uses the guide {location}.")
+                    }
+                    (kind, parent) if kind == parent => format!(
+                        "The {} extends {}.",
+                        use_name(kind),
+                        self.reference_link(target, origin)
+                    ),
+                    (kind, other) => format!(
+                        "The {} uses the {} {location}.",
+                        use_name(kind),
+                        use_name(other)
+                    ),
+                });
+            }
+        }
+        for package in self
+            .packages
+            .iter()
+            .filter(|p| p.manifest.package.id == uses[0].package)
+        {
+            for (scope, steps) in &package.reasoning {
+                if scope.resource.package_id == uses[0].package
+                    && scope.resource.resource_id == uses[0].id
+                    && uses.iter().any(|r| r.kind == scope.kind)
+                {
+                    lines.push(format!(
+                        "For the {}, follow this reasoning order: {}.",
+                        use_name(scope.kind),
+                        self.order_links(steps, origin)
+                    ));
+                }
+            }
+        }
+        lines
+    }
+
+    fn order_links(&self, steps: &[Vec<MethodUse>], origin: &Path) -> String {
+        steps
+            .iter()
+            .map(|step| {
+                step.iter()
+                    .map(|item| {
+                        format!(
+                            "{} ({})",
+                            self.reference_link(&item.resource, origin),
+                            use_name(item.kind)
+                        )
+                    })
+                    .collect::<Vec<_>>()
+                    .join(" → ")
+            })
+            .collect::<Vec<_>>()
+            .join(" · ")
+    }
+}
+
+fn link_title(resource: &CatalogResource) -> String {
+    resource.title.replace('[', "\\[").replace(']', "\\]")
+}
+
+fn use_name(kind: PackageResourceKindV1) -> &'static str {
+    use PackageResourceKindV1 as Kind;
+    match kind {
+        Kind::Doctrine => "guide",
+        Kind::Operation => "task",
+        Kind::Role => "role",
+        Kind::Stack => "stack",
+        Kind::PolicyFamily => "policy",
+        Kind::ToolRecipe => "tool recipe",
+        Kind::GoverningOrder => "governing order",
+        Kind::RunMode => "run mode",
+        Kind::CapabilityPolicy => "capability policy",
+        Kind::OperationArchetype => "task archetype",
+        Kind::RoleArchetype => "role archetype",
     }
 }
 

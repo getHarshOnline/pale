@@ -17,9 +17,11 @@ A route without an outcome blocks the word "retired". Say which routes are retir
 
 ## Move callers, then turn the route off
 
-Run the replacement beside the old route and move callers across. Compare results on the same inputs, including failures, retries and the cases the old route handled quietly. Watch the old route's use fall to what the move predicts, and find every remaining caller. When it is off, make it refuse with a pointer to its replacement instead of failing silently. Keep the way back until the replacement has served one full cycle of its work, then delete the old route and its configuration. The same care applies to a copy of data, covered by [retiring a recovery copy](retire-copy.md).
+Before the shadow period, agree how much coverage is needed, which differences block the move, who may authorise it and when to turn back. Compare both routes on the same inputs, including failures, retries and cases the old route handled quietly. Only the old route may act. Check that it can resume after a switch without repeating effects the replacement has committed.
 
-For example, a service moves from one address to a new gateway. The gateway passes its own authentication and permission checks, the usage log shows a weekly job and a partner still calling the old address, and the partner confirms its move. Only then is the old address refused with a pointer and, a full cycle later, removed.
+Once the replacement passes those checks and the person responsible authorises the switch, move callers across. Compare remaining use with the forecast and account for every caller. When the old route closes, make it refuse with a pointer to its replacement. Keep the way back through a full cycle of the replacement’s work. Remove the old route and configuration when authorised. The same care applies to a copy of data, covered by [retiring a recovery copy](retire-copy.md).
+
+For example, a service moves from one address to a new gateway. The gateway passes its own authentication and permission checks. The usage log shows a weekly job and a partner still calling the old address. Check the job’s next run on the new gateway and obtain the partner’s confirmation. Once all callers have moved, refuse the old address with a pointer to the gateway. A full cycle later, its owner can authorise removal.
 
 ## Before handing off
 

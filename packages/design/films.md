@@ -8,7 +8,19 @@ see_also = [{ scope = "local", resource_id = "animate" }, { scope = "local", res
 
 # Compose a sequence people can follow
 
-Use this for an authored film or visual sequence. Study the original request, corrections and reference roles. Decide what the audience should understand, recognize or experience. Carry that into the shots and judge their relationship in connected playback.
+A locked door fills the frame. A key turns. A strip of light appears along the floor. By the end of the shot we can see a second room. Where did you first realise there was another room?
+
+```mermaid
+flowchart TD
+    A{"Can one frame show what matters?"} -->|Yes| B["Check the still at viewing size"]
+    A -->|No| C{"Who sets the pace?"}
+    C -->|Editor| D["Play the cut and time the discovery"]
+    C -->|Reader| E["Pause, reverse and return to the same point"]
+```
+
+Compare the first and last frames. A closer view can make the key easier to recognise and still hide the room. In a film, watch at the intended speed and give the discovery time to register. In a scroll sequence, stop partway, reverse and return. Can the reader still tell where the light came from? If a single frame suffices, try it.
+
+Read the original request, corrections and reference roles. What should the audience understand, recognise or experience? Judge the relationships between shots in connected playback.
 
 An approved identity supplies character, not a mandatory layout, diagram, camera distance or pacing template. Combine the audience’s task, source claims, reference mechanism, composition, type, material, motion and sound into the film’s own treatment. Choose the visual mechanism for the change it makes understandable. Count every reading task in a beat, including text inside screenshots, and leave time for the action and its consequence to register. When a treatment adds substantial machinery, compare a simpler viable way to show the same thing.
 

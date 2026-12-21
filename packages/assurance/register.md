@@ -15,7 +15,7 @@ Start with the best authenticated opening snapshot. Arrange events by effective 
 
 For a quantity register, preserve units, class, exact quantities and the basis of every denominator. Reconcile opening quantities plus accepted movements to the closing snapshot by account or holder and by class. Transfers conserve the issued total. Issuance, cancellation and conversion change it only when execution and required recording are established. Keep unexercised grants, unconverted instruments and planned pools in labelled scenarios with their own denominators. Leave unexplained differences open. A reported transfer may coexist with unchanged net holdings if another event offsets it, but that offset needs its own evidence.
 
-Reconcile money movements separately. Match date, parties, amount and supporting instrument before linking a payment to a register event. Leave a credit open if several classifications remain plausible. Reconcile declared, registered, scenario and cash views at their own cutoffs. Missing rows, stale returns and unavailable registers do not mean zero.
+Reconcile money movements separately. For a related-party payment, [check what the payment bought](governance.md#what-did-the-payment-buy) with the governance task (`pale.assurance:governance`) before drawing conclusions from the amount. Match date, parties, amount and supporting instrument before linking a payment to a register event. Leave a credit open if several classifications remain plausible. Reconcile declared, registered, scenario and cash views at their own cutoffs. Missing rows, stale returns and unavailable registers do not mean zero.
 
 Return an event ledger identifying the source and date of each accepted movement, dated reconciliation, open differences and the custodian or qualified reviewer who can settle each one. If controlling records are missing or conflict, label the result as the supported historical or working view and hold the affected current claim or downstream decision. Keep private records with their custodian. This procedure prepares evidence for review; attestation, filing, transfer, valuation and changes to the register each need their own authority.
 
@@ -31,7 +31,9 @@ Return accepted movements, unmatched parts of the transaction chain, possible du
 
 ## Worked example
 
-The opening register shows 100 units for one holder and 20 for another. A recorded transfer of 15 leaves 85 and 35, with 120 outstanding. Keep a planned issue of 10 in a separate scenario. If the closing register shows 130 outstanding, identify the missing movement and leave it open. Check any related payment in its own ledger against the transfer or issue it is said to settle.
+The opening register shows 100 shares for one holder and 20 for another. A recorded transfer of 15 leaves 85 and 35, with 120 outstanding. Keep a planned issue of 10 in a separate scenario. If the closing register shows 130 outstanding, trace the difference. The plan alone cannot explain it. Check any related payment in its own ledger against the transfer or issue it is said to settle.
+
+For a proposed conversion, check the amount eligible, price rule, rounding and effective event under the terms of each scenario. Suppose 120 currency units of principal qualify. At a conversion price of 6 currency units per share, the proposal adds 20 shares. At 8 it adds 15. Starting with 120 shares outstanding and no other movements, the two totals are 140 and 135. Keep each proposed holding and its denominator together. Add those shares to the observed register only when the records show execution and any required registration.
 
 ## Before handing off
 

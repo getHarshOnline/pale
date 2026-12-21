@@ -42,7 +42,11 @@ An observation before and after an edit can suggest a useful next step. Causal c
 
 Keep search visibility, sampled answer-engine mentions or citations, visits, action starts and completed outcomes separate. Attribute a later enquiry only when the permitted records actually connect it to the relevant page or visit. Without that connection, report the enquiry as unattributed. A scheduled review is a chance to look at the evidence, and no page has a date by which it must rank. When the observations cannot tell a useful effect from noise, report that the evidence is insufficient.
 
-Return what changed, what the comparison establishes, its limits and the next justified action. Keep a page correction with its source, a proposed coverage change with the publication's editorial owner, and a reusable-method proposal with the method's owner and applicable evaluation and adoption process. A successful edit on one page does not license rewriting every publication or adopting a learned policy automatically. The caller supplies the schedule, sources, permitted actions and result destination; this review does not activate tools or publish its own recommendations.
+## Return the findings
+
+Give the evidence, findings in priority order, areas inspected without finding a problem, limits on measurement and a way to check each fix. Explain what changed and the next justified action. Hold affected recommendations when ownership of the site or analytics is unclear, index evidence is missing, the tactic is deceptive or the required content, routing, publication or provider action lacks approval.
+
+Keep page corrections with their sources, coverage proposals with the editor and proposed reusable methods with their owners for evaluation and adoption. One successful edit gives no authority to change other publications. The caller supplies the schedule, sources, permitted actions and destination. This review leaves activation and publication to their owners.
 
 ## Worked example: help a founder shortlist investors
 
@@ -69,8 +73,6 @@ A compact comparison gives the reader a way to apply that answer:
 On a real page, source the actual investor claims and retain their qualifications. Add an original worked shortlist if evidence permits, without inventing financial figures. Review the page for readability and accurate structured output, then leave publication to its authorised owner.
 
 Compare the published revision against the declared baseline for the same eligible audience and query group. Check whether relevant discovery and the page's permitted next action changed, accounting for other releases and reporting lag. With sparse traffic, an honest result can be that the answer is clearer and its effect on search is unmeasured. An apparent improvement can justify another comparison that tests the specific finding; as with every observation here, it promises no ranking for the supporting queries.
-
-For any review, return what you inspected, the evidence, the findings in priority order, the areas where you found no issue, what could not be measured and how to test each fix. When site or analytics ownership is unclear, current index evidence is missing, the tactic is deceptive or the change needs content, routing, publication or provider actions nobody has approved, hold back the recommendations that depend on it.
 
 ## Before handing off
 

@@ -1,5 +1,5 @@
 +++
-description = "Keep application rules independent of storage, frameworks and delivery adapters."
+description = "Keep application rules independent of adapters and check tenant isolation in storage and retrieval."
 
 [guide]
 +++
@@ -33,6 +33,8 @@ Test use cases through controlled implementations of the ports, then test each a
 For separately owned stores, identify each service's runtime identity, endpoint or file root, writer fencing token, permitted operations and recovery path. Name the enforcement layer. Server grants, filesystem permissions and application checks protect different routes. Different database names or paths alone provide no access control.
 
 Using the intended runtime identities, test permitted owner operations and denied cross-store reads and writes. Include a wrong credential or path as a negative control, then inspect both stores after the denied write. Check that backup and restore preserve isolation and that an outage does not grant another service access. A disposable test speaks only for the identities and enforcement layer it used.
+
+In a shared store, repeat each tenant-scoped read and write with the same role in another tenant. Give the tenants distinct records with the same local identifier. Separately try a role without permission in the original tenant. Can either person see or change the other record through a list, a direct lookup, a batch or a background job? Check both records after the attempt, including when a cache supplies the answer.
 
 ## Prove retrieval isolation at the selection boundary
 

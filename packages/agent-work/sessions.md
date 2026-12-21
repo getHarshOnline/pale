@@ -18,11 +18,11 @@ Match the accepted session to one checkpoint permitted for the current owner, sc
 
 If a host swaps workspace memory into shared or global state, identify the session that may change it and the exact original state to restore. Check ownership when acquiring and releasing the lock; a second session must neither claim an occupied lock nor remove the first session's lock. Keep each recovery attempt's backup separately identifiable so another start cannot overwrite the only original copy.
 
-In a disposable host environment, test overlapping sessions, an interrupted startup and close, and restoring through a linked path. Inspect the link entry, its target and the restored bytes separately. Check that the correct workspace receives saved learning, unrelated state stays intact and recovery material remains available after a failed restore. A successful helper call does not prove the full session restores its original state; run through the actual entry point and shutdown path.
+In a disposable host, test overlapping sessions, interrupted startup and close, and restoration through a linked path. Suppose the expected bytes reappear under the original name. A regular file could have replaced the link and the shared destination could still be damaged. Inspect the link entry, destination and contents separately. Follow the real startup and shutdown path. Check which workspace receives saved learning, that unrelated state survives and that a failed restore leaves usable recovery material.
 
 ## Keep continuity through compaction
 
-In the review, identify which host identity and checkpoint survive compaction. Carry forward what the current scope still needs. Keep the verified checkpoint, a proposed refresh and context actually seen by the recipient distinct. Include payload size. After a stale refresh, the requirement for a newer refresh must stay in force.
+Which question was the worker about to answer? Identify the host identity and checkpoint that survive compaction. Carry forward the evidence, permissions and unresolved decisions still needed. Distinguish the verified checkpoint, a proposed refresh and what the recipient actually saw, including payload size. A stale refresh leaves the request for a newer one open.
 
 ## Close without repeating completed work
 

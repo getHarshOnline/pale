@@ -1,5 +1,5 @@
 +++
-description = "When a consumer imports definitions or generated contracts, to check which validation actually covers them."
+description = "Check which validation covers the definitions and generated contracts a consumer actually imports."
 uses = [{ scope = "local", resource_id = "contracts" }]
 see_also = [{ scope = "local", resource_id = "validation" }]
 

@@ -4,7 +4,17 @@ Write a Package when several projects need the same role, procedure or policy. T
 
 ## Shape a family around the work
 
-Give each topic an entry that says when to use it, what decision it helps make, where it sits among the families and which kind of duty selects it, so the page knows its place. An index shows each entry's kind: a `doctrine` is a guide read before deciding, an `operation` a task with declared outputs, a `role` the instructions for one kind of actor, a `stack` the syntax of a library or tool and a `policy_family` a set of rules a project can apply. `tool_recipe`, `capability_policy` and `governing_order` are typed data, described under [Put declarations beside the method](#put-declarations-beside-the-method). A short table can point to the references needed for different tasks. Give each reference one job, with a snippet, before-and-after comparison or filled table when that makes the method usable. Split where a reader can use a part independently; merge explanations that always need to be read together. Keep the features, cases and reasons while removing repetition. Length alone is no reason to split or merge.
+What decision brings someone to this page? Give it a title they will recognise and a description that tells them when to use it. Say which duty needs it and how it fits the family. A family index groups the uses of one page together. Match the use to its declaration when selecting it for a duty.
+
+| In the index | In the manifest | What the reader needs |
+| --- | --- | --- |
+| Guide | `doctrine` | Judgment before a decision |
+| Task | `operation` | A procedure with declared outputs |
+| Role | `role` | Instructions for someone with a particular responsibility |
+| Stack | `stack` | How to use a library or tool |
+| Policy | `policy_family` | Rules a project can apply |
+
+Tool recipes, capability policies and governing order are [typed data](#put-declarations-beside-the-method). Give a reference one job. A snippet, before-and-after comparison or filled table can show someone how to apply it. Split where a reader can use a part independently. Merge explanations that always need to be read together. Keep the features, cases and reasons. Length alone is no reason to split or merge.
 
 Use [Write an instruction an agent can follow](../packages/agent-work/instructions.md) when drafting the method. Each step that checks or keeps something says where its result belongs and when the step is finished. A result usually goes into the changed artifact, a maintained test or the reply. When recording a decision is the task, name its home, such as the repository’s decisions page. Keep records that a product or later step actually consumes; avoid creating a report just to show the instruction was followed.
 
@@ -14,7 +24,9 @@ Put library and tool syntax in a page with a `[stack]` use. A stack can share it
 
 Declare required reading with `uses`, adding task-specific reading under `[task]`; use `see_also` for optional reading. Across Packages, use `scope = "external"`, declare the dependency and refer to an exported ID. A same-Package guide may be internal. Update references and consumers together when changing an exported name. Do not keep a second page merely to repeat the new page under an old name; any required compatibility belongs in the tool.
 
-The current corpus declares methods and their relationships in page headers while listing sources and resources explicitly in each manifest. A page is the one home for its guidance: each manifest lists it once, and no second copy of it stays under an earlier name or declaration file. The compiler also accepts the compact inventory below; keep the manifest and source declarations in agreement. Let the renderer print prerequisites instead of copying its generated text into the body. For direct source reading, the family `INDEX.md` lists entries and prerequisites, and each entry links its task guides. Use `pale packages show pale.design:animate --root /absolute/distribution` to preview a body with its reading links. Run `pale packages check --root /absolute/distribution` to check declarations, body links, heading fragments and index freshness. Add `--write` to regenerate family indexes after those source checks pass. The compiler supplies the catalog, body preview and indexes through the same reader; these commands need no workspace selection.
+The current corpus declares methods and their relationships in page headers while listing sources and resources explicitly in each manifest. A page is the one home for its guidance: each manifest lists it once, and no second copy of it stays under an earlier name or declaration file. The compiler also accepts the compact inventory below; keep the manifest and source declarations in agreement. Let the renderer print prerequisites instead of copying its generated text into the body.
+
+Run `pale packages check --root /absolute/distribution` to check declarations, body links, heading fragments and index freshness. Add `--write` to regenerate family indexes after those source checks pass. The compiler supplies the catalog, body preview and indexes through the same reader; these commands need no workspace selection.
 
 To check documents that refer to the library, repeat `--caller-root` for each directory: `pale packages check --root /absolute/distribution --caller-root /absolute/notes --caller-root /absolute/repositories`. The check reads Markdown links into this distribution’s `packages/` directory and qualified resource IDs in inline code, such as `pale.design:animate`. It rejects missing files, missing heading or anchor targets, and unknown IDs; fenced examples and unqualified code words are not resource declarations. An invalid caller prevents `--write` from updating any index. Links into generated indexes are checked against their proposed replacement, so regeneration cannot silently remove a caller’s heading target. Diagnostics identify the caller and line without copying the linked URL or query.
 
@@ -73,7 +85,7 @@ outputs = ["In the reply: actionable findings with evidence, or what was checked
 Read the intended behaviour, trace the changed caller and check the result against that intent.
 ```
 
-The relative path without `.md` supplies the ID, here `review`. A header with no explicit use declares a guide. Adding `[task]`, `[role]`, `[policy]` or `[stack]` declares those uses; include `[guide]` when the same page must also be selectable as a guide. Each use retains its own kind and visibility even though it shares the body. Page `uses` declares required reading for every use; `task.uses` and `role.uses` add their own reading. `see_also` stays optional. References use the same local or external forms shown below. A child such as `review/security.md` also reads its nearest authored parent topic, which must declare a guide. The host renders these prerequisites as Read first links.
+The relative path without `.md` supplies the ID, here `review`. A header with no explicit use declares a guide. Adding `[task]`, `[role]`, `[policy]` or `[stack]` declares those uses; include `[guide]` when the same page must also be selectable as a guide. Each use retains its own kind and visibility even though it shares the body. Page `uses` declares required reading for every use; `task.uses`, `role.uses` and `stack.uses` add their own reading. `see_also` stays optional. References use the same local or external forms shown below. A child such as `review/security.md` also reads its nearest authored parent topic, which must declare a guide. The host renders these prerequisites as Read first links.
 
 A page may finish with `## Before handing off` and three or four unchecked questions. Keep the questions in the method that owns them. Generated page uses put that set after host, tool and reference instructions. When a page has no set of its own, its required reading can supply one; optional reading cannot. If required methods supply different sets, write the questions that close this page’s task instead of relying on an arbitrary choice. Useful checks that belong inside the method stay in its prose. Check the generated instruction, including its final questions, rather than requiring a repeated checklist in every source leaf.
 
@@ -138,7 +150,24 @@ Select more resources when the task needs them, rather than because descriptions
 
 ## Read composition as part of the contract
 
-Typed references tell the compiler what belongs together. They also tell a human reading the sources which guidance must be read before applying a method.
+A research team shares a page about updating an assessment. One person wants to understand the reasoning. Another has been asked to decide whether new evidence warrants a revision. What does the second person need to read?
+
+```mermaid
+flowchart TD
+    A["Compare new evidence with an accepted baseline"] --> B{"What are you doing?"}
+    B -->|Read the guide| C["Understand the comparison"]
+    B -->|Carry out the task| D["Judge what the evidence supports"]
+    B -->|Carry out the task| E["Find the sources the question needs"]
+    D --> F["Apply the comparison to the accepted claim"]
+    E --> F
+    F --> G["Explain what changes or stays open"]
+```
+
+Suppose you have been asked to update a research comparison. Find `updates` in `packages/research/INDEX.md` or preview it with `pale packages show pale.research:updates --root /absolute/distribution`. Both distinguish reading the guide from doing the task. The task adds two guides, `research/evidence` and `research/sources`. Reading either guide leaves its own tasks unselected.
+
+If someone sends you a paragraph, look up its page in the family index first. Read the shared prerequisites and the additions for your use, in order. Open each required guide with its own reading. The nearest enclosing topic with an authored page is a prerequisite even if you leave it out of `uses`. A link to an earlier edition can still resolve. If the entry is missing, check the source against the selected release before relying on it.
+
+**What would go wrong if the reader skipped this page?** Give independently assigned work its own selectable use. If one duty always needs the method, make it required for that use. If only a particular finding calls for it, name the finding beside the link and check that the reader can open it in the permitted release.
 
 | Header field | Meaning |
 | --- | --- |
@@ -146,6 +175,10 @@ Typed references tell the compiler what belongs together. They also tell a human
 | `[task]`, `[role]` or `[stack]` `uses` | Add required reading for that use |
 | `extends` under a use | Include the declared parent of the same kind |
 | `see_also` | Name optional reading without selecting or installing it |
+
+A task can call on a role described on the same page. The entry names the role once. If you take that role, follow its parents and the specialist reading for the applicable stacks. A workspace can select other stacks too. Check the compiled profile to see the full selection. The person responsible for the task decides whether to ask for help and retains responsibility for the action.
+
+A use marked internal can support a method within its Package. Only exported uses are available to an outside selector. Inspecting a page grants no permission to run the task.
 
 The older separate declarations remain supported: operation `doctrine_refs` and guide `requires` compose their required bodies, while `see_also` keeps reading optional. Header-authored `uses` keeps those methods in their own linked pages.
 

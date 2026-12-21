@@ -3,7 +3,7 @@ id = "pale.architecture"
 version = "0.2.0"
 schema_version = 1
 title = "Architecture"
-description = "Keep rules with their owners across interfaces, data transformations, storage, contracts, releases and recovery."
+description = "Decide which system owns a change, what its callers rely on and how to release or recover it safely."
 compatible_compilers = ["pale-surface@1"]
 dependencies = [
   { id = "pale.engineering", version = "0.2.1" },

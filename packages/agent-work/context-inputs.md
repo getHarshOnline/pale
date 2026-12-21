@@ -1,5 +1,5 @@
 +++
-description = "Check that required context reaches each recipient with current permission, including delayed handoffs and permitted reduced tasks."
+description = "Check which sources reached each person or agent, especially when work waits, permission changes or a smaller task can still proceed."
 
 [guide]
 +++
@@ -10,7 +10,9 @@ Identify the decision, subject, recipient and scope before collecting context. I
 
 ## Check what reaches the recipient
 
-Check required sources when preparing the handoff and again when the author or reviewer receives it. Keep owner instructions, candidate material and independent evidence distinct. Selecting a source, capturing it and observing that the recipient saw it are different facts. When one artifact serves several roles, show each role and which evidence each recipient actually received.
+Check the sources when preparing the handoff and again when the author or reviewer receives it. Keep owner instructions, candidate material and independent evidence distinct. If a document serves several roles, check what reached each recipient in each role.
+
+A reviewer receives the correct folder and can open it. Did the reviewer receive the amendment that changed the terms? For each person or agent, compare what the owner selected with the copy captured and the version supplied. What did the reviewer open? What evidence shows which terms informed the decision? Check any resulting action with the system that carried it out. An access record alone leaves both use and effect open.
 
 A missing, stale, denied or oversized required input holds the dependent decision, unless an explicitly permitted narrower task can proceed. In the handoff, say which source role is missing and whose answer or evidence can resolve it. Judge a smaller input against the work it still supports.
 

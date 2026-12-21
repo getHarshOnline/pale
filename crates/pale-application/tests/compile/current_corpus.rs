@@ -1233,7 +1233,7 @@ fn family_reading_links_open_related_guides_without_loading_their_methods() {
             "reuse",
             "source-expression",
             "source-rights",
-            "Abstract component example",
+            "its bundled font and example image have different notices",
         ),
         (
             "agent-work",

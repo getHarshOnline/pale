@@ -15,6 +15,8 @@ Read the accepted board, audience task, page types and sibling identities togeth
 
 Name the main contrast and any supporting ones. A hard line inside a softly reflected surface can separate measurement from material. Write how the treatment behaves before naming values. A shared role can be deliberately neutral. Test the combination instead of counting how many roles differ from the neighboring identity.
 
+Try the proposed identity on a sparse title, a dense comparison and an interruption such as a failed search. Cover the name and mute the accent. Can you still recognise the family in the spacing, letterforms, edges and response to input? If a photograph carried the whole identity, decide what takes over on a page with no photograph. Check the result beside a sibling that shares the same controls.
+
 Separate identity from its [expressive range](expressive-scale.md). A restrained reference page and an expansive introduction can carry the same identity at different intensities. For each task, state the floor the identity must show at rest and the ceiling its expression may rise to. Two identities may share a range; the range does not tell them apart. Tie each recurring choice to the organizing idea or a controlled contrast, including why a dimension is deliberately neutral.
 
 | What can give a work character | Where to look for it |

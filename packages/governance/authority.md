@@ -6,15 +6,17 @@ description = "Find the source that can settle this question, distinguish decisi
 
 # Find who can decide the question
 
-Use this policy when work depends on ownership, scope, status, a rule, publication, release or another fact that may have changed. Ask which source can settle this particular question, for this subject and time. How configuration values override each other is a separate question.
+Who can settle this question for this subject, and when did their decision take effect? Start here when ownership, scope, status, a rule, publication or release matters. Configuration precedence answers a different question.
 
 ## Identify the subject before comparing sources
 
-A repository owns its code, a customer system owns its records, a named person gives an approval and a publisher decides what goes public. A nearby file, recent edit or working login does not transfer those roles.
+A repository establishes which code it contains. A customer system holds its records. A named person may approve a draft and a publisher may decide whether to release it. Check each role separately, even when one person fills several. A nearby file, recent edit or working login settles none of them.
 
 Respect the host's platform and safety rules, applicable legal obligations, the entity and data controller's scope, and confidentiality. Within those limits, use the source that owns the fact or effect and its applicable policy or workspace. The current authorised instruction can change an earlier plan; a document does not demote the user's instruction merely because it calls itself policy. A request still cannot give the requester rights over another owner's data or decisions. Prior records show what happened at the time and remain evidence of that event.
 
-When sources disagree, first check that they concern the same subject, stage and effective period. Apply a correction within its actual scope. Keep intended state, an accepted change not yet applied, observed current state, history and an unresolved proposal distinct. A record of an earlier action supplies no new permission to repeat it.
+When sources disagree, check the subject, stage and effective period. Separate intent, a proposal, an accepted change awaiting application, observed current state and history. Apply a correction only where its premise mattered.
+
+**What survives a change of authority?** A reviewer leaves on Friday. On Monday, which work can proceed? Check the terms of any approval already given, who can make a new decision and whether a withdrawal reaches work in progress. An earlier acceptance may still stand. A pending request needs a reviewer entitled to decide it. A record of an earlier action supplies no permission to repeat it.
 
 ## Return the answer with the source that settles it
 
@@ -24,7 +26,7 @@ If the controlling source is missing, unreadable, too old for this decision or u
 
 ## Worked example
 
-A release note says a change is live, while the release owner approved a draft. The approval identifies the accepted draft. The deployment record identifies what is serving. If it shows the prior version, report the draft as approved and that prior version as live. Ask the release owner only when it is unclear which version should be live.
+A release note says a change is live. Match the approved draft to the build and check which build the operator deployed. Then open the affected route as the intended reader. A cache may still serve the previous version. Report the approval, deployment and observed response separately, with their times and scope. Ask the release owner if the intended version is unclear.
 
 ## Before handing off
 

@@ -66,4 +66,16 @@ Report what tests establish, what the consumer adopted, what deployment serves a
 
 ## Worked example
 
-A consumer uses calculation and artifact-serving roles from one provider. Test standalone operation, then the compatible pair. Disable one role and check dependent work and old outputs separately. Inspect the consumer's active binding before treating provider support as actual adoption.
+A service calculates quotes and serves previously issued ones. When calculation fails, can somebody still open yesterday’s quote? Test the two roles separately. Issuing a newly calculated quote needs a working calculation. An archived quote needs permission to read that version. Test a revoked quote alongside a permitted one.
+
+Now upgrade both systems. The same final pair can give different answers about whether the rollout works.
+
+```mermaid
+flowchart LR
+    O["Old consumer and old provider"] -->|Provider first| P["Old consumer and new provider"]
+    O -->|Consumer first| C["New consumer and old provider"]
+    P --> N["New consumer and new provider"]
+    C --> N
+```
+
+For each supported order, leave one request in flight across the switch. Check which pair answered, which version the consumer actually adopted and which old outputs remained usable. If a mixed pair cannot work, show how the deployment prevents its use. Recheck the standalone path after a provider outage.

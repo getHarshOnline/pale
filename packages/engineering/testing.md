@@ -1,5 +1,5 @@
 +++
-description = "Choose checks that can catch the required failure, design a useful test and review what the result supports."
+description = "Choose tests that expose the failure, isolate a fault along a pipeline and judge what the results support."
 uses = [{ scope = "local", resource_id = "change" }]
 
 [guide]
@@ -28,7 +28,13 @@ Read the project's declared checks and find out what they do before running them
 
 Expand the checks according to the risk: the code that causes the behaviour, the changed interface, direct users, a representative journey, then wider regressions. A large suite can miss the failure, and a focused test supports only the path it covers. For an area expected to remain unchanged, check the interface that isolates it or the representative behaviour identified in the analysis.
 
+## Find where a record disappeared
+
+An export arrives empty. Follow a known eligible record through selection, transfer and import. If it reached the importer intact, check which step excluded it. If it was already absent at selection, start with the source query. Repeat the suspect step with a known good input under the same conditions. Check the rule it applied and the evidence of any refusal before attributing the fault to load, access or code.
+
 ## Make a wrong result observable
+
+A restored file has the expected name and contents. Was it the object that needed repair? Repeat the exercise with a symbolic link to a shared file. Replacing the link with an ordinary file can pass both checks and leave the shared file damaged. Inspect the link and its original target independently. For an ordinary file, verify that recovery has preserved the promised file type and contents.
 
 Choose a requirement or regression with an observable outcome. State what each important case must see and why an incorrect implementation would fail it. Use the project's normal entry point with suitable fixtures, keeping test execution and source changes within their existing permission.
 
@@ -62,6 +68,8 @@ When a change owns durable state or an effect that cannot be taken back, a passi
 - migration, downgrade and removal.
 
 ## Confirm the named check ran
+
+If a check disappeared from the report, inspect filters, exclusions and suppressions. Reproduce the original finding under the same conditions where permitted. Keep the defect open until the cause is corrected or the responsible owner accepts a specific exception. Report the exception beside the resulting coverage.
 
 Check the selected suite, filter and resolved test targets, then read which required assertions ran and their outcomes. Keep executed, failed, skipped and filtered tests distinct. A green command that ran no relevant tests shows at most that the code compiles. Treat the behaviour as unchecked until its check runs or the responsible owner accepts a narrower claim.
 

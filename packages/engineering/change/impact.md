@@ -12,6 +12,8 @@ For a focused repair, the owning source, the affected path and its direct caller
 
 ## Establish the outcome
 
+If the outcome depends on a disputed business rule, finish each finding for its owner with the two things they can use. For example, “We’re checking whether the importer drops a blank field. When a customer deliberately leaves it blank, should the previous value survive?”
+
 In your working analysis, name who uses the behaviour, the starting condition, the result they need and anything explicitly outside the request. Distinguish the owner's facts and decisions from your interpretation, assumptions and preferences. If two plausible readings would lead to materially different behaviour or effects, get the missing decision before doing that part. Otherwise use the narrowest reading that fulfils the request and state the assumption.
 
 Keep the analysis tied to the repository or artifact version you inspected, its governing instructions and any outside system whose rules it must follow. A plan, issue, example or generated view can explain the intended behaviour. Where it differs from the current source, establish who can settle the difference before treating it as a direction to change the code.
@@ -53,6 +55,8 @@ Group the consequences by what changes, so a reviewer can understand why each af
 If you claim an area is unaffected, support that claim: there is no dependency path, an unchanged interface isolates it, compatibility handling keeps its behaviour, or a focused check demonstrates it. Pay particular attention to shared schemas, defaults, identity rules, ordering, serialization and fallbacks, even when the proposed edit is short.
 
 Check compatibility through behaviour. Which old inputs and stored artifacts remain readable? Can old and new versions work together? Who performs any required migration, and how does it recover from partial failure? Distinguish accidental behaviour from behaviour people rely on before deciding what to keep or change.
+
+**What happens when the changes meet?** A producer starts omitting empty fields. A consumer now treats an absent field as permission to use a default. Check each against the previous counterpart, then try the new pair with an explicitly empty value. Did an intentional choice disappear? Inspect the action the recipient takes, including during a mixed rollout.
 
 ## Choose the work and its checks
 

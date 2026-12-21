@@ -10,6 +10,8 @@ outputs = ["Implemented interface and corrections to affected consumers.", "Chec
 
 Read the current request, project constraints, accepted direction and selected references. Identify the user’s task and the surface to change. For a repair, reproduce the symptom and use the system method to find the source that produces it. Preserve the settled composition unless the requested change reaches it. If identity or source intent is unresolved, keep that dependent choice open while continuing the rest.
 
+Read each label in a real workspace, in an empty one and in the demonstration if the product provides one. Does “Sample order” still describe the record on screen? Keep sample labels with sample data and development notes out of ordinary views. Show uncertainty where the reader needs it to act.
+
 For a new surface, connect the subject and audience to a concrete treatment: hierarchy, type roles, material and light, emphasis, responsive composition, motion and interaction where applicable. Put those decisions in the existing plan or specification. Read further craft guidance for the decisions the task needs, then build the actual surface.
 
 Use the established components, tokens and implementation route. Keep construction that serves the selected reference, and add shared machinery for a demonstrated recurring need. Fix the owning source once, follow its consumers and remove overrides that the adopted fix replaces. Project values, vocabulary, tool bindings, credentials and approvals remain with the project.

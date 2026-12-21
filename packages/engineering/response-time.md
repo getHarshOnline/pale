@@ -8,6 +8,8 @@ Use this when a result's usefulness depends on response time, completion time or
 
 Break the critical path into queueing, startup, network, serialization, storage, computation, coordination and rendering. Measure the distribution, including slow requests, and find which part grows under contention. An average can hide a large delay for the users at the tail.
 
+For one request, trace when each component accepted, started and finished its work. A job waits nine minutes for a worker and runs for one. Doubling the worker’s speed saves only half a minute if the wait stays the same. Match clocks and account for overlap before adding times. Replay one segment at a time with comparable input to locate the delay.
+
 Reduce work while keeping correctness and freshness within their limits. Precomputation and caching reduce waiting but introduce invalidation risk. Batching reduces per-item cost while adding waiting time. Concurrency can shorten independent work while increasing total load or contention for shared resources.
 
 Before overload, define which work is admitted, how producers are slowed, timeouts, what is dropped first and which reduced result remains useful. Returning stale or incomplete data immediately is useful only if the task permits it; otherwise make unavailability explicit.

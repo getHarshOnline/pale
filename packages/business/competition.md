@@ -54,7 +54,7 @@ In the comparison, give each candidate's identity, proposed relationship, segmen
 
 The set is ready when each material way of meeting the need is represented, contested exclusions have reasons, and another candidate is unlikely to change the comparison. Then compare its evidence, as the sections below describe; scores, attribute claims and a winner need that comparable evidence before they can be added.
 
-Rapid entry, opaque buyer behavior, segment differences or missing switching evidence may leave several plausible sets. Return those alternatives and show whether the decision changes between them. Keep that uncertainty visible through the evidence comparison, even if that comparison expects one table.
+Who else might the buyer consider? Several sets can make sense when suppliers enter quickly, buyers in different groups have different choices or you cannot see what they considered or switched to. Return those alternatives and show whether the decision changes between them. Keep that uncertainty visible through the evidence comparison, even if that comparison expects one table.
 
 ## Worked example
 
@@ -104,7 +104,7 @@ A polished report compares twelve companies in a colour-coded matrix. It fills b
 
 Return the chosen set, definitions, individual claims and their evidence, comparable findings, contradictions, unresolved fields, information that may be stale, and a recommendation tied to what would change the decision. Name the smallest observation that would resolve each critical uncertainty.
 
-Finish when every critical hypothesis is supported, contradicted or explicitly unresolved, further collection is unlikely to change the action, and the recommendation makes sense without a decorative score. Keep dated competitor facts with the owner's reviewed dataset or replayable source, including a Pack where appropriate. The reusable Package holds the method. This analysis does not contact competitors, buy access, publish claims or change products or market records.
+Finish when every critical hypothesis is supported, contradicted or explicitly unresolved, further collection is unlikely to change the action, and the recommendation makes sense without a decorative score. Keep dated facts with the owner’s reviewed dataset or a source others can check again. If an issuer attests those facts in a Pack, use the exact release that covers this decision. This analysis does not contact competitors, buy access, publish claims or change products or market records.
 
 ## Before handing off
 

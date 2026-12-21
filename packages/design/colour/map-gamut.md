@@ -7,9 +7,11 @@ see_also = [{ scope = "local", resource_id = "system" }, { scope = "local", reso
 exposure = "internal"
 +++
 
-# Map a color to its destination gamut
+# Map a colour to its destination gamut
 
-Keep the color’s role when the output has less room for chroma. Compare authored coordinates with the token build and the rendered result.
+<a id="map-a-color-to-its-destination-gamut"></a>
+
+Keep the colour’s role when the output has less room for chroma. Compare authored coordinates with the token build and the rendered result.
 
 ## Gamut: sRGB, Display P3 and beyond
 

@@ -11,15 +11,29 @@ outputs = ["In the review: actionable findings tied to passages and consequences
 
 # Review an editorial draft
 
-Read the current artifact, original request and corrections, accepted sources and the reader's purpose. Reuse the existing brief and evidence. Check material claims, including whether an excerpt, teaser or destination makes sense alone. Settle separately which source this is, what the publisher chose, where the editor placed it and its intended route. Similar names or themes do not establish who owns the source.
+What should a reader understand or be able to do by the end? If you need to know [what someone will infer at a particular point](reveals.md), let a fresh reader reach it before showing them the corrections or the intended answer. To check the effect of a clue, compare fresh readings with and without it.
 
-Read as the audience would, without supplying missing explanation. Can the reader understand the claim, perform the task or use the reference at the required depth? Give concrete findings tied to passages, consequences and proposed corrections. Preserve useful examples, reasoning, voice and qualifications while removing process clutter. Shorter text alone cannot establish clarity.
+Read the draft with optional passages closed. Can you follow the argument, carry out the task or use the reference at the depth the reader needs? Then compare it with the original request, corrections and accepted sources.
 
-For a material question about source dependence or permitted use, choose `source-expression` or `source-rights` from `pale.research`. Their findings serve different purposes; ordinary copy review need not invoke both. Send unresolved permission or ownership questions to the responsible owner, and leave the claims that depend on them open, whether or not a specialist check was chosen beforehand. Return which candidate you reviewed, the relevant findings, the claims or rights still unverified and the decision still needed.
+## What made the example worth telling?
 
-Keep editorial review, local build checks and release approval distinct. When a claim depends on what is published now, ask the owning system for its action record, and look at the published result yourself.
+Suppose a writer says, “I went back to check the station clock. I’d photographed it twice, half an hour apart. In both pictures the minute hand pointed to the same crack in the glass.”
 
-Use [documentation guidance](documentation.md) for help, developer explanation or reference; [staged reader review](reveals.md) for reveal order, clues or first-read inference; and [reviewed-asset checks](reviewed-media.md) for archive installation or asset selection. Choose each for the question it answers.
+An editor keeps only the first sentence. Can you still tell what made the writer go back?
+
+The crack gave the writer a reference point. It gives the reader something to compare. Whether the clock had stopped is still open. The camera settings might belong in a note.
+
+If two statements seem to conflict, check what each is about. “I trust this clock to tell me when to leave” and “I wouldn’t use it to time a race” can both be true. Keep the scope of each. When a proposed edit changes the author’s position, show the current and proposed passages together, with enough context for the author to judge.
+
+Keep the writer’s voice, the reasoning and any qualification the reader needs to judge the claim. Cut process detail that serves no purpose. Open each optional passage. Does it answer a question the reader has by then? Read across the join and check later references with the passage closed.
+
+## Check the claims in their setting
+
+Use the existing brief and evidence to identify the source, what the publisher selected, where the editor placed it and where readers will find it. Similar names or themes leave ownership open. Check material claims, including those in excerpts, teasers and destinations read on their own. For a claim about what is live, compare the publisher’s action record with what readers receive.
+
+Use [documentation guidance](documentation.md) for help, developer explanations and reference, and [reviewed-asset checks](reviewed-media.md) for archive installation or asset selection. In `pale.research`, choose `source-expression` to examine dependence on a source and `source-rights` to assess permitted use when those questions arise.
+
+Identify the draft reviewed. Tie each finding to the passage, its consequence and a proposed correction. Say which claims and rights remain unverified. Refer unresolved permissions and ownership to the responsible owner and leave dependent claims open even if no specialist was selected. Say which decision is still needed. Keep editorial review, local build checks and release approval separate.
 
 ## Before handing off
 

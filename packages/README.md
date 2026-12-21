@@ -1,6 +1,12 @@
 # Pale Packages
 
-An agent often starts a session without the method its work needs. Pale Packages hold working methods that several projects can use. They work as a library: a workspace pins each Package to an exact release, and a release is identified by its content. A workspace selects the methods its people and agents need. Today people and agents open the pages directly. The problem in front is handing an agent the method for the duty it is doing, through the compiled profile its hooks and MCP server read. Start with the project that owns the work. Find its instructions, files, tools and criteria for a good result. Then open the family below that helps with the decision in front of you.
+A **Package** gives people and agents a method they can use across projects. Take a payment review. The method tells you how to check who can approve a payment. A **Pack** carries facts or policy attested by its issuer, such as the limits of that person’s authority. The payment application keeps the record of what happened.
+
+A workspace selects the methods for a duty and pins the exact releases of the Packages and Packs it uses. Each release identifies its exact contents. In the planned standard library a method could name a capability and find the product that supplies it in the selected mode, the matching manual and a way to proceed if the capability is absent.
+
+You can read the methods directly today. Delivering the right method to a working agent through its compiled profile, hooks and MCP server is the next step. Start with the project’s instructions, evidence, tools and criteria for success. Which decision do you need help with?
+
+## Choose by task
 
 | If you need to… | Start here |
 | --- | --- |
@@ -21,7 +27,24 @@ An agent often starts a session without the method its work needs. Pale Packages
 
 ## Use the pages directly
 
-Open the family index, then the entry for your task. Read what it needs you to read first. Follow a related page when it helps with a distinct part of the work. Use the guide for a library only when the project uses that library or you are deciding whether to add it. A Markdown page explains how to work. The project's own configuration and tools tell you what actually runs.
+**Did you arrive at a particular paragraph?** Keep your place. Find the page in its family’s `INDEX.md` by title or by its path within the family without `.md`. A link can take you straight past something you need to read first.
+
+```mermaid
+flowchart TD
+    A["A paragraph or a task"] --> B["Find the page in its family index"]
+    B --> C{"What are you here to do?"}
+    C -->|Understand delegation| D["Read the guide and its prerequisites"]
+    C -->|Hand over the work| E["Include what the next person needs"]
+    D --> F["Return to the question"]
+    E --> F
+    F -->|A new decision arises| B
+```
+
+Suppose you open [Split work and brief the people doing it](agent-work/delegate.md). Are you trying to understand the method or about to give somebody the work? In the second case the [entry for delegation](agent-work/INDEX.md#method-delegate) also asks you to read [what the next person needs to continue](engineering/handoff.md). Check the brief against what that person actually received.
+
+Look for **Read first** and any instruction for your use, such as **For the task, first read**. An entry may have only the second. Open each required guide with its own prerequisites, including the parent the index names. Read a shared guide once. If another route also lists it as optional, the requirement still stands. **Read as needed** offers another line of enquiry. If a finding changes the decision, follow that lead and bring the answer back to the passage you started from.
+
+Taking a role? Check its parent roles and the specialist guides for the stacks in use. A task can offer a specialist without calling one. A supporting guide marked internal can help you understand a method without being selectable on its own. If an old link leads to a page absent from the index, check the source and release that govern the work before relying on it.
 
 For example, when fixing a page transition, start with the project's design references and motion tokens. Use Design to decide what should move and how the transition should respond to a second input. Open the guide for the library already in the project if you need its API. Check the transition in the rendered interface. For a Gazette build, use Publication to decide which render and checks you need, then use Gazette to run them. The publisher decides whether the result can go live.
 
@@ -29,7 +52,7 @@ For repository work, use Engineering's verification method and the repository's 
 
 ## Use the declarations in Pale
 
-Each family has a `package.toml` with its resource IDs, source files and dependencies. A workspace chooses the resources it needs. The compiler reads their TOML relationships, includes required guidance and keeps related guidance available for later reading. The workspace supplies its own tool bindings. Project facts, design assets, credentials and operating state stay with their owners.
+The family’s `package.toml` and page headers supply the reading relationships for the index, the [catalogue preview](../docs/package-authoring.md#read-composition-as-part-of-the-contract) and the compiler. The workspace supplies tool bindings. The project’s configuration and tools tell you what actually runs. Project facts, design assets, credentials and operating state stay with their owners.
 
 To install repository guidance before resident activation, use the [repository-guidance example](../docs/examples/guidance-workspace/README.md). To change a family, start with [Package authoring](../docs/package-authoring.md). Edit the source and its declarations together, then regenerate the index. See [source bundles](../docs/package-source-bundles.md) for copying a family and its licences to another checkout.
 

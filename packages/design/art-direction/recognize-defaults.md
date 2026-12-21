@@ -7,9 +7,13 @@ uses = [{ scope = "local", resource_id = "art-direction" }]
 
 # Recognize unconsidered design choices
 
-Use this catalogue when a plan or rendered design feels generic, timid, excessive or unlike the chosen direction. A familiar technique is a lead to investigate. Establish what it does for this subject, reader and reference role before calling it a failure. A count of tells cannot decide the quality of a design.
+Start with the two ways a careful design can become timid. Did a request to improve something make it disappear? Did the designer specify a quality that never reached the page? Compare the brief, the earlier treatment and the current render. If the room’s light was meant to tell us someone had arrived, polishing an unlit doorway leaves the action invisible. When torn, the designer should try a committed treatment within the brief’s limits and view it at the intended size. The critic names the decision the work still needs.
+
+One familiar choice rarely settles the question. Three unearned choices pointing the same way signal a missing decision. Name it and explain what the reader loses. A narrow column, quiet type and a wide margin may give a letter exactly the intimacy it needs. On a comparison page they may force the reader to remember the first option while searching for the second. A false state or a missing required control is a finding on its own.
 
 Name the page this kind of subject usually gets and its predictable opposite. If the proposal is one of those without a reason from the brief, changing the palette will not resolve it. Compare the opening, order of information, main object and interaction. Shared controls and useful templates can serve different subjects well; approved reconstruction can deliberately resemble its source.
+
+Check whether a note about how the page was designed has simply become a note about how its material was supplied. “Demonstration fixture” in place of “Design specimen” still leaves the reader wondering what the screen shows. “Sample order” may be essential when someone could mistake the example for a real purchase. Leave production notes and source classifications in the review or metadata unless the reader needs them.
 
 ## Give the finding a direction
 

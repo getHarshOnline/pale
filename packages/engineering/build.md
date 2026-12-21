@@ -1,5 +1,5 @@
 +++
-description = "Find the cause of a failed build, review the explanation and correct it within the agreed work."
+description = "Check which working copy produced a build before reusing it, or find and correct a build failure within the agreed work."
 uses = [{ scope = "local", resource_id = "change" }]
 
 [guide]
@@ -18,6 +18,8 @@ outputs = ["In the reply: the cause and supporting diagnostic, the correction or
 Identify the failing command, what it was meant to build, the checkout and revision, toolchain, target and permitted changes. Keep the first diagnostic with its source location and exit status in the existing failure report or working analysis. Group later diagnostics behind the earliest cause that explains them. Follow errors in generated code back to the generator or declared input, and use the language guidance supported by the actual build.
 
 For an intermittent failure, obtain a comparable reproduction or say that it remains intermittent. Compare the suspected cause with the dependency path and contrary evidence. When using the build reviewer, pass those sources and ask which observation would disprove the explanation and which part belongs to another owner.
+
+Before reusing an artifact, establish which checkout produced it. Match the build record to the revision, local edits, generated inputs, tool versions and options in force when it ran. Two workspaces at the same commit may contain different sources. If the record leaves a material input unknown, qualify a fresh build before relying on the result.
 
 ## Review the explanation independently
 

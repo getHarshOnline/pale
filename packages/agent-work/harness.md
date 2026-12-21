@@ -22,9 +22,11 @@ When a policy helper decides whether an action may proceed, define its answer se
 
 ## Choose guidance for the decision
 
-Use the intended result and project instructions to choose the primary skill. Its description should say what decision it helps with, when it applies and which nearby task belongs elsewhere. Honour an explicitly requested skill within the governing constraints. Add another only when it helps with a distinct decision reached during the work. If none fits, follow the project's established route.
+Choose the primary skill from the requested result and project instructions. Describe it in words a worker might use at the decision, including a nearby task that belongs elsewhere. Honour an explicit selection within its governing constraints. Add a skill when the work reaches a distinct decision it can help with. When nothing fits, use the project’s established route.
 
-Read the skill's entry, requirements and expected result. Follow the sources that own unresolved decisions or changed dependencies; open optional examples, templates and tools when needed. A link helps reach the subject's owner. Keep project constraints and facts with that owner, and specialised procedure with the skill.
+Read the entry, requirements and expected result for the work being done. Performing a task can require reading that someone consulting the same page as a guide can skip. Follow the required reading for that use and the sources that own unresolved decisions or changed dependencies. Open optional examples, templates and tools when they answer a further question. Keep facts and local constraints with their owner.
+
+Can a worker find the method from the task alone? Try the ordinary entrance and a direct link halfway down the page. Check the selection, the passages that arrived and the decision the worker made. If the passages arrived and the decision still went wrong, inspect how the method explains the distinction.
 
 Match planning, intermediate artifacts and checking to the change and its consequences. Reuse existing mechanisms and carry out authorised work when the scope is clear. Report the result, relevant check and anything the available evidence leaves open.
 

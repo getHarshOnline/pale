@@ -1,5 +1,6 @@
 +++
 description = "Write a self-contained instruction with the outcome, sources, permissions and a clear finish; return the improved draft."
+see_also = [{ scope = "local", resource_id = "diagnose" }]
 
 [guide]
 
@@ -21,11 +22,13 @@ Separate the desired result from the draft's chosen wording. Keep deliberate amb
 
 Say what to do in the words someone would use to ask for it. Lead with one clear objective and include the context that changes the work. Carry the user's original request, material corrections, settled decisions and existing approvals together. Distinguish them from earlier proposals, observed results and unanswered claims. Name the instructions still in force and those superseded. Link the evidence that supports a result; an earlier assistant's summary helps locate it but does not replace it.
 
-Write a rule with the limit that keeps it useful: preserve features, cases and examples while simplifying their expression; run the check that answers the question and stop when it does. A step that says to record, keep or verify something names where the result belongs and when the step is finished. Usually that is the changed page or code, a maintained test, or a sentence in the reply. Cut a step whose result has no purpose or destination. Run the useful check and give its result in a sentence; include output when a failure needs explanation. Records the system exists to keep belong to the product. Create a separate account of the agent’s work only when the task or a later consumer needs it.
+Simplify the wording without losing features, cases or examples that change what the worker would do. Say which question a check answers, when to stop and where its result belongs. Often the changed page, code, a maintained test or a sentence in the reply will do. Keep the records the product needs. Ask for a separate report only when the task or a later reader needs one. Include raw output when it explains a failure.
 
-Name a reusable method, role or tool by the job it performs and point to its instructions instead of copying them. State what the worker may change and what they must leave alone. Continue through work already authorised; ask only for a material choice or permission that is still missing, and keep independent work moving while it waits. Never turn an earlier approval into a fresh stop point or imply that an unresolved approval has arrived.
+Name a reusable method, role or tool by the job it does. Link it where the worker needs to decide. “See retries” leaves the hard part to the reader. Try “The request timed out. Before sending it again, [check whether the first request took effect](diagnose.md#match-recovery-to-what-is-known).” Keep the local target and permission with the task.
 
-Keep the opening rules usable at a glance. A new rule sharpens or replaces one already there; put the fuller explanation below it.
+Say what may change and what must stay intact. Continue through authorised work. Ask only for a material choice or permission still missing, keeping independent work moving. Keep the opening rules short. Strengthen an existing rule where it applies and put its fuller explanation below.
+
+Would a reader still recognise a dangerous action if the link never opened? Keep the immediate precaution beside the action.
 
 ## Finish with a usable handoff
 

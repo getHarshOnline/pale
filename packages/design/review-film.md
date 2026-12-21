@@ -9,7 +9,7 @@ outputs = ["Story and timing judgment, planned runtime and its source, encode me
 
 # Review the story and timing of one film
 
-Use this to review one film cut, from its plan to the delivered encode. The critic judges the story, pacing and sound, and the verifier measures the exact encode against its delivery brief.
+Are you reviewing a plan or a finished cut? In either case, can the audience follow what happened and why it matters at the intended pace? The independent critic judges story, pacing and sound. The verifier checks the exact delivered file against the brief. A viewer can understand the action despite a damaged frame. A perfectly encoded cut can leave them lost. Obtain both judgments before reporting both claims.
 
 ## Identify this cut and what sets its length
 
@@ -17,9 +17,11 @@ Identify the audience, purpose, planned cut, selected placement, applicable deli
 
 ## Review the connected plan before authoring
 
-Give the independent critic an animatic or sequence at intended pacing. For the first read, cover explanatory copy while preserving interface cues and any text the scene itself asks the viewer to inspect. Ask what action, result and relevance the viewer can retell without a verbal bridge. Record what was observed, inferred or supplied by labels. Count the reading tasks within screenshots and allow time for the visible consequence to register. Keep the planned master duration and actual constraint with the exact plan in its existing review. Changed inputs reopen the affected verdict.
+Give the independent critic an animatic or sequence at intended pacing. Before discussing the intended story or showing a finished cut, cover explanatory copy while preserving interface cues and any text the scene itself asks the viewer to inspect. Ask what action, result and relevance the viewer can retell without a verbal bridge. Record what was observed, inferred or supplied by labels. Count the reading tasks within screenshots and allow time for the visible consequence to register. Keep the planned master duration and actual constraint with the exact plan in its existing review. Changed inputs reopen the affected verdict.
 
 ## Verify the exact encode and its intended presentation
+
+Watch the full delivery and look closely at the difficult joins, moving masks, letterforms and final hold. If a word vanishes as the picture changes, check the decoded frames and the source composition. A change in timing can reopen the critic’s judgment even when the missing letters have been restored.
 
 Send the verifier the qualified plan, source revision, exact encode and native render receipt. Compare measured video duration and any audio or container tail with the planned master and its declared tolerance. Explain frame rounding, meaningful gaps and changed holds. Verify playback and transitions across the exact encode and inspect relevant captions and controls in the intended player. Keep an alternate cut, a passing render and a passing technical playback separate from the critic's judgment on pacing and sound. Keep unobserved presentation and delivery checks open.
 
