@@ -28,6 +28,11 @@ class VaultTests(unittest.TestCase):
         self.policy = vault.Policy((self.documents, self.repositories), (self.documents,),
                                    (self.documents, self.repositories))
 
+    def scan_report(self, *, suggest_moves=True):
+        readers = []
+        findings = vault.check(self.policy, readers=readers, suggest_moves=suggest_moves)
+        return vault.check_report(self.policy, findings, readers, suggest_moves=suggest_moves)
+
     def write(self, path, text):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
@@ -563,7 +568,7 @@ class VaultTests(unittest.TestCase):
     def test_occurrences_are_not_messages_or_line_numbers(self):
         page = self.write(self.documents / "README.md", "[a](bad.md) [b](bad.md)\n[c](other.md)\n")
         def scan():
-            return vault.check_report(self.policy, vault.check(self.policy, suggest_moves=False))
+            return self.scan_report(suggest_moves=False)
         first = scan()
         self.assertEqual(len(first["findings"]), 3)
         self.assertEqual([f["column"] for f in first["findings"][:2]], [5, 17])
@@ -582,6 +587,111 @@ class VaultTests(unittest.TestCase):
         self.assertTrue(incomplete["unverified"])
         self.policy.roots = (self.repositories,)
         self.assertFalse(vault.compare(first, scan())["same_scope"])
+
+    def test_shortcut_does_not_resolve_a_lost_source_or_hide_a_private_link(self):
+        folder = self.documents / "work"
+        self.policy.working_areas = (folder,)
+        source = self.write(folder / "copy" / "source.md", "[lost](missing.md)")
+        self.write(self.documents / "README.md", "[live](work/copy/source.md)")
+        self.write(folder / "notes.md", "[see](copy/source.md#title)")
+        before = self.scan_report(suggest_moves=False)
+        moved = self.root / "out"
+        source.parent.rename(moved)
+        source.parent.symlink_to(moved, target_is_directory=True)
+        after = self.scan_report(suggest_moves=False)
+        links = {(f["role"], f["review"]) for f in after["findings"] if f["code"] == "linked-target"}
+        self.assertEqual(links, {("private", False), ("working", True)})
+        comparison = vault.compare(before, after)
+        self.assertEqual(comparison["coverage_lost"], [str(source)])
+        self.assertFalse(comparison["resolved"])
+        self.assertFalse(comparison["comparable"])
+        self.assertFalse(self.policy.can_write(source))
+
+    def test_unreferenced_file_replaced_with_link_is_not_a_fix(self):
+        page = self.write(self.repositories / "source.md", "[x](gone.md)")
+        first = self.scan_report()
+        saved = page.rename(self.root / "retained.md")
+        page.symlink_to(saved)
+        delta = vault.compare(first, self.scan_report())
+        self.assertFalse(delta["resolved"])
+        self.assertEqual(delta["unverified"][0]["before"]["code"], "missing-target")
+
+    def test_both_reasons_for_one_heading_and_incomplete_comparisons(self):
+        page = self.write(self.repositories / "read.md",
+                          "[Who took part](a.md#study)\n[Why this group](a.md#study)\n")
+        self.write(self.repositories / "a.md", "# Study")
+        before = self.scan_report()
+        page.write_text("[Who took part](a.md#study)\n")
+        after = self.scan_report()
+        delta = vault.compare(before, after)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            vault.summarize(dict(after, comparison=delta))
+        self.assertIn("before 2:", out.getvalue())
+        self.assertIn("Why this group", out.getvalue())
+        self.assertIn("after 1:", out.getvalue())
+        for change in (dict(rule_version="old"), dict(readers=[]), dict(readers_complete=False),
+                       dict(coverage=[]), dict(integrity=None)):
+            self.assertFalse(vault.compare(dict(before, **change), after)["comparable"])
+
+    def test_summary_prioritises_new_faults_and_groups_unchanged_passages(self):
+        page = self.write(self.repositories / "study.md", "# Study\nOne")
+        for name in ("a", "b"):
+            self.write(self.repositories / (name + ".md"), "[same reader](study.md)")
+        before = self.scan_report()
+        page.write_text("# Study\nTwo\n[bad](lost.md)")
+        after = self.scan_report()
+        after["comparison"] = vault.compare(before, after)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            vault.summarize(after)
+        self.assertLess(out.getvalue().index("missing-target"), out.getvalue().index("2 references"))
+        self.assertNotIn("same reader", out.getvalue())
+        self.assertEqual(len(after["comparison"]["reread"]), 2)
+
+    def test_tag_preview_keeps_unselected_pages_and_specific_reasons(self):
+        policy, _, _ = self.tag_policy()
+        a = self.write(self.documents / "owner/Docs/one.md", "---\ntags: [wrong]\n---\n")
+        b = self.write(self.documents / "owner/Docs/two.md",
+                       "---\ntags: [other, design, engineering, unknown]\n---\n")
+        findings = vault.plan_tags(policy, {a: "owner"}).findings
+        self.assertIn((str(b), '["other", "owner"]'),
+                      {(f.path, f.target) for f in findings if f.code == "subject-tag"})
+        self.assertEqual({json.loads(f.target)[0] for f in vault.check(policy)
+                          if f.code == "topic-tags" and f.path == str(b)}, {"limit", "unknown"})
+
+    def test_only_used_definitions_introduce_pages(self):
+        source = self.write(self.documents / "README.md", "[here]: Doc.md\n")
+        target = self.write(self.documents / "Doc.md", "[back](README.md)")
+        self.assertIn("unreachable", self.codes())
+        self.assertEqual(len(vault.incoming_links(self.policy, target)[0]), 1)
+        for use in ("[Label][Here]", "[Here][]", "[Here]"):
+            source.write_text(use + "\n\n[here]: Doc.md\n[here]: unused.md\n")
+            self.assertNotIn("unreachable", self.codes())
+            reader = next(row for row in self.scan_report()["readers"] if row["path"] == str(source))
+            self.assertEqual(reader["passage"], use)
+        source.write_text("\x60[here]\x60\n\n[here]: Doc.md\n")
+        self.assertIn("unreachable", self.codes())
+
+    def test_publication_selector_and_anchor_forms(self):
+        root = self.documents / "site"
+        self.policy.site_roots = (root,)
+        self.write(self.documents / "README.md", "Private")
+        self.write(root / "a.MARKDOWN", '+++\n[content]\nid="content:a"\n+++\n'
+                   '# Example {#other}\n# Title {#"café" .wide}\n[private](../README.md)\n')
+        self.write(root / "b.Landing.YaML", 'content:\n  id: content:b\n\n# Editorial state\n  lifecycle: "draft"\n'
+                   'sections:\n  - body: |\n      [private](../README.md)\n')
+        self.write(root / "check.ipynb", "{}")
+        self.write(root / "guide.md", "[a](id:content:missing) [b](site:example.test/guide/)\n"
+                   "[[id:content:%61#caf%C3%A9|accent]] [[id:content:a#other|ok]]\n"
+                   "[[id:content:a#example|wrong]] [[id:content:%2561|double]] [[id:content:b|draft]]\n")
+        findings = vault.check(self.policy, suggest_moves=False)
+        self.assertEqual(sum(f.code == "public-local-link" for f in findings), 2)
+        self.assertEqual(sum(f.code == "publication-reference" for f in findings), 2)
+        self.assertEqual([f.target for f in findings if f.code == "publication-id"], ["id:content:%2561"])
+        self.assertEqual([f.target for f in findings if f.code == "publication-heading"], ["id:content:a#example"])
+        self.assertTrue(any(f.code == "publication-state" for f in findings))
+        self.assertTrue(any(f.code == "publication-notebook" and f.review for f in findings))
 
     def test_heading_change_in_an_untouched_reader(self):
         self.write(self.documents / "README.md", "[why](target.md#why)\n")
@@ -618,7 +728,7 @@ class VaultTests(unittest.TestCase):
         self.write(self.documents / "README.md", "[review](batch/past.md)\n")
         results = vault.check(self.policy, suggest_moves=False)
         self.assertEqual({(r.code, r.review) for r in results},
-                         {("recovery", True), ("missing-target", True)})
+                         {("recovery", True), ("missing-target", False)})
         other = self.write(root / "later.md", page.read_text())
         self.assertTrue(any(not r.review and r.path == str(other) for r in vault.check(self.policy, suggest_moves=False)))
         page.write_text("[new](../README.md)\n[lost](new.md)")
@@ -712,9 +822,9 @@ class VaultTests(unittest.TestCase):
     def test_unreadable_properties_do_not_resolve_an_alias(self):
         page = self.write(self.documents / "README.md", "---\naliases: [Shared]\n---\n")
         self.write(self.documents / "Shared.md", "Shared")
-        first = vault.check_report(self.policy, vault.check(self.policy))
+        first = self.scan_report()
         page.write_text("---\naliases: broken\n---\n")
-        last = vault.check_report(self.policy, vault.check(self.policy))
+        last = self.scan_report()
         delta = vault.compare(first, last)
         self.assertFalse(delta["comparable"])
         self.assertFalse(delta["resolved"])
@@ -741,9 +851,9 @@ class VaultTests(unittest.TestCase):
 
     def test_reference_labels_keep_their_positions(self):
         page = self.write(self.documents / "README.md", "[one][a] [two][b]")
-        first = vault.check_report(self.policy, vault.check(self.policy))
+        first = self.scan_report()
         page.write_text("[one][a] [two][c]")
-        delta = vault.compare(first, vault.check_report(self.policy, vault.check(self.policy)))
+        delta = vault.compare(first, self.scan_report())
         self.assertEqual(delta["introduced"][0]["after"]["column"], 10)
         self.assertEqual(delta["introduced"][0]["after"]["target"], "c")
         self.assertEqual(delta["resolved"][0]["before"]["target"], "b")
@@ -818,9 +928,9 @@ class VaultTests(unittest.TestCase):
     def test_alias_collision_is_a_pair_and_the_other_end_can_change(self):
         self.write(self.documents / "README.md", "---\naliases: [First, Next]\n---\n")
         other = self.write(self.documents / "First.md", "One")
-        before = vault.check_report(self.policy, vault.check(self.policy))
+        before = self.scan_report()
         other.rename(self.documents / "Next.md")
-        result = vault.compare(before, vault.check_report(self.policy, vault.check(self.policy)))
+        result = vault.compare(before, self.scan_report())
         self.assertEqual(sum(x["after"]["code"] == "shared-alias" for x in result["introduced"]), 1)
         self.assertEqual(sum(x["before"]["code"] == "shared-alias" for x in result["resolved"]), 1)
 

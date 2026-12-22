@@ -17,6 +17,7 @@ REFERENCE = re.compile(r'(?<!\\)\[\[([^\]\n]*)\]\]')
 
 
 LANDING = (".landing.yaml", ".landing.yml")
+MARKDOWN = (".md", ".markdown")
 
 
 def landing_sections(text):
@@ -63,7 +64,7 @@ def landing_offsets(text):
 
 
 def visible_body(path, text, body, mask_code):
-    if not path.name.endswith(LANDING):
+    if not path.name.lower().endswith(LANDING):
         return mask_code(body(text))
     visible = list(re.sub(r"[^\r\n]", " ", text))
     for block, _, positions in landing_offsets(text):
@@ -114,16 +115,19 @@ def publication_checks(policy, pages, body, mask_code, heading_ids):
     for path, text in pages.items():
         if policy.role(path) != "site":
             continue
-        if path.name.endswith(LANDING):
+        if path.name.lower().endswith(LANDING):
             # Read only direct scalar fields of the content block. The publisher
             # checks the complete landing structure and expands its navigation.
-            block = re.search(r"^content:[ \t]*\r?\n((?:[ \t][^\n]*(?:\n|$))+)", text, re.M)
+            block = re.search(r"^content:[ \t]*\r?\n((?:(?:[ \t#][^\n]*)?\r?\n|[ \t#][^\n]+$)+)", text, re.M)
             found = re.findall(r"^  id: +([a-z][\w:-]*)\s*$", block[1], re.M) if block else []
             if len(found) != 1:
                 issue(path, text, 0, "publication-header", "", "Check the landing identity in the site compiler.")
             else:
-                state = re.search(r"^  lifecycle: +(\w+)", block[1], re.M)
-                ids[found[0]].append((path, state[1] if state else None))
+                states = re.findall(r"^  lifecycle: *(.*)$", block[1], re.M)
+                state = states[0].strip().strip("\"'") if states else None
+                if len(states) > 1 or (state is not None and not re.fullmatch(r"[\w-]+", state)):
+                    issue(path, text, 0, "publication-header", "", "Check the landing lifecycle with the publisher.")
+                ids[found[0]].append((path, state))
         elif text.startswith("+++"):
             header = re.match(r"\A\+\+\+[ \t]*\r?\n([\s\S]*?)^\+\+\+[ \t]*\r?$", text, re.M)
             try:
@@ -166,7 +170,7 @@ def publication_checks(policy, pages, body, mask_code, heading_ids):
     for path, text, offset, address in refs:
         if address.startswith("id:"):
             key, _, fragment = address[3:].partition("#")
-            targets = ids.get(key, [])
+            targets = ids.get(unquote(key), [])
             if len(targets) != 1:
                 issue(path, text, offset, "publication-id", address, "Expected one source for this identity.")
                 continue
@@ -178,15 +182,11 @@ def publication_checks(policy, pages, body, mask_code, heading_ids):
             if fragment:
                 if target not in anchors:
                     def site_anchors(text):
-                        headings = heading_ids(text)
-                        # Routed headings can separate words divided by punctuation.
-                        headings.update(re.sub(r"[^\w]+", "-", h.casefold()).strip("-")
-                                        for h in re.findall(r"^#{1,6}\s+(.+)$", mask_code(body(text)), re.M))
-                        return headings
+                        return heading_ids(text, site=True)
                     source = pages[target]
-                    anchors[target] = site_anchors(landing_markdown(source) if target.name.endswith(LANDING) else source)
+                    anchors[target] = site_anchors(landing_markdown(source) if target.name.lower().endswith(LANDING) else source)
                     notes = target.with_name("notes.md")
-                    if target.name == "index.md" and notes in pages and policy.role(notes) == "site":
+                    if target.stem.lower() == "index" and notes in pages and policy.role(notes) == "site":
                         anchors[target].update("gazette-notes-" + slug for slug in site_anchors(pages[notes]))
                 if unquote(fragment) not in anchors[target]:
                     issue(path, text, offset, "publication-heading", address,

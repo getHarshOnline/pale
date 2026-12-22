@@ -36,9 +36,10 @@ import unicodedata
 from urllib.parse import quote, unquote, urlsplit
 
 from build_sizes import BuildSize, measure
-from vault_publication import (LANDING, landing_markdown, landing_offsets, machine_paths,
+from vault_publication import (LANDING, MARKDOWN, landing_markdown, landing_offsets, machine_paths,
                                publication_checks, routed)
-from vault_report import Finding, compare, report as check_report, summarize, record_readers
+from vault_report import Finding, compare, report as check_report, summarize, record_readers, target_key
+from vault_policy import load_policy, review_material
 
 
 SKIP = frozenset({".git", "node_modules", "target", "build", "dist", ".venv",
@@ -55,7 +56,14 @@ def absolute(path: Path | str) -> Path:
 
 
 def has_symlink(path: Path) -> bool:
-    return any(part.is_symlink() for part in (path, *path.parents))
+    for part in (*reversed(path.parents), path):
+        try:
+            mode = part.lstat().st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        if stat.S_ISLNK(mode):
+            return True
+    return False
 
 
 def within(path: Path, root: Path) -> bool:
@@ -99,6 +107,10 @@ class Policy:
     evidence: dict[Path, str] = field(default_factory=dict)
     problems: tuple[str, ...] = field(default=(), init=False)
     templates: tuple[Path, ...] = ()
+    coverage: set[str] = field(default_factory=set, init=False)
+    review_scope: dict = field(default_factory=dict, init=False)
+    materials: dict = field(default_factory=dict, init=False)
+    safeguards: dict = field(default_factory=dict, init=False)
 
     def __post_init__(self):
         for name in ("roots", "vaults", "writable", "protected", "working_areas",
@@ -111,13 +123,13 @@ class Policy:
         self.nodes = {absolute(p): tag for p, tag in self.nodes.items()}
         self.task_ends = {absolute(p): end for p, end in self.task_ends.items()}
         self.source_homes = {key: absolute(p) for key, p in self.source_homes.items()}
-        if not self.roots or any(not p.is_dir() or has_symlink(p) for p in self.roots):
+        if not self.roots or any(has_symlink(p) or not p.is_dir() for p in self.roots):
             raise ValueError("Supply existing search directories with --root.")
         if any(not any(within(p, r) for r in self.roots)
                for p in (*self.vaults, *self.writable, *self.nodes, *self.public_roots, *self.site_roots, *self.evidence, *self.templates)):
             raise ValueError("Vault, writable, node and publication roots must be inside search roots.")
         for root in (*self.public_roots, *self.site_roots, *self.vaults):
-            if not root.is_dir() or has_symlink(root):
+            if has_symlink(root) or not root.is_dir():
                 raise ValueError(f"Unreadable or linked scope: {root}")
         if any(root in vault.parents for root in self.public_roots + self.site_roots for vault in self.vaults):
             raise ValueError("A private vault cannot be nested inside a publication root.")
@@ -170,11 +182,21 @@ class Policy:
         return self.original(path) or any(within(path, root) for root in self.protected)
 
     def living(self, path: Path) -> bool:
-        return self.role(path) == "private"
+        return self.role(path) == "private" and (path not in self.materials or self.materials[path].kind != "snapshot")
+
+    def retained(self, path: Path) -> bool:
+        return path in self.materials or path in self.safeguards or path in self.evidence or self.sealed(path)
+
+    def checked_scope(self):
+        for name, digest in self.review_scope.items():
+            if sha256(read_text(Path(name)).encode()).hexdigest() != digest:
+                raise ValueError(f"Review policy changed: {name}")
+        return self.review_scope.copy()
 
     def can_write(self, path: Path) -> bool:
         return (any(within(path, root) for root in self.writable)
-                and not self.sealed(path) and path not in self.evidence and path not in self.templates
+                and not self.retained(path) and path not in self.templates
+                and str(path) not in self.review_scope and path.suffix.lower() != ".markdown"
                 and not self.working(path) and not self.publication_root(path)
                 and not has_symlink(path))
 
@@ -186,6 +208,7 @@ class Link:
     target: str
     line: int
     kind: str = "markdown"
+    definition: str = ""
 
 
 @dataclass(frozen=True, order=True)
@@ -214,10 +237,11 @@ class Plan:
     move: tuple[Path, Path] | None = None
     snapshot: dict[Path, str] = field(default_factory=dict)
     destinations: dict[Path, tuple[int, ...]] = field(default_factory=dict)
+    scope: dict[str, str] = field(default_factory=dict)
 
 
 def read_text(path: Path) -> str:
-    if path.is_symlink() or not stat.S_ISREG(path.stat().st_mode):
+    if has_symlink(path) or not stat.S_ISREG(path.stat().st_mode):
         raise ValueError("Expected a regular text file")
     if path.stat().st_size > MAX_TEXT:
         raise ValueError(f"Text exceeds the {MAX_TEXT}-byte reading limit")
@@ -287,26 +311,29 @@ def destination(text: str, start: int) -> tuple[int, int] | None:
 
 def markdown_links(text: str) -> list[Link]:
     masked = mask_code(text)
-    spans = {}
-    for match in re.finditer(r"(?<!\\)\]\(|^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*", masked, re.M):
+    spans, labels = {}, {}
+    for match in re.finditer(r"(?<!\\)\]\(|^ {0,3}\[(?!\^)([^\]\n]+)\]:[ \t]*", masked, re.M):
         span = destination(masked, match.end())
         if span:
             tail = span[1] + (masked[span[0] - 1:span[0]] == "<")
             if match[0] == "](" and not re.match(r'''\s*(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\))?\s*\)''', masked[tail:]):
                 continue
             spans[span] = "markdown"
+            if match[1]:
+                labels[span] = reference_key(match[1])
     for match in re.finditer(r"<(?:https?://|codex:|obsidian:|file:)[^<>\s]+>", masked, re.I):
         spans[(match.start() + 1, match.end() - 1)] = "autolink"
     for match in re.finditer(r"\b(?:href|src)\s*=\s*([\"'])(.*?)\1", masked, re.I):
         spans[match.span(2)] = "html"
-    return [Link(start, end, text[start:end], text.count("\n", 0, start) + 1, kind)
+    return [Link(start, end, text[start:end], text.count("\n", 0, start) + 1, kind,
+                 labels.get((start, end), ""))
             for (start, end), kind in sorted(spans.items())]
 
 
 def source_links(path, text):
     if path.name == "Cargo.toml":
         return cargo_links(text)
-    if not path.name.endswith(LANDING):
+    if not path.name.lower().endswith(LANDING):
         return markdown_links(text)
     links = []
     for block, first_line, positions in landing_offsets(text):
@@ -317,12 +344,33 @@ def source_links(path, text):
     return links
 
 
+def reference_key(label):
+    return " ".join(label.casefold().split())
+
+
+def reader_links(text, parsed):
+    """Readers follow uses of a reference. Maintenance edits its definition once."""
+    definitions = {}
+    for link in parsed:
+        if link.definition:
+            definitions.setdefault(link.definition, link.target)
+    if not definitions:
+        return parsed
+    result = [link for link in parsed if not link.definition]
+    masked = mask_code(body(text))
+    for match in re.finditer(r"(?<![\\\[])\[([^]\n]+)\](?:\[([^]\n]*)\]|(?![:(\[]))", masked):
+        key = reference_key(match[2] or match[1])
+        if key in definitions:
+            result.append(Link(match.start(), match.end(), definitions[key],
+                               text.count("\n", 0, match.start()) + 1, "reference"))
+    return sorted(result, key=lambda ref: ref.start)
+
+
 def missing_references(text: str):
     masked = mask_code(text)
-    key = lambda label: " ".join(label.casefold().split())
-    definitions = {key(m[1]) for m in re.finditer(r"^ {0,3}\[([^]\n]+)\]:", masked, re.M)}
+    definitions = {reference_key(m[1]) for m in re.finditer(r"^ {0,3}\[([^]\n]+)\]:", masked, re.M)}
     for match in re.finditer(r"(?<![\\\[])\[([^]\n]+)\]\[([^]\n]*)\]", masked):
-        label = key(match[2] or match[1])
+        label = reference_key(match[2] or match[1])
         if label not in definitions:
             yield text.count("\n", 0, match.start()) + 1, match.start() - text.rfind("\n", 0, match.start()), label
 
@@ -361,25 +409,45 @@ def local_target(source: Path, link: Link) -> tuple[Path, str] | None:
 
 
 def inventory(policy: Policy) -> tuple[list[Path], list[Path], list[Finding]]:
-    files, repos, findings, seen_evidence = set(), set(), [], set()
+    files, repos, findings = set(), set(), []
     def error(exc):
         findings.append(Finding(str(exc.filename), 1, "read-error", str(exc)))
     unseen = set(policy.public_roots + policy.site_roots + policy.vaults)
-    for root in policy.roots:
-        for directory, dirs, names in os.walk(root, followlinks=False, onerror=error):
-            path = Path(directory)
+    pending = list(policy.roots)
+    visited = set()
+    while pending:
+        path = pending.pop()
+        if path in visited:
+            continue
+        visited.add(path)
+        try:
+            if has_symlink(path):
+                findings.append(Finding(str(path), 1, "scope-error", "Linked root or changed directory."))
+                continue
             unseen.discard(path)
-            if ".git" in dirs or ".git" in names:
-                repos.add(path)
-            if path.name == "Evidence" and "Records" in path.parts and path not in seen_evidence:
-                seen_evidence.add(path)
+            if path.name == "Evidence" and "Records" in path.parts:
                 findings.append(Finding(str(path), 1, "parked-evidence", "Review this Records/Evidence folder with its owner."))
-            dirs[:] = sorted(d for d in dirs if d not in SKIP and not (path / d).is_symlink())
-            for name in names:
-                candidate = path / name
-                if not candidate.is_symlink() and (candidate.suffix.lower() == ".md" or name == "Cargo.toml"
-                                                   or (name.endswith(LANDING) and policy.role(candidate) == "site")):
-                    files.add(candidate)
+            with os.scandir(path) as entries:
+                for entry in entries:
+                    name, candidate = entry.name, path / entry.name
+                    if entry.is_symlink():
+                        findings.append(Finding(str(candidate), 1, "skipped-link",
+                                                "Linked entry is outside the scan.", review=True))
+                    elif name == ".git":
+                        repos.add(path)
+                    elif entry.is_dir(follow_symlinks=False):
+                        if name not in SKIP:
+                            pending.append(candidate)
+                    elif candidate.suffix.lower() in MARKDOWN or name == "Cargo.toml":
+                        files.add(candidate)
+                    elif (name.lower().endswith(LANDING) or candidate.suffix.lower() == ".ipynb") and policy.role(candidate) == "site":
+                        if name.lower().endswith(LANDING):
+                            files.add(candidate)
+                        elif candidate.suffix.lower() == ".ipynb":
+                            findings.append(Finding(str(candidate), 1, "publication-notebook",
+                                                    "Check notebook content with the publisher.", review=True))
+        except OSError as exc:
+            error(exc)
     for path in unseen:
         findings.append(Finding(str(path), 1, "scope-error", "The inventory did not enter this declared root."))
     return sorted(files), sorted(repos), findings
@@ -428,12 +496,11 @@ class Moves:
             if old in paths:
                 # Retain branches/reused names as ambiguity rather than choosing one.
                 paths.add(new)
-        found = {p for p in paths if p != missing and p.is_file()
-                 and not any(parent.is_symlink() for parent in (p, *p.parents))}
+        found = {p for p in paths if p != missing and not has_symlink(p) and p.is_file()}
         if not found:
             relative = missing.relative_to(repo).as_posix()
             # Content comparisons are only for ordinary documentation/manifests.
-            if missing.suffix.lower() == ".md" or missing.name == "Cargo.toml":
+            if missing.suffix.lower() in MARKDOWN or missing.name == "Cargo.toml":
                 revisions = ["HEAD"]
                 revisions += [rev.decode() + "^" for rev in git(repo, "log", "--format=%H", "--", relative).splitlines()]
                 original = None
@@ -449,8 +516,7 @@ class Moves:
                     if repo not in self.untracked:
                         self.untracked[repo] = [repo / os.fsdecode(p) for p in git(repo, "ls-files", "--others", "--exclude-standard", "-z").split(b"\0") if p]
                     for candidate in self.untracked[repo]:
-                        if (candidate.suffix == missing.suffix and candidate.is_file()
-                                and not any(p.is_symlink() for p in (candidate, *candidate.parents))
+                        if (candidate.suffix == missing.suffix and not has_symlink(candidate) and candidate.is_file()
                                 and candidate.stat().st_size == len(original)
                                 and candidate.read_bytes() == original):
                             found.add(candidate)
@@ -567,13 +633,14 @@ def subject_review(path: Path, policy: Policy, pages: dict[Path, str]) -> Findin
     if expected and (not tags or tags[0] != expected):
         return Finding(str(path), 1, "subject-tag",
                        f"Review subject {tags[0] if tags else '(missing)'} against node {expected}; "
-                       "a page may intentionally describe another subject.", review=True)
+                       "a page may intentionally describe another subject.", review=True,
+                       target=json.dumps([tags[0] if tags else None, expected]))
     return None
 
 
 def graph_plan(policy: Policy) -> Plan:
     """Regenerate only simple topic groups, preserving colours and custom queries."""
-    plan = Plan([], [])
+    plan = Plan([], [], scope=policy.checked_scope())
     if policy.topic_standard is not None:
         plan.inputs[policy.topic_standard] = read_text(policy.topic_standard).encode()
         roots = topic_table(plan.inputs[policy.topic_standard].decode("utf-8"))
@@ -650,22 +717,22 @@ def plan_tags(policy: Policy, subjects: dict[Path, str] | None = None) -> Plan:
     files, _, notices = inventory(policy)
     plan.findings.extend(f for f in notices if f.code in ("read-error", "scope-error"))
     for path in files:
-        if path.suffix.lower() != ".md" or not policy.living(path) or any(within(path, p) for p in policy.protected):
+        if path.suffix.lower() != ".md" or not policy.living(path):
             continue
         try:
             text = read_text(path)
             # Original prompts and publication source have their own conventions.
-            if metadata(text):
-                pages[path] = text
+            metadata(text)
+            pages[path] = text
         except (OSError, ValueError, UnicodeError) as exc:
             plan.findings.append(Finding(str(path), 1, "frontmatter", str(exc)))
     for path, text in pages.items():
-        if path not in selected:
+        if path not in selected and path not in policy.materials:
             finding = subject_review(path, policy, pages)
             if finding:
                 plan.findings.append(finding)
     for path, subject in selected.items():
-        if path not in pages or not policy.can_write(path):
+        if path not in pages or not metadata(pages[path]) or not policy.can_write(path):
             plan.findings.append(Finding(str(path), 1, "protected-repair", "Select a writable living page with frontmatter."))
             continue
         try:
@@ -692,7 +759,7 @@ def body(text: str) -> str:
                   lambda m: re.sub(r"[^\r\n]", " ", m[0]), text, count=1, flags=re.M)
 
 
-def heading_ids(text: str, *, titles: set[str] | None = None) -> set[str]:
+def heading_ids(text: str, *, titles: set[str] | None = None, site=False) -> set[str]:
     """Recognize ordinary GitHub headings, duplicate slugs, explicit HTML IDs and the
     `{#id}` heading attribute that Gazette and other Markdown renderers honour."""
     text = body(text)
@@ -707,10 +774,14 @@ def heading_ids(text: str, *, titles: set[str] | None = None) -> set[str]:
             value = line.strip()
         if value is None:
             continue
-        attribute = re.search(r"\s*\{#([^}\s]+)\}\s*$", value)
+        attribute = re.search(r'\s*\{([^{}]+)\}\s*$', value)
         if attribute:
-            result.add(attribute[1])
-            value = value[:attribute.start()]
+            ident = re.fullmatch(r'(?:\.[\w-]+\s+)*#(?:"([^"]+)"|([\w-]+))(?:\s+\.[\w-]+)*', attribute[1])
+            if ident:
+                result.add(ident[1] or ident[2])
+                if site:
+                    continue
+                value = value[:attribute.start()]
         if titles is not None:
             titles.add(value.strip())
         value = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", value)
@@ -720,6 +791,8 @@ def heading_ids(text: str, *, titles: set[str] | None = None) -> set[str]:
         number = counts[slug]
         counts[slug] += 1
         result.add(slug + (f"-{number}" if number else ""))
+        if site:
+            result.add(re.sub(r"[^\w]+", "-", value.casefold()).strip("-"))
     return result
 
 
@@ -793,7 +866,7 @@ def private_checks(policy: Policy, pages: dict[Path, str], links: dict[Path, lis
     for path, text in living.items():
         tags = properties[path].get("tags", [])
         try:
-            finding = subject_review(path, policy, pages)
+            finding = subject_review(path, policy, living)
             if finding:
                 findings.append(finding)
         except ValueError:
@@ -810,9 +883,12 @@ def private_checks(policy: Policy, pages: dict[Path, str], links: dict[Path, lis
             elif tag not in {f"problem/{name}" for name in policy.problems}:
                 add(path, 1, "problem-tags", "Use a name in the problem row of the topic table.", tag)
         if len(ordinary) > 3:
-            add(path, 1, "topic-tags", "Keep the subject tag and at most two topic tags.")
-        if policy.topic_roots and any(tag.split("/")[0] not in policy.topic_roots for tag in ordinary[1:]):
-            add(path, 1, "topic-tags", "A topic tag uses a root outside the workspace vocabulary.")
+            add(path, 1, "topic-tags", "Keep the subject tag and at most two topic tags.",
+                json.dumps(["limit", *ordinary[1:]]))
+        for tag in ordinary[1:]:
+            if policy.topic_roots and tag.split("/")[0] not in policy.topic_roots:
+                add(path, 1, "topic-tags", "A topic tag uses a root outside the workspace vocabulary.",
+                    json.dumps(["unknown", tag]))
         node = nodes[path]
         if node is None:
             add(path, 1, "missing-readme", "No owning README was found.")
@@ -836,8 +912,9 @@ def private_checks(policy: Policy, pages: dict[Path, str], links: dict[Path, lis
 def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = None) -> list[Finding]:
     """Check both trees with one inventory; return page/line findings, never write."""
     files, repos, findings = inventory(policy)
+    policy.coverage = {str(p) for p in files}
     moves, pages, links = Moves(repos), {}, {}
-    anchors, titles, verified, saved = {}, {}, set(), {}
+    anchors, titles, verified, saved, withheld = {}, {}, set(), {}, set()
 
     def source(path):
         if path not in saved:
@@ -867,10 +944,13 @@ def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = 
             if not transient:
                 for link in parsed:
                     local_target(path, link)
-                links[path] = parsed
-            if path.name.endswith(LANDING):
+                links[path] = reader_links(text, parsed)
+                for link in links[path]:
+                    if link.kind == "reference" and (target := local_target(path, link)) and policy.retained(target[0]):
+                        withheld.add((path, link.line))
+            if path.name.lower().endswith(LANDING):
                 pages[path] = text
-            if path.suffix.lower() == ".md":
+            if path.suffix.lower() in MARKDOWN:
                 if not transient:
                     pages[path] = text
                 findings.extend(Finding(str(path), line, "missing-reference", "Markdown reference has no definition.",
@@ -885,6 +965,20 @@ def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = 
                 target = local_target(path, link)
                 value = unquote(html.unescape(link.target))
                 column = link.start - text.rfind("\n", 0, link.start)
+                if target:
+                    destination = target[0]
+                    rule = policy.materials.get(destination)
+                    if rule or destination in policy.safeguards or destination in policy.evidence or (
+                            not transient and policy.sealed(destination)):
+                        withheld.add((path, link.line))
+                    if rule and rule.kind == "restricted" and path != destination:
+                        findings.append(Finding(str(path), link.line, "restricted-link",
+                                                "An incoming link exposes an unlisted page.",
+                                                target=str(destination), column=column))
+                if public_root in policy.site_roots and link.kind != "cargo" and value.lower().startswith(("id:", "site:")):
+                    findings.append(Finding(str(path), link.line, "publication-reference",
+                                            "Use the labelled double-bracket syntax for a publication selector.",
+                                            target=link.target, column=column))
                 if public_root and link.kind != "cargo" and (
                         value.lower().startswith(("codex:", "obsidian:", "file:")) or
                         re.match(r"^[A-Za-z]:[\\/]", value)):
@@ -905,7 +999,7 @@ def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = 
                     continue
                 if public_root in policy.site_roots and link.kind != "cargo":
                     if (within(destination_path, public_root) and urlsplit(value).path
-                            and destination_path.suffix.lower() in (".md", ".markdown")):
+                            and destination_path.suffix.lower() in MARKDOWN):
                         findings.append(Finding(str(path), link.line, "publication-reference",
                                                 "Use a labelled identity for a published page.",
                                                 target=link.target, column=column))
@@ -918,32 +1012,28 @@ def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = 
                                                 or policy.sealed(destination_path)
                                                 or policy.working(destination_path)
                                                 or destination_path in policy.evidence):
-
                     findings.append(Finding(str(path), link.line, "public-local-link", "Repository links must stay in their repository or use a public address.", target=link.target, column=column))
-                if destination_path.is_symlink() or (public_root and has_symlink(destination_path)):
-                    findings.append(Finding(str(path), link.line, "linked-target", "Check the symlink destination.",
-                                            target=link.target, column=column, review=not public_root))
+                if has_symlink(destination_path):
+                    findings.append(Finding(str(path), link.line, "linked-target",
+                                            "Link crosses a symlink. Verify its target separately.",
+                                            target=link.target, column=column, review=transient))
                     continue
                 if not destination_path.exists():
                     candidates = ()
-                    if suggest_moves and not policy.working(path) and path not in policy.evidence:
+                    if suggest_moves and not policy.working(path) and path not in policy.evidence and path not in policy.materials:
                         try:
                             candidates = moves.candidates(destination_path)
                         except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
                             findings.append(Finding(str(path), link.line, "move-search-error", str(exc)))
                     findings.append(Finding(str(path), link.line, "missing-target", f"Target does not exist: {destination_path}", candidates, str(destination_path) + ("#" + fragment if fragment else ""), column=column))
-                elif fragment and (destination_path.suffix.lower() == ".md" or destination_path.name.endswith(LANDING)):
-                    if has_symlink(destination_path):
-                        findings.append(Finding(str(path), link.line, "linked-target",
-                                                "A linked directory prevents checking this heading.",
-                                                target=link.target, column=column))
-                        continue
+                elif fragment and (destination_path.suffix.lower() in MARKDOWN or destination_path.name.lower().endswith(LANDING)):
                     if destination_path not in anchors:
                         target_text = source(destination_path)
-                        if destination_path.name.endswith(LANDING):
+                        if destination_path.name.lower().endswith(LANDING):
                             target_text = landing_markdown(target_text)
                         titles[destination_path] = set()
-                        anchors[destination_path] = heading_ids(target_text, titles=titles[destination_path])
+                        anchors[destination_path] = heading_ids(
+                            target_text, titles=titles[destination_path], site=policy.role(destination_path) == "site")
                     label = unquote(fragment)
                     if label not in anchors[destination_path]:
                         literal = (policy.living(path) and policy.private(destination_path)
@@ -957,7 +1047,7 @@ def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = 
         except (OSError, ValueError, UnicodeError, subprocess.TimeoutExpired) as exc:
             findings.append(Finding(str(path), 1, "read-error", str(exc)))
     if readers is not None:
-        record_readers(readers, policy, pages, links, local_target)
+        record_readers(readers, policy, pages, links, local_target, withheld)
     findings.extend(private_checks(policy, pages, links))
     findings.extend(publication_checks(policy, pages, body, mask_code, heading_ids))
     graph = graph_plan(policy)
@@ -977,21 +1067,36 @@ def check(policy: Policy, *, suggest_moves: bool = True, readers: list | None = 
                         findings.append(Finding(str(hook), number, "retired-hook", f"Hook still calls the retired {command}."))
         except (OSError, ValueError, UnicodeError) as exc:
             findings.append(Finding(str(hook), 1, "read-error", str(exc)))
+    findings = review_material(policy, findings, saved, links, local_target, has_symlink)
     results = []
     lines = {}
     for finding in findings:
         path = Path(finding.path)
-        role = policy.role(path)
+        role = finding.role or policy.role(path)
         review = finding.review
         if finding.code in {"record-metadata", "parked-evidence"}:
             role, review = "custody", True
-        if path in verified and not policy.publication_root(path) and finding.code in {
-                "missing-heading", "missing-reference", "missing-target"}:
-            review = True
         if role == "working" and finding.code in {"missing-heading", "missing-target", "missing-reference"}:
             review = True
         passage = ""
-        if path in pages and role not in {"working", "evidence", "original"}:
+        sensitive = (path in policy.materials or path in policy.safeguards or path in policy.evidence
+                     or (path, finding.line) in withheld
+                     or finding.code == "restricted-link")
+        if finding.code == "shared-alias":
+            _, other = json.loads(finding.target)
+            sensitive |= policy.retained(Path(other))
+        if sensitive:
+            # Keep each occurrence traceable in the local file without repeating its words.
+            message = {"sealed-source": "Retained bytes match. The original links have not been checked.",
+                       "recovery": "Source matches. Verify the earlier destinations independently.",
+                       "missing-target": "Historical link. Verify the earlier destination independently."
+                       if review else "Destination missing in retained material.",
+                       "restricted-link": "An incoming link exposes an unlisted page.",
+                       "collection-entry": "Introduce this collection from a reachable page outside it.",
+                       "shared-alias": "Check the retained alias in its owning file."}
+            finding = replace(finding, target=target_key(finding.target), candidates=(), withheld=True,
+                              message=message.get(finding.code, "Check this location in the owner's copy."))
+        elif path in pages and role not in {"working", "evidence", "original"}:
             if path not in lines:
                 lines[path] = pages[path].splitlines()
             if 0 < finding.line <= len(lines[path]):
@@ -1019,13 +1124,17 @@ def incoming_links(policy: Policy, target: Path) -> tuple[list[IncomingLink], li
         try:
             text = read_text(path)
             links = source_links(path, text)
-            protected = policy.sealed(path) or policy.working(path) or bool(policy.publication_root(path)) or path in policy.evidence or path in policy.templates
+            protected = policy.retained(path) or policy.working(path) or bool(policy.publication_root(path)) or path in policy.templates
             for link in links:
                 if policy.role(path) == "site" and link.kind != "cargo" and routed(unquote(html.unescape(link.target))):
                     continue
                 destination = local_target(path, link)
                 if destination is not None and destination[0] == target:
-                    incoming.append(IncomingLink(str(path), link.line, link.target, link.kind, protected, policy.role(path),
+                    role = policy.materials[path].kind if path in policy.materials else policy.role(path)
+                    if path in policy.safeguards:
+                        role = "custody"
+                    value = str(target) if policy.retained(path) or policy.retained(target) else link.target
+                    incoming.append(IncomingLink(str(path), link.line, value, link.kind, protected, role,
                                                  link.start - text.rfind("\n", 0, link.start)))
         except (OSError, ValueError, UnicodeError) as exc:
             findings.append(Finding(str(path), 1, "read-error", str(exc)))
@@ -1062,12 +1171,19 @@ def plan_relink(policy: Policy, old: Path, new: Path) -> Plan:
     old, new = absolute(old), absolute(new)
     if old == new or within(new, old) or within(old, new):
         raise ValueError("Move paths must be distinct and must not contain each other.")
-    if old.exists() or has_symlink(old) or not new.exists():
+    if has_symlink(new):
+        raise ValueError("The linked destination is not writable.")
+    if has_symlink(old) or old.exists() or not new.exists():
         raise ValueError("Run relink after the move: OLD must be absent and NEW must exist.")
     if not all(any(within(p, root) for root in policy.roots) for p in (old, new)):
         raise ValueError("Both move paths must be inside the declared search roots.")
-    if not policy.can_write(new):
-        raise ValueError("The moved destination is not in a writable, unprotected root.")
+    if not policy.can_write(new) or not policy.can_write(old):
+        raise ValueError("Both sides of the move must be in writable, unprotected roots.")
+    retained = (*policy.materials, *policy.safeguards, *policy.evidence, *policy.templates,
+                *policy.protected, *policy.working_areas, *policy.public_roots, *policy.site_roots,
+                *map(Path, policy.review_scope))
+    if any(within(p, old) or within(p, new) for p in retained):
+        raise ValueError("A moved tree includes protected paths.")
     files, _, findings = inventory(policy)
     # Inventory review notices do not prevent a repair; read failures do.
     findings = [f for f in findings if f.code in ("read-error", "scope-error")]
@@ -1105,7 +1221,7 @@ def plan_relink(policy: Policy, old: Path, new: Path) -> Plan:
                         value = html.escape(value, quote=True)
                 replacements.append((link.start, link.end, value))
             if replacements:
-                if not policy.can_write(path):
+                if not policy.can_write(previous) or not policy.can_write(path):
                     findings.append(Finding(str(path), 1, "protected-repair", "This link needs repair, but the file is outside writable roots or is original/protected material."))
                     continue
                 updated = text
@@ -1114,7 +1230,8 @@ def plan_relink(policy: Policy, old: Path, new: Path) -> Plan:
                 changes.append(Change(path, text.encode(), updated.encode()))
         except (OSError, ValueError, UnicodeError) as exc:
             findings.append(Finding(str(path), 1, "read-error", str(exc)))
-    return Plan(changes, sorted(findings), move=(old, new), snapshot=snapshot, destinations=destinations)
+    return Plan(changes, sorted(findings), move=(old, new), snapshot=snapshot, destinations=destinations,
+                scope=policy.checked_scope())
 
 
 def apply_relink(policy: Policy, plan: Plan) -> None:
@@ -1126,6 +1243,8 @@ def apply_relink(policy: Policy, plan: Plan) -> None:
     """
     if any(not finding.review for finding in plan.findings):
         raise ValueError("Resolve the reported repair problems before applying.")
+    if policy.checked_scope() != plan.scope:
+        raise ValueError("Review policy changed after preview.")
     for path, before in plan.inputs.items():
         if has_symlink(path) or path.read_bytes() != before:
             raise ValueError(f"Repair input changed: {path}")
@@ -1134,7 +1253,7 @@ def apply_relink(policy: Policy, plan: Plan) -> None:
             raise ValueError(f"File changed or is no longer writable: {change.path}")
     if plan.move:
         old, new = plan.move
-        if old.exists() or has_symlink(old) or not new.exists() or not policy.can_write(new):
+        if has_symlink(old) or old.exists() or not policy.can_write(new) or not new.exists():
             raise ValueError("Move changed before applying.")
         for path, original in plan.destinations.items():
             if has_symlink(path) or not path.exists() or file_identity(path) != original:
@@ -1187,6 +1306,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--build-root", action="append", type=Path, default=[], help="Build directory to measure; repeat for separate trees")
     parser.add_argument("--pale-executable", type=Path, help="Absolute native Pale executable used for build measurement")
     parser.add_argument("--build-limit", type=int, help="Maximum logical regular-file bytes in each declared build tree")
+    parser.add_argument("--review-policy", type=Path, help="Private workspace declarations bound to retained sources")
     parser.add_argument("--topic-standard", type=Path, help="Markdown standard holding the Root/Topics table")
     parser.add_argument("--graph", action="append", type=Path, default=[], help="Obsidian graph settings; keep colours and personal settings")
     parser.add_argument("--json", action="store_true")
@@ -1227,22 +1347,18 @@ def main(argv: list[str] | None = None) -> int:
                         topic_standard=args.topic_standard, graphs=tuple(args.graph),
                         build_roots=tuple(args.build_root), build_limit=args.build_limit, pale_executable=args.pale_executable,
                         task_ends={Path(item.rsplit("=", 1)[0]): date.fromisoformat(item.rsplit("=", 1)[-1]) for item in args.task_end})
+        if args.review_policy:
+            load_policy(policy, absolute(args.review_policy), git, read_text, has_symlink)
         changes = []
         reports = []
         backlinks = []
         if args.command == "check":
             readers = [] if args.against or args.json else None
             findings = check(policy, suggest_moves=not args.no_move_suggestions, readers=readers)
-            scan = check_report(policy, findings)
-            scan["readers"] = readers or []
+            scan = check_report(policy, findings, readers, suggest_moves=not args.no_move_suggestions)
             if args.against:
                 with args.against.open(encoding="utf-8") as source:
                     scan["comparison"] = compare(json.load(source), scan)
-                if not scan["comparison"]["comparable"]:
-                    findings.append(Finding(str(args.against), 1, "scope-error",
-                                            "The comparison cannot establish additions or removals."))
-                    scan["findings"].append(asdict(findings[-1]))
-                    scan["complete"] = False
         elif args.command == "incoming":
             backlinks, findings = incoming_links(policy, args.target)
         elif args.command == "builds":
@@ -1288,8 +1404,10 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  Possible move, review before relinking: {candidate}")
             for path in changes:
                 print(f"{'Updated' if args.apply else 'Would update'}: {path}")
+        if args.command == "check" and args.against and scan["comparison"]["comparison_exit"]:
+            return 1
         return 1 if any(not finding.review for finding in findings) else 0
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         print(str(exc), file=sys.stderr)
         return 2
 
