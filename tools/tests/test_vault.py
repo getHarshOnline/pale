@@ -560,5 +560,286 @@ class VaultTests(unittest.TestCase):
         self.assertNotEqual(graph.read_bytes(), before[0])
 
 
+    def test_occurrences_are_not_messages_or_line_numbers(self):
+        page = self.write(self.documents / "README.md", "[a](bad.md) [b](bad.md)\n[c](other.md)\n")
+        def scan():
+            return vault.check_report(self.policy, vault.check(self.policy, suggest_moves=False))
+        first = scan()
+        self.assertEqual(len(first["findings"]), 3)
+        self.assertEqual([f["column"] for f in first["findings"][:2]], [5, 17])
+        incoming, _ = vault.incoming_links(self.policy, page.parent / "bad.md")
+        self.assertEqual(len(incoming), 2)
+        page.write_text("\n[a](bad.md) [b](bad.md)\n[c](new.md)\n")
+        second = scan()
+        delta = vault.compare(first, second)
+        self.assertEqual([len(delta[k]) for k in ("introduced", "resolved", "persisting")], [1, 1, 2])
+        self.assertTrue(delta["introduced"][0]["after"]["target"].endswith("new.md"))
+        self.assertEqual(delta["persisting"][0]["after"]["line"], 2)
+        page.write_bytes(b"\xff")
+        incomplete = vault.compare(first, scan())
+        self.assertFalse(incomplete["comparable"])
+        self.assertFalse(incomplete["resolved"])
+        self.assertTrue(incomplete["unverified"])
+        self.policy.roots = (self.repositories,)
+        self.assertFalse(vault.compare(first, scan())["same_scope"])
+
+    def test_heading_change_in_an_untouched_reader(self):
+        self.write(self.documents / "README.md", "[why](target.md#why)\n")
+        target = self.write(self.documents / "target.md", "# Why\n[up](README.md)\n")
+        self.assertNotIn("missing-heading", self.codes())
+        target.write_text("---\nupdated: 2026-12-20\n---\n# Who\n[up](README.md)\n")
+        self.assertIn("missing-heading", self.codes())
+        self.assertEqual(vault.heading_ids(target.read_text()), {"who"})
+
+    def test_site_sources_and_public_repository_routes_are_distinct(self):
+        root = self.documents / "writing"
+        self.write(self.documents / "README.md", "Private")
+        self.policy.site_roots = (root,)
+        source = self.write(root / "page.md", '+++\n[content]\nid="content:page"\n[[images]]\n+++\n'
+                            '[[id:content:target#why\\|next]] [policy](/privacy/)\n'
+                            '[[site:example.org/test/|test]] https://example.org/home/notes\n')
+        self.write(root / "target.md", '+++\n[content]\nid="content:target"\n+++\n# Why\n')
+        self.assertEqual(self.codes(), {"publication-output"})
+        self.assertTrue(all(f.review for f in vault.check(self.policy)))
+        source.write_text('[[id:content:gone|label]] [[id:content:target#lost|text]]\n'
+                          '[escape](../README.md) [leak](file:///home/example/a)\n')
+        self.policy.protected = (root,)
+        self.assertTrue({"publication-id", "publication-heading", "public-local-link",
+                         "public-private-path"} <= self.codes(suggest_moves=False))
+        self.policy.site_roots, self.policy.public_roots = (), (root,)
+        source.write_text("[policy](/privacy/)\n")
+        self.assertIn("public-local-link", self.codes(suggest_moves=False))
+
+    def test_evidence_is_exact_and_cannot_hide_public_or_new_breaks(self):
+        from hashlib import sha256
+        root = self.documents / "batch"
+        page = self.write(root / "past.md", "[old](missing.md)\n")
+        self.policy.evidence = {page: sha256(page.read_bytes()).hexdigest()}
+        self.write(self.documents / "README.md", "[review](batch/past.md)\n")
+        results = vault.check(self.policy, suggest_moves=False)
+        self.assertEqual({(r.code, r.review) for r in results},
+                         {("recovery", True), ("missing-target", True)})
+        other = self.write(root / "later.md", page.read_text())
+        self.assertTrue(any(not r.review and r.path == str(other) for r in vault.check(self.policy, suggest_moves=False)))
+        page.write_text("[new](../README.md)\n[lost](new.md)")
+        self.assertIn("evidence-error", self.codes(suggest_moves=False))
+        self.assertFalse(self.policy.can_write(page))
+        self.policy.site_roots = (root,)
+        self.assertIn("public-local-link", self.codes(suggest_moves=False))
+
+    def test_work_keeps_direction_and_never_becomes_a_repair_target(self):
+        area = self.documents / "work"
+        self.policy.working_areas = (area,)
+        source = self.write(area / "draft.md", "[lost](../lost.md)")
+        self.assertTrue(all(f.review and f.role == "working" for f in vault.check(self.policy, suggest_moves=False)))
+        self.write(self.documents / "README.md", "[draft](work/draft.md)")
+        self.assertIn("working-link", {f.code for f in vault.check(self.policy, suggest_moves=False) if not f.review})
+        links, _ = vault.incoming_links(self.policy, self.documents / "lost.md")
+        self.assertEqual([(l.path, l.protected) for l in links], [(str(source), True)])
+        new = self.write(self.documents / "new.md", "# New")
+        self.assertTrue(vault.plan_relink(self.policy, self.documents / "lost.md", new).findings)
+
+    def test_problem_tags_are_independent_and_cannot_be_subjects(self):
+        policy, standard, graph = self.tag_policy()
+        standard.write_text(standard.read_text() + "| "+chr(96)+"problem"+chr(96)+" | drift, replay |\n")
+        page = self.write(self.documents / "owner/Docs/Case.md",
+                          "---\ntags: [other, problem/drift, engineering/code, design, problem/replay]\n---\n")
+        original = json.loads(graph.read_text())
+        original["colorGroups"][0]["query"] += " -tag:#problem"
+        graph.write_text(json.dumps(original))
+        plan = vault.plan_tags(policy, {page: "owner"})
+        vault.apply_relink(policy, plan)
+        self.assertEqual(vault.metadata(page.read_text())["tags"],
+                         ["owner", "problem/drift", "engineering/code", "design", "problem/replay"])
+        self.assertNotIn("-tag:#problem", graph.read_text())
+        self.assertEqual(vault.plan_tags(policy).changes, [])
+        with self.assertRaises(ValueError):
+            vault.set_subject(page.read_text(), "problem/replay", ())
+        policy = vault.Policy(policy.roots, policy.vaults, topic_standard=standard)
+        self.assertFalse({f.code for f in vault.check(policy)} & {"topic-tags", "problem-tags"})
+        page.write_text("---\ntags: [owner, problem/unknown, problem/drift, problem/replay]\n---\n")
+        self.assertEqual(sum(f.code == "problem-tags" for f in vault.check(policy)), 2)
+        for palette in ({}, {"colorGroups": []}):
+            graph.write_text(json.dumps(palette))
+            policy.graphs = (graph,)
+            self.assertTrue(vault.graph_plan(policy).findings)
+
+    def test_changed_move_target_or_new_incoming_file_invalidates_plan(self):
+        source = self.write(self.documents / "README.md", "[old](old.md)")
+        new = self.write(self.documents / "new.md", "# New")
+        old = self.documents / "old.md"
+        plan = vault.plan_relink(self.policy, old, new)
+        new.write_text("# Replacement")
+        with self.assertRaises(ValueError):
+            vault.apply_relink(self.policy, plan)
+        plan = vault.plan_relink(self.policy, old, new)
+        self.write(self.documents / "late.md", "[old](old.md)")
+        with self.assertRaises(ValueError):
+            vault.apply_relink(self.policy, plan)
+        self.assertEqual(source.read_text(), "[old](old.md)")
+
+
+    def test_link_still_opens_after_the_evidence_disappears(self):
+        source = self.write(self.documents / "README.md", "[Who took part?](study.md#sample)")
+        study = self.write(self.documents / "study.md", "# Sample\nAdults only.\n[home](README.md)")
+        args = ["--root", str(self.documents), "--vault", str(self.documents), "--json", "check"]
+        def scan(*extra):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(vault.main([*args, *extra]), 0)
+            return json.loads(out.getvalue())
+        before = self.write(self.root / "before.json", json.dumps(scan()))
+        study.write_text("# Sample\n[home](README.md)")
+        changes = scan("--against", str(before))["comparison"]
+        self.assertFalse(changes["introduced"])
+        self.assertEqual(changes["reread"][0]["before"][0]["passage"], source.read_text())
+        self.assertEqual(changes["reread"][0]["after"][0]["fragment"], "sample")
+
+    def test_moved_page_depends_on_the_asset_until_apply(self):
+        new = self.write(self.documents / "sub/new.md", "[data](asset.txt)")
+        asset = self.write(self.documents / "asset.txt", "a")
+        old = self.documents / "old.md"
+        plan = vault.plan_relink(self.policy, old, new)
+        self.assertFalse(plan.findings)
+        asset.unlink()
+        with self.assertRaises(ValueError):
+            vault.apply_relink(self.policy, plan)
+        asset.symlink_to(new)
+        with self.assertRaises(ValueError):
+            vault.apply_relink(self.policy, plan)
+        self.assertEqual(new.read_text(), "[data](asset.txt)")
+
+    def test_unreadable_properties_do_not_resolve_an_alias(self):
+        page = self.write(self.documents / "README.md", "---\naliases: [Shared]\n---\n")
+        self.write(self.documents / "Shared.md", "Shared")
+        first = vault.check_report(self.policy, vault.check(self.policy))
+        page.write_text("---\naliases: broken\n---\n")
+        last = vault.check_report(self.policy, vault.check(self.policy))
+        delta = vault.compare(first, last)
+        self.assertFalse(delta["comparable"])
+        self.assertFalse(delta["resolved"])
+        self.assertIn("shared-alias", {p["before"]["code"] for p in delta["unverified"] if "before" in p})
+
+    def test_no_readme_cannot_hide_tags_and_pruned_scope_is_incomplete(self):
+        self.write(self.documents / "page.md", "---\ntags: [one, problem/a, problem/b, problem/c]\n---\n")
+        self.assertTrue({"missing-readme", "problem-tags"} <= self.codes())
+        site = self.documents / "build"
+        site.mkdir()
+        policy = vault.Policy((self.documents,), site_roots=(site,))
+        self.assertFalse(vault.check_report(policy, vault.check(policy))["complete"])
+        with self.assertRaises(ValueError):
+            vault.Policy((self.documents,), vaults=(site,), public_roots=(self.documents,))
+
+    def test_living_reference_to_sealed_heading_and_template(self):
+        root = self.documents / "Records"
+        self.write(root / "work.md", "# Old")
+        self.write(self.documents / "README.md", "[evidence](Records/work.md#lost)")
+        template = self.write(root / "template.md", "[x](missing.md)")
+        self.policy.templates = (template,)
+        self.assertTrue({"missing-heading", "missing-target"} <= self.codes(suggest_moves=False))
+        self.assertFalse(self.policy.can_write(template))
+
+    def test_reference_labels_keep_their_positions(self):
+        page = self.write(self.documents / "README.md", "[one][a] [two][b]")
+        first = vault.check_report(self.policy, vault.check(self.policy))
+        page.write_text("[one][a] [two][c]")
+        delta = vault.compare(first, vault.check_report(self.policy, vault.check(self.policy)))
+        self.assertEqual(delta["introduced"][0]["after"]["column"], 10)
+        self.assertEqual(delta["introduced"][0]["after"]["target"], "c")
+        self.assertEqual(delta["resolved"][0]["before"]["target"], "b")
+
+    def test_landing_body_routes_and_boundaries(self):
+        private = self.write(self.documents / "README.md", "private")
+        root = self.documents / "site"
+        page = self.write(root / "home.landing.yml",
+                          "content:\n  id: content:home\nsections:\n  - body: |\n"
+                          "      # Welcome {#start}\n"
+                          "      [x](../README.md) [go](#start) [next](/next/)\n"
+                          "      [[id:content:home#start|home]] [[id:content:lost|lost]]\n"
+                          "      "+chr(96)*3+"\n      [code](ignore.md)\n      "+chr(96)*3+"\n")
+        policy = vault.Policy((self.documents,), site_roots=(root,))
+        findings = vault.check(policy, suggest_moves=False)
+        self.assertEqual({f.code for f in findings}, {"public-local-link", "publication-id", "publication-output"})
+        self.assertEqual([f.target for f in findings if f.code == "publication-id"], ["id:content:lost"])
+        incoming, _ = vault.incoming_links(policy, private)
+        self.assertEqual([(r.line, r.column, r.protected) for r in incoming], [(6, 11, True)])
+        original = page.read_text()
+        for marker in ("|   ", "|2", "|+2  # retained", ">2-"):
+            with self.subTest(marker=marker):
+                page.write_text(original.replace("body: |", "body: " + marker))
+                checks = vault.check(policy, suggest_moves=False)
+                self.assertEqual([(f.line, f.code) for f in checks if not f.review],
+                                 [(6, "public-local-link"), (7, "publication-id")])
+        page.write_text(original.replace("{#start}", "{#end}"))
+        self.assertTrue({"missing-heading", "publication-heading"} <= {f.code for f in vault.check(policy)})
+
+    def test_component_and_literal_vault_headings(self):
+        root = self.documents / "site"
+        landing = self.write(root / "home.landing.yaml",
+                             "content:\n  id: content:home\nsections:\n  - component: intro\n"
+                             "    heading:\n      level: 2\n      text: The way home.\n"
+                             "    body: |\n      [Jump](#the-way-home)\n")
+        guide = self.write(self.documents / "README.md", "[route](Records/source.md#The%20route)")
+        self.write(self.documents / "Records/source.md", "### The route")
+        policy = vault.Policy((self.documents,), vaults=(self.documents,), site_roots=(root,))
+        result = vault.check(policy)
+        self.assertTrue(all(f.review for f in result))
+        self.assertIn("heading-format", {f.code for f in result})
+        landing.write_text(landing.read_text().replace("The way home.", "A new heading"))
+        guide.write_text("[route](Records/source.md#Old%20route)")
+        self.assertEqual({f.path for f in vault.check(policy) if f.code == "missing-heading"},
+                         {str(guide), str(landing)})
+
+    def test_public_autolink_and_site_only_markdown_rule(self):
+        root = self.documents / "site"
+        self.write(root / "README.md", "<obsidian://open?file=example> [a](other%2Emd)")
+        self.write(root / "other.md", "Other")
+        for role in ("public_roots", "site_roots"):
+            policy = vault.Policy((root,), **{role: (root,)})
+            codes = {f.code for f in vault.check(policy)}
+            self.assertIn("public-local-link", codes)
+            self.assertEqual("publication-reference" in codes, role == "site_roots")
+
+    def test_publisher_sources_include_landings_notes_and_derived_ids(self):
+        root = self.documents / "publication"
+        page = self.write(root / "index.md", '+++\n[content]\nid="content:a"\n+++\n'
+                          '# Reader’s guide\n[[id:content:a#reader-s-guide|guide]]\n'
+                          '[[id:content:a#gazette-notes-example|why]]\n'
+                          '[[id:content:home|home]] [[id:content:notice|notice]]\n')
+        self.write(root / "index.landing.yaml", "content:\n  id: content:home\n  lifecycle: published\n")
+        note = self.write(root / "notes.md", "## Example\n")
+        policy = vault.Policy((self.documents,), site_roots=(root,), generated_ids={"content:notice": page, "content:other": page})
+        self.assertEqual({f.code for f in vault.check(policy)}, {"publication-output"})
+        note.write_text("# Renamed")
+        self.assertIn("publication-heading", {f.code for f in vault.check(policy)})
+        policy.generated_ids.clear()
+        self.assertIn("publication-id", {f.code for f in vault.check(policy)})
+
+    def test_alias_collision_is_a_pair_and_the_other_end_can_change(self):
+        self.write(self.documents / "README.md", "---\naliases: [First, Next]\n---\n")
+        other = self.write(self.documents / "First.md", "One")
+        before = vault.check_report(self.policy, vault.check(self.policy))
+        other.rename(self.documents / "Next.md")
+        result = vault.compare(before, vault.check_report(self.policy, vault.check(self.policy)))
+        self.assertEqual(sum(x["after"]["code"] == "shared-alias" for x in result["introduced"]), 1)
+        self.assertEqual(sum(x["before"]["code"] == "shared-alias" for x in result["resolved"]), 1)
+
+    def test_private_paths_are_decided_at_the_destination(self):
+        self.write(self.documents / "README.md", "[/home/example](#here)\n# Here\n")
+        self.assertNotIn("absolute-path", self.codes())
+        self.write(self.documents / "README.md", "[bad](file:///home/example/doc.md)")
+        self.assertIn("absolute-path", self.codes())
+
+    def test_template_checks_links_and_site_boundary_follows_symlinks(self):
+        template = self.write(self.documents / "New.md", "[missing](gone.md)")
+        self.policy.templates = (template,)
+        self.assertEqual(self.codes(suggest_moves=False), {"missing-target"})
+        root = self.documents / "public"
+        self.write(root / "index.md", "[link](alias.md)")
+        (root / "alias.md").symlink_to(template)
+        self.policy.public_roots = (root,)
+        self.assertIn("linked-target", {f.code for f in vault.check(self.policy, suggest_moves=False) if not f.review})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 # Check local knowledge and repair its links
 
-Use `tools/vault.py` to inspect Markdown pages and local Cargo links, find links into a page, repair references after a move, or apply reviewed subject tags. Supply the folders and conventions for this workspace explicitly. The tool does not infer a publication boundary from a Git remote, move files or decide which material to delete. A writing standard can rely on `check` for its links: it reports a missing page and a heading fragment that no longer exists in a linked Markdown page outside original records, but it does not interpret wiki links or publication IDs.
+Use `tools/vault.py` to inspect Markdown pages and local Cargo links, find links into a page, repair references after a move, or apply reviewed subject tags. Supply the folders and conventions for this workspace explicitly. The tool does not infer a publication boundary from a Git remote, move files or decide which material to delete. Check the exact reader’s route before treating a working link as evidence for a claim.
 
 Run it from the Pale repository with Python 3.11 or later. Put shared options before the command:
 
@@ -9,7 +9,25 @@ python3 tools/vault.py --root /absolute/knowledge \
   --root /absolute/repositories --vault /absolute/knowledge --json check
 ```
 
-`--root` selects a complete search tree and can be repeated. `--vault` adds private-page checks inside a search tree. `--public-root` selects a publication tree whose local links must stay within it. Use `--working-area` for temporary work and `--protect` for material that must remain unchanged. Repairs additionally need a `--writable` root; declaring a search root grants no write permission. Original `Records` and `Sources` folders stay read-only; `--original-name NAME` adds a workspace's own folder name for original material. The check reads past the links inside original and protected material, which keep the paths they were written with.
+## Select the readers and the material they can use
+
+Each `--root` adds a complete search tree. Declare its roles separately. A folder’s name alone cannot say where its readers will see it.
+
+| Option | What the check does |
+| --- | --- |
+| `--vault DIR` | Follow private pages from their owning README and check the route back, aliases and tags. A link from a living page into temporary work is an error. |
+| `--working-area DIR` | Keep broken links in drafts visible for review. Read errors and material left past an explicit task end still fail the check. |
+| `--public-root DIR` | Require local repository links to stay in that tree. A repository path is a filesystem reference. |
+| `--site-root DIR` | Apply the same publication boundary. Treat a leading slash as a site route. Repeat for every source in the publication. |
+| `--template PAGE` | Check links in this exact template. Its generated pages supply their own navigation. |
+| `--evidence PAGE=SHA256` | Match one retained page against a trusted lowercase digest. Keep old broken links as recovery questions. Missing or changed evidence fails the check. |
+| `--protect PATH` | Leave the source and its original links alone. Records and Sources have this protection by default. Add a folder name with `--original-name NAME`. |
+
+A publication still gets boundary checks inside a protected tree. Incoming links to protected material remain discoverable. None of these options grants permission to write. Only ordinary unprotected material inside an explicit `--writable` tree is eligible for repair.
+
+A snapshot can still contain the correct words and point to a missing file. Use the recorded origin to resolve a relative link, then check the destination against its own evidence. A later revision can help explain what changed. Record what is still missing with the owner. Never use a new hash of the page under investigation as evidence of its earlier contents.
+
+For a routed site the helper reads identities in TOML `[content]` metadata and simple landing YAML content blocks, recognises labelled `[[id:content:guide#section|Guide]]` and `[[site:example.org/path/|Page]]` links, and reports missing or ambiguous identities. The helper checks Markdown in simple inline and indented `body` fields of `.landing.yml` and `.landing.yaml` files. It reads simple component headings and flags a source heading it cannot find. The site compiler decides how each field renders. For a generated identity, supply `--generated-id ID=SOURCE` only after the publisher confirms which source it expands. Each route still needs the publisher’s check. Confirm who publishes it and follow the emitted link to the intended page and anchor in each output. A missing output remains unverified. A draft outside the publication needs a separate source check.
 
 ## Choose the command
 
@@ -22,6 +40,14 @@ python3 tools/vault.py --root /absolute/knowledge \
 | Measure selected build directories | `builds` | A native Pale measurement for every supplied build root; no page scan or cleanup |
 
 Without `--json`, findings and proposed changes print as readable lines. JSON output separates `findings` and `changes`; `builds` also includes the measurements. Exit status `0` means no error finding, though questions marked for review may remain. Status `1` means at least one error finding. Invalid inputs or a failed operation return `2` with an explanation on standard error. Read the findings before treating an exit status as a decision about the content.
+
+## What changed for the reader?
+
+Run the full check with `--json` before editing. Keep the output private. It includes referring passages and file paths. With the same roots, policy and checker, add `--against BEFORE.json` after `check` on the second run. Use `check --summary` for a shorter display. The exit status still describes the full current check.
+
+A broken link moved down a paragraph persists. Changing its destination from one missing page to another resolves one failure and introduces another. Two links on one line have separate columns. Alias findings pair the name and each competing page. A partial or differently scoped comparison leaves unmatched findings unverified and fails instead of claiming a repair.
+
+Suppose you follow a study to see who took part. The heading survives an edit and the eligibility criteria disappear. The link still opens. The comparison’s `reread` rows show the earlier and current referring passages for changed Markdown destinations linked from scanned private and repository pages, including links out to publication sources. Check the earlier evidence against the current passage and decide whether the claim still holds. The digest covers the whole destination page. The reader decides what the change means.
 
 ## Find links into a page
 
@@ -41,7 +67,7 @@ JSON places the results in `incoming` and the selected destination in `target`. 
 
 ## Inspect before changing
 
-`check` reports missing targets and headings, undefined Markdown references and selected publication-boundary violations. Private-page checks include metadata, aliases, subject and topic tags, navigation from the owning README and links into temporary work. A folder or matching subject name can suggest a review; it cannot settle who owns a page.
+`check` reports missing targets and headings, undefined Markdown references and selected publication-boundary violations. An exact heading name in a private link can differ from its portable anchor. The helper reports that case for review in the intended readers. Private-page checks include metadata, aliases, subject and topic tags, navigation from the owning README and links into temporary work. A folder or matching subject name can suggest a review; it cannot settle who owns a page.
 
 Git history may suggest a destination for a missing link. Review that candidate against the actual move; the tool never applies it automatically. Use `check --no-move-suggestions` when you want findings without the history search. `--task-end PATH=YYYY-MM-DD` supplies an actual end date for temporary work; file age does not establish that the task ended. `--hook FILE` names an agent hook configuration to read, and each `--retired-command NAME` names an executable those hooks must no longer call; a hook line that still calls one is reported as a `retired-hook` finding.
 
@@ -49,7 +75,7 @@ The scan skips symlinks and common generated directories, including `.git`, `nod
 
 ## Repair a completed move
 
-Move the material through the owner's approved process first. `OLD` must be absent, `NEW` must exist, and both must be within the search roots. The destination and every file needing a repair must be writable and unprotected.
+Move the material through the owner's approved process first. `OLD` must be absent, `NEW` must exist, and both must be within the search roots. The destination and every file needing a repair must be writable and unprotected. A protected incoming reference blocks the whole write. Before applying, the tool checks the inventory and sources again, along with the identity and modification time of each rewritten destination, including assets and directories.
 
 ```sh
 python3 tools/vault.py --root /absolute/knowledge \
@@ -63,7 +89,7 @@ Each invocation computes its plan from current files. The CLI preview lists affe
 
 ## Apply a reviewed subject or graph query
 
-Supply `--topic-standard` with the workspace's Markdown standard containing one `Root` / `Topics` table. Repeat `--graph` for the Obsidian graph settings to reconcile. The tool changes recognised topic queries while preserving colours and custom filters. It does not choose a page's subject from its physical folder.
+Supply `--topic-standard` with the workspace's Markdown standard containing one `Root` / `Topics` table. Repeat `--graph` for the Obsidian graph settings to reconcile. The tool changes recognised topic queries while preserving colours and custom filters. An absent or empty palette needs correction. A `problem` row lists comma-separated problem names. Up to two such tags may accompany the subject and two topics. Their order survives a subject repair and they never determine the topic colour. It does not choose a page's subject from its physical folder.
 
 ```sh
 python3 tools/vault.py --root /absolute/knowledge \
