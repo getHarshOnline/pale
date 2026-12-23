@@ -21,7 +21,7 @@ In the proposed plan or reply, name the chosen approach and why, the capabilitie
 | --- | --- |
 | How will the agent detect a change or recover from a failed action? | [Design the tools and controls around an agent](harness.md) |
 | Would the same mistake recur after an instruction or tool change? | [Check recurring behaviour after an AI-assisted change](regression.md) |
-| What can the next owner or session pick up? | [Plan work that can continue across sessions](plan.md) |
+| What can the next owner or session pick up? | [Plan work across owners, reviews or sessions](plan.md) |
 
 **Would the answer change what you do next?** A new source, an unexpected result or a change of permission can make another method useful halfway through the task. Follow the question it raises within the agreed scope, then bring the finding back to the original decision.
 

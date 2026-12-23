@@ -1,5 +1,5 @@
 +++
-description = "Plan work that can continue across sessions, with ordered inputs, permitted changes, owners, checks and restart points."
+description = "Plan work that crosses owners, reviews or sessions. Establish what each person needs from the others and how they can continue."
 
 [guide]
 
@@ -8,7 +8,7 @@ uses = [{ scope = "external", resource = { package_id = "pale.engineering", reso
 outputs = ["In the task’s plan or reply: ordered work, inputs, owners, checks, handoffs and conditions for stopping or resuming."]
 +++
 
-# Plan work that can continue across sessions
+# Plan work across owners, reviews or sessions
 
 Use this method when authorised work crosses sessions, owners or required reviews and cannot depend on someone remembering the conversation. Divide it into results that can be checked separately, then order them by what each needs from the others.
 
@@ -19,6 +19,8 @@ Read the intended outcome and exclusions, the current files and repository revis
 ## Give each part a result and a restart point
 
 Give each result its inputs, owner, permitted changes, expected artifact, acceptance check and point of return. Order the work by what each part needs. Work can proceed in parallel with separate write scopes and no outstanding dependency between the parts.
+
+An editor asks for a figure that readers can reproduce. The analyst sends the editor an accurate chart. Can a reader change the date range and draw it again? If the source is private, settle what a reader may use before promising a reproducible example. Check the chart with the editor and try the example with what a reader will actually receive.
 
 When review is required, give the next worker the named, accepted version. If new evidence changes the plan, update the steps that depend on it. Keep the earlier choice and the reason for revisiting it.
 

@@ -43,11 +43,13 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   - Uses · guide, task
   - Read first: [Trace evaluation inputs and compare runs](<runs.md>).
   - For the task, first read [Check numerical results against independent references](<numbers.md>).
+  - Read as needed: [Compare changes separately and together](<compare.md>).
 - [Choose the decision type and when to defer](<decision.md>) · `decision` <a id="method-decision"></a>
   Choose the decision type, check calibration and define when to defer.
   - Read as needed: [Freeze the decision-time inputs for a fair replay](<runs/inputs.md>).
 - [Compare changes separately and together](<compare.md>) · `compare` <a id="method-compare"></a>
   Compare changes separately and together under matched conditions, with independent acceptance evidence.
+  - Read as needed: [Check whether an evaluation method can support the decision](<instrument.md>).
 - [Keep a candidate's review history](<review.md>) · `review` <a id="method-review"></a>
   Fix the candidate and brief, separate production from review, and preserve findings, responses and stopping reasons.
 - [Make decision notebooks reproducible](<notebook.md>) · `notebook` <a id="method-notebook"></a>
@@ -76,6 +78,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Review a replay or notebook comparison](<compare-runs.md>) · `compare-runs` <a id="method-compare-runs"></a>
   Review a replay or notebook comparison against the exact claim it makes.
   - Read first: [Choose the decision type and when to defer](<decision.md>), [Trace evaluation inputs and compare runs](<runs.md>), [Make decision notebooks reproducible](<notebook.md>), [Compare changes separately and together](<compare.md>), [Check numerical results against independent references](<numbers.md>).
+  - Read as needed: [Check whether an evaluation method can support the decision](<instrument.md>).
 - [Review successive versions of a candidate](<review/revise.md>) · `review/revise` <a id="method-review/revise"></a>
   Review successive candidate versions against the same rubric and examples.
   - Read first: [Keep a candidate's review history](<review.md>).

@@ -240,9 +240,13 @@ Doctrine additionally declares its allowed placement. `standalone_judgment` can 
 
 ## Keep body links aligned with typed references
 
-A local Markdown link in a resource body must reach a manifest-owned standalone doctrine body in the same Package, with an explicit typed relationship from the referring resource. Use an inline link such as `[method](method.md)`, optionally with a heading fragment. An operation uses `doctrine_refs` for supporting doctrine; a doctrine entry uses `requires` for prerequisites and `see_also` for optional references. A prose link alone never adds selection.
+Use an inline link such as `[method](method.md)`, optionally with a heading fragment. Within the same Package, a page declared in its Markdown header can link directly to another such page or to a standalone doctrine body. The compiler lists these links as related reading. A prose link alone never adds selection. Declare shared prerequisites in `uses` and task additions in `task.uses`.
 
-When the target is selected, the renderer rewrites the link destination to its host skill path, retaining the label, optional title and anchor. When the target is unchosen, it prints the target's title, Package and source path, including any anchor, instead of installing the page or emitting a broken link. The authored source and its digest stay unchanged. External URLs and code examples retain their authored text. Reference-style local links, paths outside the Package and targets that have no standalone skill are refused. Cross-Package composition uses typed references rather than a guessed relative checkout path. When supporting doctrine is composed only inside an operation, follow its typed declaration and body source; do not invent a projected standalone link for it.
+For a body declared in separate tables, each referring use must declare its relationship to the other resource. An operation uses `doctrine_refs` for supporting doctrine. A doctrine entry uses `requires` for prerequisites and `see_also` for optional references.
+
+When a selected target has a host skill, the renderer rewrites the link to its path, retaining the label, optional title and anchor. Otherwise it prints the target’s title, Package and source path, including any anchor. Read the sentence both ways. The authored source and its digest stay unchanged. External URLs and code examples retain their authored text.
+
+The compiler refuses reference-style local links, paths outside the Package and links to separate doctrine bodies used only inside an operation or at startup. Follow their typed declarations and body sources. Cross-Package composition uses typed references.
 
 ## Check a changed Package
 

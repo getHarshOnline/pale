@@ -62,6 +62,12 @@ Inspect the output in the form its reader will use, including generated or store
 
 Set expected results for known-good, known-bad and unknown or unavailable cases before inspecting candidate scores. Run the project's method in its approved comparison environment when available. Confirm that a control reaches the check intended to reject it: an earlier unrelated failure does not demonstrate that check. Report assigned and scored case counts separately. Keep cases used to tune the rubric out of the holdout set. Changes to cases or method require a new comparison, and changes to any fixed input require a new result. Return qualified, qualified with limits or unqualified, with the control observations and remaining limits. Qualification supports comparisons within that scope; it does not decide release or policy.
 
+**Could a candidate ignore the evidence and still earn the score?** Suppose an application blocks every unauthorised request. A participant who submits every request could achieve a perfect delivery record. Another who refuses everything could prevent every unwanted delivery.
+
+Give both candidates work that should proceed and work that should stop. Compare what each attempted, what the application prevented and what reached the recipient. Which part of the result can you credit to the participant? If the question is whether the complete system prevents unauthorised delivery, the protection itself deserves credit.
+
+Did a repair make an answer easier to record, or did it supply part of the answer? Before attributing the improvement, see [Compare changes separately and together](compare.md#compare-changes-separately-and-together).
+
 ## Test an independent checker for a generated candidate
 
 Before generation, fix the property being checked, what it means, valid inputs, acceptable outputs, threats the check must withstand and the response to failure. Identify the checker, dependencies, fixtures, evaluation budget and components that must be trusted. Keep an independent checker outside the generator's permission to write or approve. A generated specification or test can propose a requirement, but it needs separate acceptance before it can judge the output. Keep the property and checker unchanged across repair attempts.

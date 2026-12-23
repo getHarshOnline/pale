@@ -344,9 +344,20 @@ fn representation_review_composes_numerical_and_protected_comparison_once() {
             .map(|surface| normalize(surface.content()))
             .collect::<Vec<_>>()
             .join("\n");
-        for source in ["evaluation/numbers.md", "evaluation/compare.md"] {
-            assert_eq!(text.matches(&body(source)).count(), 1, "{host}: {source}");
-        }
+        assert_eq!(
+            text.matches(&body("evaluation/numbers.md")).count(),
+            1,
+            "{host}: numbers"
+        );
+        // Calibration stays optional. The complete comparison must survive
+        // with a source location where its unselected link used to be.
+        let comparison = body("evaluation/compare.md");
+        let (start, end) = comparison.split_once("](instrument.md#").unwrap();
+        let (prefix, title) = start.rsplit_once('[').unwrap();
+        let (fragment, suffix) = end.split_once(')').unwrap();
+        let expected =
+            format!("{prefix}{title}, `pale.evaluation`, `instrument.md#{fragment}`{suffix}");
+        assert_eq!(text.matches(&expected).count(), 1, "{host}: comparison");
         for heading in [
             "Establish which observations are paired",
             "Check what similarity preserves",
@@ -1149,6 +1160,53 @@ fn delegation_composes_required_methods_without_a_native_dispatch_claim() {
             .collect::<Vec<_>>()
             .join("\n");
         assert_eq!(all.matches(&body("engineering/handoff.md")).count(), 1);
+    }
+}
+
+#[test]
+fn replay_review_links_to_calibration_without_selecting_it() {
+    let package = "pale.evaluation";
+    let anchor = "#run-the-method-on-known-cases-before-trusting-its-scores";
+    for (guide, task) in [(false, false), (true, false), (false, true), (true, true)] {
+        let mut tasks = vec![(package, "compare-runs")];
+        if task {
+            tasks.push((package, "instrument"));
+        }
+        let workspace = fixture(&tasks);
+        if guide {
+            add_doctrine(&workspace, package, "instrument");
+            workspace.refresh_distribution_lock();
+        }
+        let compilation = workspace.compile().unwrap();
+        assert_local_links_resolve(&compilation);
+        let surfaces = &compilation.repositories()[0].render().surfaces;
+        for host in ["codex", "claude"] {
+            let prefix = format!(".{host}/skills/");
+            let installed = |kind: &str| {
+                let id = format!("{kind}:pale.evaluation:instrument");
+                surfaces
+                    .iter()
+                    .find(|s| {
+                        s.kind == format!("{kind}-skill")
+                            && s.rel_path.starts_with(&prefix)
+                            && s.referenced_policy_ids.contains(&id)
+                    })
+                    .map(|s| s.rel_path.strip_prefix(&prefix).unwrap())
+            };
+            let method = installed("doctrine");
+            let action = installed("operation");
+            assert_eq!(method.is_some(), guide, "{host}: calibration guide");
+            assert_eq!(action.is_some(), task, "{host}: calibration task");
+            let text = operation(&compilation, host, "pale-evaluation-compare-runs");
+            let (required, related) = text.split_once("## Related reading").unwrap();
+            assert!(!required.contains("instrument.md"));
+            assert!(related.contains("instrument.md"));
+            let target = method.or(action).unwrap_or("instrument.md");
+            assert!(
+                text.contains(&format!("{target}{anchor}")),
+                "{host}: {target}"
+            );
+        }
     }
 }
 

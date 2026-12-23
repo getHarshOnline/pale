@@ -19,6 +19,10 @@ Ask four questions:
 
 Check existing code, the standard library, platform facilities and maintained dependencies before building another mechanism. Reuse them when their meaning, version, permissions and failure behaviour fit. If reuse needs wrappers, compensating state and exceptions throughout the code, a focused local implementation may be easier to maintain. Familiarity alone is no reason to rebuild a maintained capability already available within the project's scope.
 
+A laboratory has no experiment for your question. Can it already prepare a trial, vary an input, collect observations and compare two outcomes? Follow an existing experiment from its entry point to its result. Give the new experiment the conditions and observations that make its question different. Let the laboratory perform the work it already owns.
+
+A one-off calculation may need only the original observations and a few lines of arithmetic. If the laboratory cannot express a distinction the experiment requires, establish where it fails before deciding whether to extend it.
+
 ## Compare the costs that will remain
 
 Consider whether each candidate fulfils the whole behaviour, how many concepts and dependencies it adds, what it costs to operate, who owns its data, how compatibility and recovery work, what must be tested, and what removing it later would require. Prefer one direct representation of state and a rule enforced at its owning interface over parallel state or conventions every caller must remember. Once replacement is complete and removal is authorised, retire the obsolete implementation instead of maintaining two meanings.

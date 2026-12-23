@@ -12,7 +12,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Check recurring behaviour after an AI-assisted change, allowing harmless variation while testing state, tool actions, cost and latency.
 - [Decide when an agent helps](<agents.md>) · `agents` <a id="method-agents"></a>
   Decide when an agent helps, how to divide its work, which tools it needs and how to check the result.
-  - Read as needed: [Design the tools and controls around an agent](<harness.md>), [Plan work that can continue across sessions](<plan.md>), [Check recurring behaviour after an AI-assisted change](<regression.md>).
+  - Read as needed: [Design the tools and controls around an agent](<harness.md>), [Plan work across owners, reviews or sessions](<plan.md>), [Check recurring behaviour after an AI-assisted change](<regression.md>).
 - [Decide whether to repeat an agent's work](<loops.md>) · `loops` <a id="method-loops"></a>
   Decide whether an agent's work should repeat, how to measure progress and when it must stop.
   - Uses · guide, task
@@ -43,8 +43,8 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Check which sources reached each person or agent, especially when work waits, permission changes or a smaller task can still proceed.
 - [Operate an agent over time](<operate.md>) · `operate` <a id="method-operate"></a>
   Operate an agent over time with clear ownership, permissions, observations, change checks and incident recovery.
-- [Plan work that can continue across sessions](<plan.md>) · `plan` <a id="method-plan"></a>
-  Plan work that can continue across sessions, with ordered inputs, permitted changes, owners, checks and restart points.
+- [Plan work across owners, reviews or sessions](<plan.md>) · `plan` <a id="method-plan"></a>
+  Plan work that crosses owners, reviews or sessions. Establish what each person needs from the others and how they can continue.
   - Uses · guide, task
   - For the task, first read [Give the next worker enough context to continue](<../engineering/handoff.md>).
 - [Review your own result before handing it back](<self-review.md>) · `self-review` <a id="method-self-review"></a>
@@ -70,7 +70,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Find a reusable lesson in completed work](#method-learning)
 - [Find where an agent run went wrong](#method-diagnose)
 - [Find why instructions were missed or context became costly](#method-context)
-- [Plan work that can continue across sessions](#method-plan)
+- [Plan work across owners, reviews or sessions](#method-plan)
 - [Review a search for better instructions](<instruction-search.md>) · `instruction-search` <a id="method-instruction-search"></a>
   Review how a search for better instructions uses examples, tests a draft and keeps it separate from the instructions in use.
   - Read first: [Check recurring behaviour after an AI-assisted change](<regression.md>).

@@ -14,6 +14,8 @@ Check the sources when preparing the handoff and again when the author or review
 
 A reviewer receives the correct folder and can open it. Did the reviewer receive the amendment that changed the terms? For each person or agent, compare what the owner selected with the copy captured and the version supplied. What did the reviewer open? What evidence shows which terms informed the decision? Check any resulting action with the system that carried it out. An access record alone leaves both use and effect open.
 
+An agent requests five sources. Its tool returns parts of three, including the opening of a procedure and the final checks. What happened to the conditions in between? Recover the missing passages and the two absent sources before relying on the procedure. A list of five requested paths can look identical in both attempts.
+
 A missing, stale, denied or oversized required input holds the dependent decision, unless an explicitly permitted narrower task can proceed. In the handoff, say which source role is missing and whose answer or evidence can resolve it. Judge a smaller input against the work it still supports.
 
 Test removal of every optional input, removal of one required source, a reference selected by the wrong owner and an insufficient context budget. Required roles must survive optional omissions, and a missing required source must remain visible to the recipient.

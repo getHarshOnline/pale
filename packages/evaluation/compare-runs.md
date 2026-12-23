@@ -8,7 +8,7 @@ outputs = ["Method and case versions used in the comparison.", "Control results 
 
 # Review a replay or notebook comparison
 
-Choose the comparison that answers the question: a deterministic property check, replay of one fixed stage, an end-to-end comparison or a separate causal study. Inspect the fixed method and case set before trusting scores. Verify that an independent reviewer can see the original criterion and candidate outputs.
+Choose the comparison that answers the question: a deterministic property check, replay of one fixed stage, an end-to-end comparison or a separate causal study. Inspect the fixed method and case set before trusting scores. If the scorer is new or has changed, try it on known cases before relying on its verdict. See [Check whether an evaluation method can support the decision](instrument.md#run-the-method-on-known-cases-before-trusting-its-scores). Verify that an independent reviewer can see the original criterion and candidate outputs.
 
 When reconstructing a comparison from saved reports or sheets, identify the observed rows and fields used by the criterion and scoring rule. Keep reference questions, expected answers, outputs and scored observations distinct. Compare the actual aggregation ranges and case identities on both sides. If coverage or scoring differs, report each result within its own scope. Claim improvement only after establishing a valid common comparison. Copying a worksheet or renaming a case derived from the same observation adds no independent evidence.
 
