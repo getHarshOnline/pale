@@ -14,6 +14,10 @@ Follow every branch, child workflow and error route. Give each model step the sm
 
 Run an ordinary case through review and inspect the result in the system that owns it, using an environment where those effects are permitted. Then try a stale decision, a duplicate callback, an ambiguous delivery and a replay child attempting a live effect. When no provider is connected, test a simulation of these cases and say which real paths remain untested.
 
+**Could the same result appear if the rule never ran?** A parcel already marked fragile still has that mark after a test. Inspect which branch ran. If the branch ran, the unchanged mark shows only that it stayed in place. Check charges, notifications and other effects separately. To test a first change, use an eligible parcel without the mark and a similar parcel that should stay unmarked. Read both before and after, and check which actor made any change. Keep first application open if every eligible example already has the mark.
+
+If one message concerns several jobs, [check which action each signal calls for](admit-signals.md). If a scheduled report looks current, [check how far its sources were read](rules.md#check-scheduled-runs-and-missed-run-recovery).
+
 In the workflow review or reply, show the affected systems and effects, the candidate and deployed versions, the result of each case, remaining gaps and how to recover safely. Give replayable cases to a separately chosen evaluator only with an allowed input snapshot and live effects disabled. Say separately what was approved and what actually changed. Finish when the requested cases answer whether this change is ready, or identify the specific missing check or decision. The usual mistake is to try only the ordinary case.
 
 ## Keep an unassessed check visible in a partial run

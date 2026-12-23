@@ -44,6 +44,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Check a workflow change before it goes live](<check.md>) · `check` <a id="method-check"></a>
   Check that a workflow change does what it should, including when things go wrong, before it goes live.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>), [Check operator review and permission to act](<human-review.md>).
+  - Read as needed: [Admit a signal as work only when it asks for a business action](<admit-signals.md>), [Check the applied rule, schedule and caller contract](<rules.md>).
 - [Check delegated work across independently owned systems](<delegation.md>) · `delegation` <a id="method-delegation"></a>
   Check dispatch prerequisites and each owner’s result in a delegated workflow.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>).

@@ -30,6 +30,10 @@ Specify whether missed occurrences run individually, combine into a limited set,
 
 Test delayed and repeated wake-ups, downtime beyond the backlog limit, an edit or cancellation racing due work, and an interrupted worker. For local-time schedules, include missing and repeated instants. Inspect accepted occurrences, attempt counts and applied effects separately. Schedule definitions, cancellation authority and durable workers belong to the adopting project.
 
+**How current is the report?** A dispatcher opens a freshly calculated shift summary at eight. The depot log was last checked at seven. A cancellation recorded at half past seven can still be missing. Compare when the event happened, how far the source was checked, when the summary was calculated and which shift it should cover. Hold an all-clear if a required interval is missing.
+
+When a later check finds the cancellation, keep its original time. Check whether a previous summary already covered it before reporting it as a late discovery. A second check of the same record adds no new event. An older job still awaiting collection can belong on every shift’s open list.
+
 <a id="keep-the-caller-contract-stable-across-implementations"></a>
 
 ## Check that a replacement preserves caller behaviour
