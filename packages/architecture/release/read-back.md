@@ -3,7 +3,6 @@ description = "Check the served release, compression and delivery at each destin
 uses = [{ scope = "local", resource_id = "release" }]
 
 [guide]
-exposure = "internal"
 +++
 
 # Read back the release and check the recovery path

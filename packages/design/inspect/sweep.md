@@ -4,7 +4,6 @@ uses = [{ scope = "local", resource_id = "inspect" }]
 see_also = [{ scope = "local", resource_id = "inspect/lenses" }]
 
 [guide]
-exposure = "internal"
 +++
 
 # Check the page before judging its treatment

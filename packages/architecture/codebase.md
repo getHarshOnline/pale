@@ -16,6 +16,8 @@ For a code tour, follow one execution or reasoning path in causal order. Point e
 
 Put the useful map in the requested handoff or reply: entry points, owning modules, contracts, conventions, commands, protected or generated files, open questions and a safe first change. Link the source and identify its revision so the next reader can spot stale observations. Stop when they can start the named task without inventing architecture or permission.
 
+If a proposed simplification removes a decision from the code, find who makes it now. Can someone starting with the same information still finish the job and recover from a mistake?
+
 ## Verify a derived code index against the selected source
 
 Use an index to answer a specific structural question. Find out which provider built it, for which repository and worktree, which completed build of the index (its generation) you are reading and which files it covers. Compare relevant indexed content with the actual source bytes. Account for excluded, omitted, failed and truncated files. A refresh acknowledgement, timestamp, status or matching file size does not prove which bytes were indexed.

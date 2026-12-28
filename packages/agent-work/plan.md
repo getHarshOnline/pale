@@ -16,6 +16,8 @@ Use this method when authorised work crosses sessions, owners or required review
 
 Read the intended outcome and exclusions, the current files and repository revision, limits on ownership and changes, time and cost budgets, acceptable risk, and the checks that will establish completion. Carry permissions already given with the plan. Keep disputed assumptions visible and say what a resumed session must check again.
 
+“How might we simplify this?” can still be a question. Identify what could settle it before assigning implementation. Separate work ready to start from work with a known dependency and work whose purpose you would have to guess.
+
 ## Give each part a result and a restart point
 
 Give each result its inputs, owner, permitted changes, expected artifact, acceptance check and point of return. Order the work by what each part needs. Work can proceed in parallel with separate write scopes and no outstanding dependency between the parts.

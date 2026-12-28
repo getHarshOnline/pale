@@ -25,6 +25,8 @@ Distinguish missing data, denial, timeout, malformed input, provider failure, st
 
 If one missing observation would separate the remaining causes, request it with the case identifier, its owner and what each possible result would establish. Evidence outside the permitted scope, data never retained and an observation nobody collected need different recovery steps; say which is missing.
 
+What happens when the check returns? A status check may only count the queue and its caller may send everything waiting. Inspect the full route, including automatic retries. If it cannot run alone, examine the saved state from outside the failing tool. Leave queued work in place until you establish what is still due, permitted and safe to repeat.
+
 Prefer replay of fixed inputs, contract inspection or changing one variable. Changing the prompt, model, tool and interface together obscures which correction mattered. A missing confirmation is no reason to repeat an irreversible action.
 
 ## Match recovery to what is known

@@ -37,6 +37,8 @@ Hold source cases and candidate outputs fixed while comparing rules. Use indepen
 
 Keep every original answer and guideline revision. An accepted equivalence mapping may support a separately identified derived comparison. Changed meaning or evidence requirements need fresh review under the new guideline before a reference can be accepted for it. If re-review is unavailable, report the coverage gap. Keep old comparisons reproducible and tie new membership and downstream claims to the new revision.
 
+When the accepted expectation changes, keep the original answer and verdict under the earlier rule. Reassess the same evidence under the new one. Which outcomes change solely because the rule changed? Leave a disputed expectation open until its owner settles it.
+
 ## Fix dataset membership for the comparison
 
 Fix item identities and revisions, input and reference digests (hashes of their exact bytes), membership and partition assignments. Identify dataset and schema revisions separately. Group related cases by source, subject or derivation where information could leak between partitions. Hold out whole groups when the claim requires independent generalization. Include prior tuning, threshold selection and prompt examples in that check. A renamed item, duplicate capture or corrected version may still belong to the same group.

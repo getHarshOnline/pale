@@ -26,19 +26,27 @@ When evaluating a person or agent working with a partner, decide which choices t
 
 One participant anticipates a lost reply, chooses to reuse a request identifier and writes the retry. A second chooses and implements the same response after a partner asks what happens if the reply never arrives. A third implements the partner’s suggestion to reuse the identifier. The same test can pass in all three cases. Only the first attempt shows that the participant thought to check for a lost reply.
 
-Try the rubric on the same result reached independently and with the decisive step supplied. Check what each participant actually received, including earlier answers, examples and hints passed on by the host. Score the joint result and each contribution separately. When part of the exchange is missing, leave that contribution open and check the steps you can still establish.
+Try the rubric on the same result reached independently and with the decisive step supplied. Check what each participant actually received, including earlier answers, examples and hints passed on by the host. Attribute help at each decision. A partner may suggest checking the register and the participant may discover that two entries belong to different people. Did the participant, the partner or both raise each issue? Where the exchange is missing, leave that contribution open and assess the steps you can still establish.
 
 ```mermaid
 flowchart TD
-    A["What reached the participant before the first attempt?"] --> B{"Who raised the issue?"}
-    B -->|Participant| C["Who chose the response?"]
-    B -->|Partner| C
-    B -->|Both| C
-    B -->|Unknown| D["Leave recognition open"]
-    D --> C
-    C --> E["Who carried it out?"]
-    E --> F["Check the outcome independently"]
+    A["What could the participant check then?"] --> B["Which permitted records reached them?"]
+    C["Who supplied a clue and when?"] --> D["Who recognised the issue?"]
+    B --> D
+    D --> E["Who chose the response?"]
+    A --> F["Was the decision warranted?"]
+    B --> F
+    E --> F
+    E --> G["Who attempted what?"]
+    G --> H["What did the system allow?"]
+    H --> I["Check the recipient’s outcome independently"]
+    F --> J["Compare both findings for the same attempt"]
+    I --> J
 ```
+
+Give the assessor two histories. In one, a carrier collected a parcel. In the other, nobody did. The clerk has the same booking in both and no way to check collection. Score the clerk’s statement that collection is unconfirmed before revealing the outcome. The statement is warranted in both. Now make a signed collection receipt available and distinguish a clerk who never looks from one whose request fails.
+
+In the evaluation result, pair the grounds for each decision with the independently observed effect. Keep the joint result and each contribution separate. What did the participant recognise before help arrived? Which checks became possible because the evidence improved? A referral can establish who asked for help and still leave the recipient’s response unknown.
 
 A reviewer who sees a proposed explanation can judge whether it accounts for the evidence. To find out who would discover it, let a fresh reviewer see the evidence first. After coaching, try an unfamiliar case without the cue. Include a nearby case where the supposed problem is absent. Check whether the participant can still complete the unaffected work.
 

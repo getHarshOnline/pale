@@ -21,6 +21,9 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Check deletion across copies, dependent views and backups without reviving removed data.
   - Uses · guide, task
   - For the task, first read [Plan and check a restore](<restore.md>).
+- [Check fork lineage and what a recipient can reach](<repo/delivery.md>) · `repo/delivery` <a id="method-repo/delivery"></a>
+  Use it to identify the canonical upstream, local mirror, maintained branch and consumer pin separately and to verify ancestry before advancing a mirror.
+  - Read first: [Choose a version-control workflow](<git.md>).
 - [Check identity and permissions across a binding](<identity.md>) · `identity` <a id="method-identity"></a>
   Check identity mappings, current permissions, role reassignment and revocation.
   - Read as needed: [Keep contract identity and permissions intact](<contracts/identities.md>).
@@ -31,6 +34,9 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Check snapshot coverage, removals and activation](<import.md>) · `import` <a id="method-import"></a>
   Check snapshot coverage, incomplete legacy records, quiet feeds, permitted removals and the generation consumers see.
   - Uses · guide, task
+- [Check standalone and integrated operation](<release/integrations.md>) · `release/integrations` <a id="method-release/integrations"></a>
+  Use it to check each claimed operating profile, standalone from a clean installation and integrated through a permitted provider binding.
+  - Read first: [Choose how to release, observe and recover](<release.md>).
 - [Check the backup and its restore target](<restore-target.md>) · `restore-target` <a id="method-restore-target"></a>
   Check backup reservations, link targets and the actual destination before and after restoration.
   - Read first: [Consume the exact bytes you verified](<verified-input.md>).
@@ -53,6 +59,9 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Check a restore against the minimum state the owner recorded independently of the backup, including permissions revoked since the backup.
   - Read first: [Consume the exact bytes you verified](<verified-input.md>).
   - Read as needed: [Check the commit and the next recovery path](<recovery/acceptance.md>).
+- [Choose a Git strategy from the actual repository state](<repo/strategy.md>) · `repo/strategy` <a id="method-repo/strategy"></a>
+  Use it before recommending Git commands, to identify the owner, worktree, branch, upstreams, protections and consumers and to keep the decisions separate.
+  - Read first: [Choose a version-control workflow](<git.md>).
 - [Choose a version-control workflow](<git.md>) · `git` <a id="method-git"></a>
   Choose a Git workflow, reassess older changes and follow pull requests through checks and integration.
   - Read as needed: [Check fork lineage and what a recipient can reach](<repo/delivery.md>), [Verify what the staged change contains](<repo/staging.md>), [Choose a Git strategy from the actual repository state](<repo/strategy.md>).
@@ -82,6 +91,10 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Identify the source, staged files and local dependencies a build, review or restore actually used.
 - [Keep application rules independent of infrastructure](<components.md>) · `components` <a id="method-components"></a>
   Keep application rules independent of adapters and check tenant isolation in storage and retrieval.
+- [Keep meaning and effects through translation](<contracts/translation.md>) · `contracts/translation` <a id="method-contracts/translation"></a>
+  Check that meaning and effects survive when a consumer interprets a contract, a relay rewrites a record or an export selects part of a source.
+  - Read first: [Evolve a shared contract with its consumers](<contracts.md>).
+  - Read as needed: [Check what an export includes and omits](<export.md>), [Verify the meaning preserved across an edge](<meaning.md>), [Verify what an intermediary preserves when it writes](<record-writes.md>).
 - [Keep the reasons for an architecture decision](<decisions.md>) · `decisions` <a id="method-decisions"></a>
   Write down a lasting design decision on the repository’s decisions page: the question, what pushed on it at the time, the real alternatives, the evidence, why this one, what it costs and which earlier decision it replaces.
   - Uses · guide, task
@@ -104,6 +117,9 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Prove that the live state, history and independent backup remain recoverable before retiring a copy.
   - Read first: [Check recovered historical records](<historical-records.md>).
   - Read as needed: [Check the commit and the next recovery path](<recovery/acceptance.md>), [Retire a route only after its replacement passes its own gate](<retire-route.md>).
+- [Read back the release and check the recovery path](<release/read-back.md>) · `release/read-back` <a id="method-release/read-back"></a>
+  Check the served release, compression and delivery at each destination. Choose recovery from the changes that actually committed.
+  - Read first: [Choose how to release, observe and recover](<release.md>).
 - [Rebuild a serialized container in its original order](<ordered-records.md>) · `ordered-records` <a id="method-ordered-records"></a>
   Rebuild a container from its original ordered members and serializer settings.
   - Read first: [Check recovered historical records](<historical-records.md>).
@@ -195,7 +211,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   - The task can call on the role from [Review an architecture independently](<architecture-review.md>).
 - [Review a fork and its consumer](<fork-review.md>) · `fork-review` <a id="method-fork-review"></a>
   Check a fork’s source, refs, transport and the version its consumer actually uses.
-  - Read first: [Choose a version-control workflow](<git.md>).
+  - Read first: [Check fork lineage and what a recipient can reach](<repo/delivery.md>).
 - [Review a live status view](<diagnostics.md>) · `diagnostics` <a id="method-diagnostics"></a>
   Check that a live status view respects permissions, preserves meaning and shows recovery accurately.
   - Read first: [Verify the meaning preserved across an edge](<meaning.md>).
@@ -229,14 +245,6 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Use it to identify the device, firmware, site, gateway and consumer revision, and to observe reachability, event capture, buffering and delivery separately.
   - Uses · guide (internal)
   - Read first: [Choose how to release, observe and recover](<release.md>).
-- [Check fork lineage and what a recipient can reach](<repo/delivery.md>) · `repo/delivery` <a id="method-repo/delivery"></a>
-  Use it to identify the canonical upstream, local mirror, maintained branch and consumer pin separately and to verify ancestry before advancing a mirror.
-  - Uses · guide (internal)
-  - Read first: [Choose a version-control workflow](<git.md>).
-- [Check standalone and integrated operation](<release/integrations.md>) · `release/integrations` <a id="method-release/integrations"></a>
-  Use it to check each claimed operating profile, standalone from a clean installation and integrated through a permitted provider binding.
-  - Uses · guide (internal)
-  - Read first: [Choose how to release, observe and recover](<release.md>).
 - [Check the commit and the next recovery path](<recovery/acceptance.md>) · `recovery/acceptance` <a id="method-recovery/acceptance"></a>
   Before accepting recovered state, moving a recovery marker or retiring a copy.
   - Uses · guide (internal)
@@ -251,10 +259,6 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Use it before startup or cleanup, to identify the executable, instance, supervisor and process identity before signalling anything.
   - Uses · guide (internal)
   - Read first: [Choose how to release, observe and recover](<release.md>).
-- [Choose a Git strategy from the actual repository state](<repo/strategy.md>) · `repo/strategy` <a id="method-repo/strategy"></a>
-  Use it before recommending Git commands, to identify the owner, worktree, branch, upstreams, protections and consumers and to keep the decisions separate.
-  - Uses · guide (internal)
-  - Read first: [Choose a version-control workflow](<git.md>).
 - [Compare actual behaviour across contract profiles](<contracts/profiles.md>) · `contracts/profiles` <a id="method-contracts/profiles"></a>
   For protocol adapters, inherited behaviour or operator settings that make one contract behave differently by profile.
   - Uses · guide (internal)
@@ -265,15 +269,6 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   - Uses · guide (internal)
   - Read first: [Evolve a shared contract with its consumers](<contracts.md>).
   - Read as needed: [Check the contract version before integration](<contract-version.md>), [Check identity and permissions across a binding](<identity.md>), [Verify identity across generated names and locators](<names.md>), [Separate terminology from compatibility identifiers](<terminology.md>).
-- [Keep meaning and effects through translation](<contracts/translation.md>) · `contracts/translation` <a id="method-contracts/translation"></a>
-  Check that meaning and effects survive when a consumer interprets a contract, a relay rewrites a record or an export selects part of a source.
-  - Uses · guide (internal)
-  - Read first: [Evolve a shared contract with its consumers](<contracts.md>).
-  - Read as needed: [Check what an export includes and omits](<export.md>), [Verify the meaning preserved across an edge](<meaning.md>), [Verify what an intermediary preserves when it writes](<record-writes.md>).
-- [Read back the release and check the recovery path](<release/read-back.md>) · `release/read-back` <a id="method-release/read-back"></a>
-  Check the served release, compression and delivery at each destination. Choose recovery from the changes that actually committed.
-  - Uses · guide (internal)
-  - Read first: [Choose how to release, observe and recover](<release.md>).
 - [Rebuild archive containers and shared storage](<recovery/containers.md>) · `recovery/containers` <a id="method-recovery/containers"></a>
   When recovering archives, ordered streams or records that share physical storage.
   - Uses · guide (internal)

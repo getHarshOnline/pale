@@ -3,7 +3,6 @@ description = "Use it to check each claimed operating profile, standalone from a
 uses = [{ scope = "local", resource_id = "release" }]
 
 [guide]
-exposure = "internal"
 +++
 
 # Check standalone and integrated operation

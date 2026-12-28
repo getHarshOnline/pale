@@ -30,6 +30,9 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Check the solver's emitted candidate, its feasibility and what the search actually proves.
   - Uses · guide, task
   - Read first: [Check numerical results against independent references](<numbers.md>).
+- [Check trace coverage, sampling and review costs](<runs/coverage.md>) · `runs/coverage` <a id="method-runs/coverage"></a>
+  Compare recurring failures across periods and account for every assigned case, the sample reviewed and its cost.
+  - Read first: [Trace evaluation inputs and compare runs](<runs.md>).
 - [Check trace identities, datasets and scores](<langfuse.md>) · `langfuse` <a id="method-langfuse"></a>
   Check trace identities, dataset membership and score targets.
   - Uses · guide, stack
@@ -37,7 +40,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   - For the guide, consult [Use Langfuse's skill and native tools](<langfuse-tools.md>), [Trace evaluation inputs and compare runs](<runs.md>) as needed.
   - For the stack, consult [Trace evaluation inputs and compare runs](<runs.md>) as needed.
 - [Check what an analysis counts](<rows.md>) · `rows` <a id="method-rows"></a>
-  Check what an analysis counts, how rows join and how totals and denominators reconcile.
+  Reconcile what was due with what arrived. Check what each row represents, how rows join and which totals and denominators agree.
 - [Check whether an evaluation method can support the decision](<instrument.md>) · `instrument` <a id="method-instrument"></a>
   Test evaluation controls, thresholds and rubric examples, and state what comparisons they support.
   - Uses · guide, task
@@ -50,6 +53,9 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Compare changes separately and together](<compare.md>) · `compare` <a id="method-compare"></a>
   Compare changes separately and together under matched conditions, with independent acceptance evidence.
   - Read as needed: [Check whether an evaluation method can support the decision](<instrument.md>).
+- [Identify which release, method and run support the claim](<runs/identity.md>) · `runs/identity` <a id="method-runs/identity"></a>
+  Match each claim to the release, runtime and permission evidence that can establish it.
+  - Read first: [Trace evaluation inputs and compare runs](<runs.md>).
 - [Keep a candidate's review history](<review.md>) · `review` <a id="method-review"></a>
   Fix the candidate and brief, separate production from review, and preserve findings, responses and stopping reasons.
 - [Make decision notebooks reproducible](<notebook.md>) · `notebook` <a id="method-notebook"></a>
@@ -102,15 +108,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 
 ## Other supporting resources
 
-- [Check trace coverage, sampling and review costs](<runs/coverage.md>) · `runs/coverage` <a id="method-runs/coverage"></a>
-  Use it to keep every assigned case in the fixed comparison and to separate coverage, sampling and spending.
-  - Uses · guide (internal)
-  - Read first: [Trace evaluation inputs and compare runs](<runs.md>).
 - [Freeze the decision-time inputs for a fair replay](<runs/inputs.md>) · `runs/inputs` <a id="method-runs/inputs"></a>
   Fix the inputs available at decision time for a fair replay.
-  - Uses · guide (internal)
-  - Read first: [Trace evaluation inputs and compare runs](<runs.md>).
-- [Identify which release, method and run support the claim](<runs/identity.md>) · `runs/identity` <a id="method-runs/identity"></a>
-  Use it to match each claim to the release, runtime and permission evidence that can establish it.
   - Uses · guide (internal)
   - Read first: [Trace evaluation inputs and compare runs](<runs.md>).

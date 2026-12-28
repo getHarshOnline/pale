@@ -1,6 +1,8 @@
 +++
-description = "Keep each party\u2019s role, outstanding commitments and permission for the requested work clear."
+description = "Check each party’s role, what is still owed, who may act and who relies on earlier advice."
 uses = [{ scope = "local", resource_id = "review" }]
+
+[guide]
 
 [task]
 outputs = ["In the assessment: who introduced, contracted, delivered and was paid, what remains due, what may proceed and who can settle each change.", "When the assignment includes maintaining the account: the authorised updates to the engagement record and each owner's work list."]
@@ -21,6 +23,25 @@ Carry the owner's settled decisions and permissions into the task. An outstandin
 Compare the requested step with the agreed responsibilities and limits. Continue work already authorised within that scope. Ask the responsible person only about a missing choice or a change that the existing agreement does not cover; explain the exact difference and why it matters. Do the independent preparation that is already permitted while that choice remains open.
 
 Discovery, source access, testing, delivery and publication each have their own scope. An agreement to discuss work may leave access or delivery terms open. State what can be assessed from the available evidence and which observation needs further access. For a read-only review, keep customer contact, edits to client systems, spending, staffing commitments and publication within their separately granted permissions.
+
+## What can the customer still count on?
+
+You told a venue it could release the spare van. The driver’s report covered yesterday’s route. The corrected report comes at three. The venue must choose by noon. Would finishing the investigation at three be good service?
+
+```mermaid
+flowchart TD
+    A["What did we agree to deliver?"] --> C{"Do the results together support what we said?"}
+    B["What reached the customer, by which route?"] --> C
+    C -->|Yes| D["Keep the assurance within its scope"]
+    C -->|Uncertain or contradicted| E["Who will act on it, and by when?"]
+    E --> F["Get the correction to them through the authorised person"]
+    F --> G["Check what reached them and what is still queued"]
+    G --> H["Settle the outstanding work and update the assurance"]
+```
+
+Tell the person who can reach the venue what is in doubt before the option expires. The venue decides about the van. Check that the correction arrived in time. A message in an outbox leaves receipt open. If the venue already knows and has chosen to wait, respect its decision. When the report arrives, restore or revise the assurance and check for an earlier instruction still awaiting execution.
+
+If a dispatcher rescued this delivery, who has to remember next time? The same receipt could follow a one-off exception, a standing change or a bypass of a rule still in force. Check the owner’s decision and what the next run will do before promising a repeat.
 
 ## Carry unfinished work through a pause or handoff
 

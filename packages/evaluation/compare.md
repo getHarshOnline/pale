@@ -22,6 +22,8 @@ Who proposed the candidates, scored them and judged them suitable? Identify shar
 | Was the test case really new? | [Trace earlier exposure](#check-what-the-candidate-saw-before-calling-a-score-held-out) |
 | Did our action cause the difference? | [Check the intervention](#check-an-intervention-claim) |
 
+Before retiring a check because the average improved, trace the gain to individual cases. Could the difficult cases have stopped arriving? Compare the same cases under the earlier check and look for a failure that only it could see.
+
 ## Compare providers without changing which answer controls the work
 
 Declare the comparison mode, assignment unit, experiment identity and input revision before making calls. Keep the production answer separate from answers collected only for comparison. These three modes answer different questions:

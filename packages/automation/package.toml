@@ -5,7 +5,7 @@ schema_version = 1
 title = "Automation"
 description = "Build and compare workflows, check their effects and retries, and bring in human review when a decision needs it."
 compatible_compilers = ["pale-surface@1"]
-dependencies = [{ id = "pale.engineering", version = "0.2.1" }, { id = "pale.model-work", version = "0.2.4" }, { id = "pale.architecture", version = "0.2.0" }]
+dependencies = [{ id = "pale.engineering", version = "0.2.1" }, { id = "pale.model-work", version = "0.2.4" }, { id = "pale.architecture", version = "0.2.0" }, { id = "pale.evaluation", version = "0.2.3" }]
 sources = [
   { path = "effects/deliver-and-reconnect.md", role = "documentation" },
   { path = "effects/commit-and-retry.md", role = "documentation" },
@@ -44,6 +44,7 @@ resources = [
   { id = "appsmith", kind = "doctrine", definition_source = "appsmith.md", exposure = "exported" },
   { id = "appsmith", kind = "stack", definition_source = "appsmith.md", exposure = "exported" },
   { id = "callbacks", kind = "doctrine", definition_source = "callbacks.md", exposure = "exported" },
+  { id = "check", kind = "doctrine", definition_source = "check.md", exposure = "exported" },
   { id = "check", kind = "operation", definition_source = "check.md", exposure = "exported" },
   { id = "delegation", kind = "operation", definition_source = "delegation.md", exposure = "exported" },
   { id = "delivery", kind = "doctrine", definition_source = "delivery.md", exposure = "exported" },

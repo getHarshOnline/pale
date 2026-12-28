@@ -202,18 +202,63 @@ fn each_governance_policy_renders_independently_with_its_closing_questions() {
 #[test]
 fn each_product_method_renders_independently_in_its_declared_uses() {
     let (entries, links) = check_independent_entries("product");
-    assert_eq!(entries, 6);
-    assert!(
-        links > 0,
-        "task-specific Research prerequisites must resolve"
-    );
+    assert_eq!(entries, 8);
+    assert!(links > 0, "exercise Research and Evaluation prerequisites");
 }
 
 #[test]
 fn each_business_method_renders_independently_in_its_declared_uses() {
     let (entries, links) = check_independent_entries("business");
-    assert_eq!(entries, 8);
+    assert_eq!(entries, 9);
     assert!(links > 8, "exercise shared review and task prerequisites");
+}
+
+#[test]
+fn each_selected_task_has_its_own_required_guides_without_enabling_other_tasks() {
+    for (package, id, required) in [
+        ("pale.product", "progress", &["evaluation-rows"][..]),
+        ("pale.agent-work", "workspace", &["agent-work-operate"][..]),
+        (
+            "pale.architecture",
+            "fork-review",
+            &["architecture-repo-delivery-"][..],
+        ),
+        ("pale.business", "engagement", &["business-review"][..]),
+        (
+            "pale.automation",
+            "check",
+            &["automation-workflow", "automation-human-review"][..],
+        ),
+    ] {
+        let fixture = isolated_entry(package, "operation", id);
+        let compilation = fixture.compile().unwrap();
+        let surfaces = &compilation.repositories()[0].render().surfaces;
+        for host in ["codex", "claude"] {
+            let slug = format!("{}-{id}", package.replace('.', "-"));
+            let task = operation(&compilation, host, &slug);
+            let links = task.split_once("## Read first\n\n").unwrap().1;
+            let links = links.split("\n\n").next().unwrap();
+            assert_eq!(
+                links.matches("/SKILL.md").count(),
+                required.len(),
+                "{links}"
+            );
+            for guide in required {
+                let prefix = format!("../pale-doctrine-pale-{guide}");
+                assert!(links.contains(&prefix), "{host} {slug}: {links}");
+            }
+            let prefix = format!(".{host}/skills/pale-op-");
+            assert_eq!(
+                surfaces
+                    .iter()
+                    .filter(|s| s.rel_path.starts_with(&prefix) && s.rel_path.ends_with("/SKILL.md"))
+                    .count(),
+                1,
+                "{host}: {slug}"
+            );
+        }
+        assert_local_links_resolve(&compilation);
+    }
 }
 
 #[test]
@@ -324,21 +369,21 @@ fn each_model_work_method_renders_independently_in_its_declared_uses() {
 #[test]
 fn each_evaluation_method_renders_independently_in_its_declared_uses() {
     let (entries, links) = check_independent_entries("evaluation");
-    assert_eq!(entries, 28);
+    assert_eq!(entries, 30);
     assert!(links > 20, "exercise links across the isolated entries");
 }
 
 #[test]
 fn each_automation_method_renders_independently_with_its_required_reading() {
     let (entries, links) = check_independent_entries("automation");
-    assert_eq!(entries, 14);
+    assert_eq!(entries, 15);
     assert!(links > 20, "exercise links across the isolated entries");
 }
 
 #[test]
 fn each_agent_work_method_renders_independently_in_its_declared_uses() {
     let (entries, links) = check_independent_entries("agent-work");
-    assert_eq!(entries, 29);
+    assert_eq!(entries, 30);
     assert!(links > 0, "exercise links across the isolated entries");
 }
 
@@ -352,13 +397,13 @@ fn each_publication_method_renders_independently_in_its_declared_uses() {
 #[test]
 fn each_architecture_method_renders_independently_in_its_declared_uses() {
     let (entries, links) = check_independent_entries("architecture");
-    assert_eq!(entries, 68);
+    assert_eq!(entries, 73);
     assert!(links > 0, "exercise links across the isolated entries");
 }
 
 #[test]
 fn each_design_method_renders_independently_in_its_declared_uses() {
     let (entries, links) = check_independent_entries("design");
-    assert_eq!(entries, 51);
+    assert_eq!(entries, 52);
     assert!(links > 0, "exercise Design reading links");
 }

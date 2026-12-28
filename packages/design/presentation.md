@@ -18,6 +18,8 @@ Use this when the same subject appears in an index, article, figure, search resu
 | Compare emitted payloads or a fallback | [Check what the reader receives in each form](presentation/compare-forms.md) |
 | Decide the page’s main task and which tools to show | [Choose the presentation from the reader’s task](presentation/choose-a-reading-mode.md) |
 
+Play the exported slides in order. When a diagram builds over several steps, can the audience see what changed before the conclusion appears? Check the reading order and the version where all the steps appear at once.
+
 ## Before handing off
 
 - [ ] Do the facts, qualifications and relationships survive each affected version?

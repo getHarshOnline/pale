@@ -1,8 +1,10 @@
 +++
-description = "Check that a workflow change does what it should, including when things go wrong, before it goes live."
+description = "Before a workflow goes live, check failures, manual intervention and what a rehearsal leaves for the next run."
+uses = [{ scope = "local", resource_id = "workflow" }, { scope = "local", resource_id = "human-review" }]
+
+[guide]
 
 [task]
-uses = [{ scope = "local", resource_id = "workflow" }, { scope = "local", resource_id = "human-review" }]
 outputs = ["In the reply: what the workflow changes and who owns each change", "The version checked, where it runs, what each case showed and what was not checked", "How to undo it and which cases are safe to replay"]
 +++
 
@@ -19,6 +21,19 @@ Run an ordinary case through review and inspect the result in the system that ow
 If one message concerns several jobs, [check which action each signal calls for](admit-signals.md). If a scheduled report looks current, [check how far its sources were read](rules.md#check-scheduled-runs-and-missed-run-recovery).
 
 In the workflow review or reply, show the affected systems and effects, the candidate and deployed versions, the result of each case, remaining gaps and how to recover safely. Give replayable cases to a separately chosen evaluator only with an allowed input snapshot and live effects disabled. Say separately what was approved and what actually changed. Finish when the requested cases answer whether this change is ready, or identify the specific missing check or decision. The usual mistake is to try only the ordinary case.
+
+## Did a practice run change tomorrow’s work?
+
+```mermaid
+flowchart TD
+    A["A job comes due"] --> B{"What does the collector find?"}
+    B -->|Nothing| C["Observe the first unattended attempt"]
+    B -->|Practice draft| D["Check whether the draft hides work still due"]
+    B -->|Confirmed receipt for this job| E["Keep the result and prevent a duplicate"]
+    B -->|Uncertain attempt| F["Reconcile before another attempt"]
+```
+
+Compare the same job with and without a rehearsal in its history. A preview can send nothing and still reserve the number the collector checks. A successful manual run and an unattended run that correctly leaves an ineligible job alone still leave the first eligible unattended run untested. Interrupt it and resume. Does the collector finish the outstanding job exactly once and leave a confirmed delivery alone?
 
 ## Keep an unassessed check visible in a partial run
 

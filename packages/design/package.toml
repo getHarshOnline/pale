@@ -217,7 +217,7 @@ sources = [
 ]
 resources = [
   { id = "inspect/lenses", kind = "doctrine", definition_source = "inspect/lenses.md", exposure = "internal" },
-  { id = "inspect/sweep", kind = "doctrine", definition_source = "inspect/sweep.md", exposure = "internal" },
+  { id = "inspect/sweep", kind = "doctrine", definition_source = "inspect/sweep.md", exposure = "exported" },
   { id = "editing/record-a-demo", kind = "doctrine", definition_source = "editing/record-a-demo.md", exposure = "internal" },
   { id = "films/choose-a-mechanism", kind = "doctrine", definition_source = "films/choose-a-mechanism.md", exposure = "internal" },
   { id = "brand", kind = "doctrine", definition_source = "brand.md", exposure = "exported" },

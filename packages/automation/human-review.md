@@ -14,6 +14,8 @@ Operational approvals and evaluation annotations may share delivery and recovery
 
 <a id="qualify-operator-queue-selection-and-action"></a>
 
+“Walk me through the change” asks for an explanation. When a choice is due, show what accepting it would permit, which alternatives remain and how to decline. Verify that opening the walkthrough leaves the decision open.
+
 ## Check which work appears in the operator's queue
 
 Identify whose queue it is, what makes a row eligible and which policy orders the rows. Keep assigned work, requests raised by the viewer, missing input they owe and available work separate where they answer different questions. Apply visibility rules before ranking, counting or pagination. Use the owning policy for status, due time, priority, tie-breaks and freshness, and show why an item appears or needs attention. A display preference cannot change the source system's priority or permission rules.

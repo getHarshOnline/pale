@@ -3,7 +3,6 @@ description = "Use it before recommending Git commands, to identify the owner, w
 uses = [{ scope = "local", resource_id = "git" }]
 
 [guide]
-exposure = "internal"
 +++
 
 # Choose a Git strategy from the actual repository state

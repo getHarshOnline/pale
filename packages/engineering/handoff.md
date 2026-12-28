@@ -15,6 +15,8 @@ Name the goal, recipient, constraints, scope and exclusions. Point to the source
 
 Suppose the owner approved sending yesterday’s draft to one customer. Pass on the instruction, the version, the recipient and any conditions. The next worker can rely on that approval for the same action. A revised offer or a second recipient needs its own basis.
 
+If the handoff says to wait for an attachment, find out who required it. Suppose a colleague suggested waiting and the owner later agreed to send the attachment separately. Does any independent requirement still apply? Check whether the correction reached everyone still relying on the earlier advice. Even when the next action stays the same, pass on any change in what the recipient can promise.
+
 In the requested brief or handoff message, include what the recipient needs:
 
 - the exact revision or local state and how to reproduce it;

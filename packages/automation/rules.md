@@ -2,6 +2,7 @@
 description = "Check applied rules, scheduled runs and the evidence needed to move from shadow decisions to automation."
 
 uses = [{ scope = "local", resource_id = "workflow" }]
+see_also = [{ scope = "external", resource = { package_id = "pale.evaluation", resource_id = "runs/identity" } }]
 
 [guide]
 +++
@@ -16,7 +17,7 @@ Keep the requested or assigned policy separate from the exact revision and rule 
 
 Use a fallback or override when the declared policy or responsible owner’s decision permits it, and carry that permission forward. Record why it ran, which rule governed and which requested path was unavailable. If the caller requires the requested policy and it cannot be established, refuse the transition. A successful state change, assignment label or current default cannot establish which rule was used historically.
 
-Commit the applied-rule evidence with the accepted state and transition. Identify downstream notifications separately. Test a changed assignment, missing variant, old decision racing a new policy or state revision, and failure after the state write but before history commits. Read accepted state and history together. Preserve earlier observations with ambiguous attribution and leave their applied rule unresolved. When interpreting them in an experiment, use `pale.evaluation` resource `runs`, then its “Identify which release, method and run support the claim” guide, especially “Separate assigned policy from observed execution”, before crediting an outcome.
+Commit the applied-rule evidence with the accepted state and transition. Identify downstream notifications separately. Test a changed assignment, missing variant, old decision racing a new policy or state revision, and failure after the state write but before history commits. Read accepted state and history together. Preserve earlier observations with ambiguous attribution and leave their applied rule unresolved. Before crediting an experimental outcome to a rule, check which rule actually ran. See “Separate assigned policy from observed execution” in the Evaluation guide “Identify which release, method and run support the claim”.
 
 <a id="qualify-scheduled-occurrences-and-recovery"></a>
 

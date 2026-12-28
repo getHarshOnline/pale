@@ -36,6 +36,8 @@ For each relevant local dependency, inspect the resolver's actual manifest and p
 
 Test a different sibling tree at the same path under the same manifest and lock. Require the source check to detect it even if outputs or tests agree. Include missing or shadowed local inputs where possible. If release promises standalone installation, test distributed source with sibling checkouts absent. The owner defines source pins and release requirements.
 
+Before recommending removal, find consumers chosen during a build or loaded by name at runtime. Compare the delivered size and behaviour with the replacement in place. A shorter dependency list can still ship two copies.
+
 ## Rebuild a worktree from its captured layers
 
 Specify required recovery before choosing a capture. List history and refs, index state when staging matters, and working paths, including untracked records and deletions. A commit or bundle may preserve history while omitting later working bytes. A patch may preserve edits without their base, untracked files or staged version. State what each component reconstructs and excludes.

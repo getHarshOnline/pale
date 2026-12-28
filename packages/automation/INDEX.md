@@ -12,6 +12,11 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Decide whether an incoming signal asks for a business action, and give admitted work an owner, a deadline and an escalation.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>).
   - Read as needed: [Check operator review and permission to act](<human-review.md>).
+- [Check a workflow change before it goes live](<check.md>) · `check` <a id="method-check"></a>
+  Before a workflow goes live, check failures, manual intervention and what a rehearsal leaves for the next run.
+  - Uses · guide, task
+  - Read first: [Trace workflow identity, effects and replay](<workflow.md>), [Check operator review and permission to act](<human-review.md>).
+  - Read as needed: [Admit a signal as work only when it asks for a business action](<admit-signals.md>), [Check the applied rule, schedule and caller contract](<rules.md>).
 - [Check an Appsmith application and its operator journey](<appsmith.md>) · `appsmith` <a id="method-appsmith"></a>
   Check an Appsmith application, its saved revision and the operator journey.
   - Uses · guide, stack
@@ -28,6 +33,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Check the applied rule, schedule and caller contract](<rules.md>) · `rules` <a id="method-rules"></a>
   Check applied rules, scheduled runs and the evidence needed to move from shadow decisions to automation.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>).
+  - Read as needed: [Identify which release, method and run support the claim](<../evaluation/runs/identity.md>).
 - [Commit results once and retry from durable state](<retry.md>) · `retry` <a id="method-retry"></a>
   Use it to apply the command-retry method to queue expiry, final results, queued prerequisites, reporting and a shared allowance for provider calls.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>), [Check commands that may be retried](<../architecture/retry.md>).
@@ -36,15 +42,12 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Use it when delivery depends on a source commit, to record the occurrence in that transaction and keep the source record, attempt, acknowledgement and effect distinct.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>).
 - [Trace workflow identity, effects and replay](<workflow.md>) · `workflow` <a id="method-workflow"></a>
-  Trace a workflow from request to recorded result, including retries and replay.
+  Trace a request to its result through ordinary routes, retries and replay. Find who makes each decision.
   - Read as needed: [Check callbacks and destination identity](<callbacks.md>), [Deliver committed occurrences and recover history](<delivery.md>), [Commit results once and retry from durable state](<retry.md>), [Check the applied rule, schedule and caller contract](<rules.md>).
 
 ## Tasks
 
-- [Check a workflow change before it goes live](<check.md>) · `check` <a id="method-check"></a>
-  Check that a workflow change does what it should, including when things go wrong, before it goes live.
-  - Read first: [Trace workflow identity, effects and replay](<workflow.md>), [Check operator review and permission to act](<human-review.md>).
-  - Read as needed: [Admit a signal as work only when it asks for a business action](<admit-signals.md>), [Check the applied rule, schedule and caller contract](<rules.md>).
+- [Check a workflow change before it goes live](#method-check)
 - [Check delegated work across independently owned systems](<delegation.md>) · `delegation` <a id="method-delegation"></a>
   Check dispatch prerequisites and each owner’s result in a delegated workflow.
   - Read first: [Trace workflow identity, effects and replay](<workflow.md>).

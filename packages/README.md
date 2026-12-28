@@ -25,6 +25,8 @@ You can read the methods directly today. Delivering the right method to a workin
 | Review a risk, control or claim before relying on it | [Assurance](assurance/INDEX.md) |
 | Frame a money question, project what fails first, or close an owner's books for review | [Finance](finance/INDEX.md) |
 
+**Has the question changed?** When a queue empties, [account for the work due](evaluation/rows.md). If a rehearsal could have hidden a real job, [check the next run](automation/check.md). When the scope grows, [measure progress](product/progress.md) and ask [who is relying on the earlier figure](business/engagement.md).
+
 ## Use the pages directly
 
 **Did you arrive at a particular paragraph?** Keep your place. Find the page in its family’s `INDEX.md` by title or by its path within the family without `.md`. A link can take you straight past something you need to read first.

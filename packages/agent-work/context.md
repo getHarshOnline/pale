@@ -18,11 +18,27 @@ A library’s old catalogue has 600 entries, one per copy. The agent opens the i
 
 **What did the agent have when it accepted the count?** Trace the instructions in force, the skill descriptions the host showed, the skill chosen and the passages and evidence that reached the agent. Check for a trigger that fits too many tasks, a broken link, a missed source or an optional step treated as compulsory.
 
-With only the totals, the agent could say how many entries there were. To check which copies made it across, it needed both lists. If it missed the passage about matching copy numbers, try linking to it where the reader checks the count. If it already had the passage and both lists, try showing how a duplicate can conceal an omission.
+With only the totals, the agent could say how many entries there were. To check which copies made it across, it needed both lists. First check the assessment itself. Would it give full marks to a report of a complete import even with the atlas missing? Would it penalise the agent for counting rows when the librarian asked only for the size of the catalogue?
+
+```mermaid
+flowchart TD
+    A{"Does the assessment test the task?"} -->|No| B["Correct the assessment"]
+    A -->|Yes| C{"Could the agent check the facts?"}
+    C -->|No| D["Find permitted evidence or leave the claim open"]
+    C -->|Yes| E{"Did the guidance reach the agent?"}
+    E -->|No| F["Trace selection, links and delivery"]
+    E -->|Yes| G{"Did the agent recognise when to use it?"}
+    G -->|No| H["Try a cue at the decision"]
+    G -->|Yes| I{"Could the guidance settle the question?"}
+    I -->|No| J["Improve the method or example"]
+    I -->|Yes| K["Compare the decision, attempt and actual effect"]
+```
+
+Treat each explanation as a possibility to check. If the agent looked for the passage about matching copy numbers and missed it, try linking to it where the reader checks the count. If the agent had the passage and both lists, try showing how a duplicate can conceal an omission. If it identified the missing copy and requested a repair, could the importer restore just that copy? A missing account of the attempt leaves the cause open.
 
 A librarian asks which copy numbers are missing. The agent identifies the missing atlas. **Who thought to ask?** Check the brief, index, reminders and earlier replies. What had the agent noticed before the first hint? Who proposed the check and chose the repair? If the exchange is missing, leave those questions open. Once the agent has seen this example, a second catalogue with different numbers may only test recall. For an unaided attempt, keep a genuinely unfamiliar case out of the guidance and check what the host passed on.
 
-Make the smallest change the evidence supports where the problem arose. Preserve instruction priority, permissions, required sources and checks. Compare fresh attempts with the original and revised guidance under the same conditions. Check that neither attempt receives the other’s answer. Vary one clue at a time. If you change when the guidance appears, include a nearby task that should take another route. Someone measuring the size of the catalogue may need only the row count. Compare the routes, avoidable work and delivered results. For design work, compare the rendered results with the same selected originals and states.
+Make the smallest change the evidence supports where the problem arose. Preserve instruction priority, permissions, required sources and checks. Compare fresh attempts with the original and revised guidance under the same conditions. Check that neither attempt receives the other’s answer. Vary one clue at a time. If you change when the guidance appears, include a nearby task that should take another route, such as measuring the size of the catalogue. Compare the routes, avoidable work and delivered results. For design work, compare the rendered results with the same selected originals and states.
 
 ## Measure the context in use
 

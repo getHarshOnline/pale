@@ -1,5 +1,5 @@
 +++
-description = "Trace a workflow from request to recorded result, including retries and replay."
+description = "Trace a request to its result through ordinary routes, retries and replay. Find who makes each decision."
 see_also = [{ scope = "local", resource_id = "delivery" }, { scope = "local", resource_id = "retry" }, { scope = "local", resource_id = "callbacks" }, { scope = "local", resource_id = "rules" }]
 
 [guide]
@@ -34,6 +34,32 @@ A library lends a book and the statistics export fails. If the export is still d
 Choose live, shadow or replay at entry and pass that mode to every child. List writes, labels, callbacks, notifications and provider routes. Replay uses a fixed input set, separate identities and providers that refuse live effects. Test a missing or conflicting mode in a child. Give the work queue, human review and telemetry separate state and recovery paths. A telemetry outage must not cause a business action to repeat.
 
 Name the result that ends the workflow, including any downstream queue or service it must observe. An accepted job is still pending until the owning service reports the required outcome. Give that observation one owner, resolve lost replies under the same retry rules and check the actual candidate again when a delayed action resumes. For example, “prepare a change for review” ends before merge, even when all checks pass; “integrate the approved change” also requires the target branch to contain the resulting revision. Pass this stopping point to children separately from live, shadow or replay mode.
+
+## Who chose the route?
+
+A depot replaces four screens with one. In the trial every parcel arrived. What did the trial give the clerk?
+
+```mermaid
+flowchart LR
+    A["Read address"] --> B["Look up district"]
+    B --> C["Check collection time"]
+    C --> D{"One eligible route?"}
+    D -->|Yes| E["Print label"]
+    D -->|No| F["Ask dispatch to resolve it"]
+```
+
+```mermaid
+flowchart LR
+    A["Receive parcel"] --> B{"Where does the route code come from?"}
+    B -->|Checked upstream| C["Scan and print"]
+    B -->|Clerk works it out| D["Consult tables and enter code"]
+    D --> C
+    B -->|Missing or disputed| E["Who can recover the job?"]
+```
+
+Start both attempts with what the clerk actually receives. A walkthrough that supplies the code has done part of the job. Compare decisions, lookups, mistakes and recovery on an ordinary parcel and one that misses the last collection. If intake already supplies a checked code, verify the shorter route on its own merits.
+
+Follow a reroute through each consumer. Does the replacement label reach the driver? What happens to the old collection, the charge and the exception report if a clerk makes the change by hand?
 
 ## Choose the check
 

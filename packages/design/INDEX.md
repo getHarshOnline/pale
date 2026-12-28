@@ -26,6 +26,10 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   - Read first: [Carry meaning from the source to the rendered design](<design.md>).
   - For the task, first read [Review the current design independently](<independent.md>), [Start from the creative result the task needs](<creative-work.md>).
   - Read as needed: [Make an asset that belongs in its destination](<assets.md>), [Choose and diagnose a generation method](<generate.md>).
+- [Check the page before judging its treatment](<inspect/sweep.md>) · `inspect/sweep` <a id="method-inspect/sweep"></a>
+  Check ordinary page failures on the rendered result
+  - Read first: [Inspect an interface in its rendered context](<inspect.md>).
+  - Read as needed: [Judge the design through its working parts](<inspect/lenses.md>).
 - [Choose a visual direction from the actual brief](<art-direction.md>) · `art-direction` <a id="method-art-direction"></a>
   Choose a visual direction from purpose, audience, content, brand and constraints; explain the selected treatment and useful alternatives.
   - Read first: [Carry meaning from the source to the rendered design](<design.md>).
@@ -280,11 +284,6 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   To judge real text, controls and hit regions on the surface where people use them.
   - Uses · guide (internal)
   - Read first: [Make the task accessible](<access.md>), [Make the browser task accessible](<access/web.md>).
-- [Check the page before judging its treatment](<inspect/sweep.md>) · `inspect/sweep` <a id="method-inspect/sweep"></a>
-  Check ordinary page failures on the rendered result
-  - Uses · guide (internal)
-  - Read first: [Inspect an interface in its rendered context](<inspect.md>).
-  - Read as needed: [Judge the design through its working parts](<inspect/lenses.md>).
 - [Check the required asset variants where they will appear](<assets/check-the-export.md>) · `assets/check-the-export` <a id="method-assets/check-the-export"></a>
   Inspect a paged document for missing meaning and hidden material. Check each required variant after resizing, encoding and integration.
   - Uses · guide (internal)

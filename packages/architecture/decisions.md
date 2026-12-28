@@ -24,6 +24,8 @@ Explain the question, why it arose, the options actually considered, what was kn
 
 A decision describes what was knowable at a particular time and revision. Later learning can supersede it without erasing that history. A successor names the earlier record, explains what changed and states the new consequences. Keep the history readable while making clear which decision governs current work.
 
+A maintainer can correct a citation without reopening the choice or advancing unfinished work. Does the new evidence still support the premise? Follow the earlier reason to whoever relied on it. If it fails, take the affected decision back to its owner and keep independent work moving.
+
 ## Tie the decision to exactly what was reviewed
 
 Keep the precise candidate, predecessor, affected scope, supporting observations, decision-maker and applicable policy with the decision record. Verify that an acceptance or refusal refers to those materials and comes from someone permitted to decide for that scope. Preserve conditions, expiry and deferred parts. Conditional acceptance covers only what it says. A changed candidate or premise, or expired decision-making authority, needs a fresh decision before dependent work proceeds.

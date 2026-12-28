@@ -13,7 +13,7 @@ Use this method to choose how to base, record, integrate, publish or consume a c
 | --- | --- |
 | Choose a Git strategy, refresh an older change or follow a pull request | [Read the guide](repo/strategy.md) |
 | Verify what the staged change contains | [Read the guide](repo/staging.md) |
-| Check fork lineage and what a recipient can reach | [Read the guide](repo/delivery.md) |
+| Review a fork, refresh a copied dependency or check what a recipient can reach | [Read the guide](repo/delivery.md) |
 
 ## Before handing off
 

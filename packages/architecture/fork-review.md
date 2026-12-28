@@ -2,7 +2,7 @@
 description = "Check a fork’s source, refs, transport and the version its consumer actually uses."
 
 [task]
-uses = [{ scope = "local", resource_id = "git" }]
+uses = [{ scope = "local", resource_id = "repo/delivery" }]
 outputs = ["In the review reply: upstream, mirror, maintained branch and consumer revisions, with observation dates and effective transport.", "Divergence or history risks, and separate decisions needed for integration or pin changes."]
 +++
 

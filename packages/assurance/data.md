@@ -86,6 +86,8 @@ Minimization means more than deleting fields at the end. Check independently:
 
 For each retained element, explain which part of the purpose requires it and what would happen if it were omitted or made less precise. “Useful later,” custom, provider defaults and cheap storage do not establish necessity. Prefer designs that avoid collection, compute locally, aggregate before disclosure, shorten observation, separate identities, limit access or discard intermediate data when they preserve the required outcome.
 
+Can the enquiry itself disclose the answer? A targeted reminder or a request sent only when a record exists can reveal membership through its recipient, timing or silence. Check the permitted route for asking before seeking the missing evidence.
+
 ## Evaluate the lifecycle and controls
 
 Trace initiation, correction, restriction, applicable withdrawal or objection, completion of purpose, retention review, deletion and expiry of remaining copies. Identify the event changing each state and who must demonstrate that transition.

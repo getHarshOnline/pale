@@ -24,6 +24,8 @@ Who saw the result? Who later worked out why it mattered? A colleague may have s
 
 Try the question on an unfamiliar case and one where following the proposed rule would cause harm. Check whether anybody had the opportunity to notice a mistake. Fewer corrections could simply mean fewer reviews. For a claim about frequency, sample cases independently of who reported a problem.
 
+When a failure recurs, did the second worker receive the proposed remedy before making that decision? A report filed afterwards may describe work done much earlier.
+
 ## Where would someone look for help?
 
 Start at the decision and follow the guidance already available there.

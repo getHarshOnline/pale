@@ -1,6 +1,5 @@
 +++
-description = "Use it to keep every assigned case in the fixed comparison and to separate coverage, sampling and spending."
-exposure = "internal"
+description = "Compare recurring failures across periods and account for every assigned case, the sample reviewed and its cost."
 
 [guide]
 
@@ -39,6 +38,8 @@ Keep the recovery journal complete within the agreed retention. Before making a 
 Report eligible, sampled, reserved, delivered, completed and accepted cases separately. State whether failed and uncertain deliveries consume capacity. A cap can reduce actual coverage and favour earlier arrivals. Measure coverage by the groups and time windows relevant to the claim. Test a sampled case with and without remaining capacity, a retry after the window changes, conflicting history and a trace without a review reservation. Verify that the review cap leaves independently authorised trace export intact.
 
 Use deterministic checks for identity, schema, arithmetic and known transitions. Give a judge assessing meaning one question and the evidence needed to answer it. Reference answers need independent review and explicit acceptance into the dataset. Keep disagreements visible until resolved by the responsible reviewer. An aggregate cannot erase a blocking safety failure.
+
+For a recurring failure, group attempts by what broke. The same message can hide different causes. Compare eligible runs in complete periods, keeping an earlier published count beside a later reconstruction. Show a missing baseline as unknown.
 
 ## Worked example
 

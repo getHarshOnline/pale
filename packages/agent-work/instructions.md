@@ -30,6 +30,8 @@ Say what may change and what must stay intact. Continue through authorised work.
 
 Would a reader still recognise a dangerous action if the link never opened? Keep the immediate precaution beside the action.
 
+Check the route from the worker’s starting point. A catalogue can name a method whose selected release omits it. Say separately what the host declared, what reached the session and what you observed the worker do.
+
 ## Finish with a usable handoff
 
 Use representative checks to show how the instruction is found, where it leads and whether it causes unwanted work. Return the revised instruction, material reasons, open assumptions and component choices checked in the requested destination. Finish when a fresh executor can identify the outcome, sources, permissions, constraints and expected result without reconstructing the conversation. End the resulting instruction path once with three or four questions about its result, rather than repeating the steps on every supporting page. Improving an instruction gives no extra permission to perform the work it describes.

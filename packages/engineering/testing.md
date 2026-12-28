@@ -30,7 +30,11 @@ Expand the checks according to the risk: the code that causes the behaviour, the
 
 ## Find where a record disappeared
 
-An export arrives empty. Follow a known eligible record through selection, transfer and import. If it reached the importer intact, check which step excluded it. If it was already absent at selection, start with the source query. Repeat the suspect step with a known good input under the same conditions. Check the rule it applied and the evidence of any refusal before attributing the fault to load, access or code.
+An export arrives empty. Which records were due? Apply the agreed rule to the source at the export cutoff. A genuinely empty selection can be correct.
+
+Follow a missing eligible record through selection, transfer and import. If it reached the importer intact, check which step excluded it. If it was already absent at selection, start with the source query. Repeat the suspect step with a known good input under the same conditions. Check the rule it applied and the evidence of any refusal before attributing the fault to load, access or code.
+
+When the export contains data, account for every expected record and trace each arrival back to its source. Several records may legitimately travel in one file. A duplicate can conceal an omission in the totals. Even if every required record arrived, did the recipient also get one they must never see?
 
 ## Make a wrong result observable
 
@@ -48,7 +52,9 @@ When a known-good baseline exists, a small deliberate regression in a disposable
 2. **Green:** implement the whole required behaviour with the least machinery it needs. Avoid adding speculative features just to make the implementation feel complete.
 3. **Refactor:** improve the structure while the relevant suite remains green. Keep its assertions and the behaviour they protect.
 
-For a bug, begin with a failing regression test when the defect can be reproduced deterministically at a maintainable boundary. Otherwise use the smallest reliable reproduction and explain in the reply how you verified the fix. If the test is valid, fix the code; revise the test only when its requirement or setup is wrong.
+For a bug, begin with a failing regression test when the defect can be reproduced deterministically at a maintainable boundary. Otherwise use the smallest reliable reproduction and explain in the reply how you verified the fix. If the test is valid, fix the code. Revise the test only when its requirement or setup is wrong.
+
+Keep the conditions that reproduced the defect. Take the expected result from the governing requirement. If retrying an import created two copies where the contract permits one, replay the retry and assert a single copy. Saving the faulty output as the expected result would make a successful repair fail the test.
 
 Use fast local tests for local rules, integration tests for boundaries and a few end-to-end tests for critical journeys. Select tests for the behaviour and failure cases they protect, rather than a coverage percentage. Keep each coherent unit of work passing its relevant checks; if an existing failure prevents that, report it explicitly with the result.
 
@@ -71,7 +77,9 @@ When a change owns durable state or an effect that cannot be taken back, a passi
 
 If a check disappeared from the report, inspect filters, exclusions and suppressions. Reproduce the original finding under the same conditions where permitted. Keep the defect open until the cause is corrected or the responsible owner accepts a specific exception. Report the exception beside the resulting coverage.
 
-Check the selected suite, filter and resolved test targets, then read which required assertions ran and their outcomes. Keep executed, failed, skipped and filtered tests distinct. A green command that ran no relevant tests shows at most that the code compiles. Treat the behaviour as unchecked until its check runs or the responsible owner accepts a narrower claim.
+Before reading the run report, match each promised behaviour and prohibited effect to the assertion that would catch a violation. At each relevant layer, distinguish an absent assertion from one you could not inspect. A unit test that rejects a record can pass even if a retry bypasses the filter.
+
+Check the selected suite, filter and resolved test targets. On the revision under review, which inputs reached each assertion and with what result? Keep executed, failed, skipped and filtered tests distinct. A green command that ran no relevant tests shows at most that the code compiles. Treat the behaviour as unchecked until its check runs or the responsible owner accepts a narrower claim.
 
 For a new test selector or CI check, try a matching test, a deliberately nonmatching filter and a planted failure where practical. Confirm that its completion rule distinguishes all three. Report the result with the test outcome, rather than creating a separate account of the run.
 

@@ -3,7 +3,6 @@ description = "Use it to identify the canonical upstream, local mirror, maintain
 uses = [{ scope = "local", resource_id = "git" }]
 
 [guide]
-exposure = "internal"
 +++
 
 # Check fork lineage and what a recipient can reach
@@ -15,6 +14,8 @@ Identify canonical upstream, local mirror, maintained branch and consumer pin se
 For a fetch-only upstream, inspect effective fetch and all push destinations after includes and URL rewrites. Check branch tracking and default push destination separately. A default does not block an explicit push elsewhere. Confirm the upstream push guard refuses and no alternate push URL bypasses it. Test using inert configuration checks or disposable remotes, never a real attempted upstream push.
 
 Separate observing source, advancing the mirror, integration review, updating the maintained branch and changing a consumer pin. Review old and proposed revisions, changes, rights, maintainer, consumer tests and rollback revision. Distinguish upstream identity from claims that a local mirror or build is equivalent. State whether the consumer uses stock source, a verified equivalent mirror or reviewed modifications. Holding, inspecting or showing material grants no permission to consume or publish it.
+
+When updating a copied dependency, compare the previous upstream revision with the copy adopted then, that copy with local work today, and the two upstream revisions with each other. Which local changes and exclusions were deliberate? A removed action can return under a new name. Check the proposed result at its consumer, including what must stay absent. Resolve unexplained differences and changed terms with their owners before adopting the affected parts.
 
 ## Inspect repository disclosure by revision and destination
 

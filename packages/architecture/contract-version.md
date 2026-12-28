@@ -23,6 +23,8 @@ Run the selected path with deferred schemas, bindings and services absent. Test 
 
 Observe request acceptance, saved state and diagnostic or scoring output separately where provided. A refused branch must leave behind no state or result of its own. Passing the selected path leaves the deferred branch untested. The owners define record families, exclusions, permitted diagnostics and later publication requirements.
 
+Compare the obligations on each side. Which were added, changed, withdrawn or renamed? A renamed field may still carry the old promise. Follow it into the consuming check. If two pending changes settle that promise differently, resolve their order with the owner before accepting either account as current.
+
 ## Before handing off
 
 - [ ] Confirm which contract version the consumer actually loads.

@@ -3,7 +3,6 @@ description = "Check that meaning and effects survive when a consumer interprets
 uses = [{ scope = "local", resource_id = "contracts" }]
 
 [guide]
-exposure = "internal"
 +++
 
 # Keep meaning and effects through translation

@@ -24,6 +24,8 @@ Preserve directness, uncertainty and rhythm where they carry meaning. Use questi
 
 Return the identified primary version, the requested variants, the adaptation choices that matter, the constraints still unresolved, and the order the variants should go out in where the audience or the campaign depends on it. Finish when each variant stands alone, traces to the same evidence and changes where its medium requires it. Describe proposals as proposals until posting, scheduling or platform acceptance is observed.
 
+In a marked-up document, compare the original, proposed and accepted readings. Does a declined suggestion stay out of the clean copy? If the destination cannot carry suggestions, leave the change for review. Open the rendered file and check what a recipient can distinguish.
+
 ## Before handing off
 
 - [ ] Are the approved source and destination's reading or viewing task clear?

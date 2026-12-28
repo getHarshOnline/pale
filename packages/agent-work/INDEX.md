@@ -47,6 +47,10 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   Plan work that crosses owners, reviews or sessions. Establish what each person needs from the others and how they can continue.
   - Uses · guide, task
   - For the task, first read [Give the next worker enough context to continue](<../engineering/handoff.md>).
+- [Review a workspace configuration change](<workspace.md>) · `workspace` <a id="method-workspace"></a>
+  Review a workspace change, recover an unavailable installation and check which copy the host loads.
+  - Uses · guide, task
+  - Read first: [Operate an agent over time](<operate.md>).
 - [Review your own result before handing it back](<self-review.md>) · `self-review` <a id="method-self-review"></a>
   Review your own result for correctness, completeness, clarity and unsupported claims before handing it back.
 - [Split work and brief the people doing it](<delegate.md>) · `delegate` <a id="method-delegate"></a>
@@ -74,8 +78,6 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 - [Review a search for better instructions](<instruction-search.md>) · `instruction-search` <a id="method-instruction-search"></a>
   Review how a search for better instructions uses examples, tests a draft and keeps it separate from the instructions in use.
   - Read first: [Check recurring behaviour after an AI-assisted change](<regression.md>).
-- [Review a workspace configuration change](<workspace.md>) · `workspace` <a id="method-workspace"></a>
-  Review a workspace configuration change and check its actual host behaviour.
-  - Read first: [Operate an agent over time](<operate.md>).
+- [Review a workspace configuration change](#method-workspace)
 - [Split work and brief the people doing it](#method-delegate)
 - [Write an instruction an agent can follow](#method-instructions)

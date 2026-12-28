@@ -24,6 +24,8 @@ Avoid freezing incidental wording, internal reasoning, timestamps or provider no
 
 Reproduce the failure before changing the implementation when safe and possible. Reduce the fixture while keeping what causes the failure. Include negative and adversarial cases for plausible misuse; keep secrets and personal data out of fixtures. For judgment evaluations, version the case, rubric, scorer, threshold and rules for ties or uncertainty. The producing agent's self-review can suggest a defect; it cannot supply an independent check.
 
+If a test result helped choose or revise the candidate, use fresh cases to assess transfer. Keep related versions of each case together. Count failed and invalid attempts separately. An agent that crashed before choosing a tool earns no credit for leaving it alone.
+
 Run the focused regression first, then the repository checks required by the parts affected. Distinguish flaky tests, environment dependence and model or version sensitivity from a product failure. A pass with one model or prompt covers only the route you ran; a broader claim needs its own evidence.
 
 In the review or reply, state what the regression checks, where its fixture came from, the expected result or rubric, what ran, observed variability, coverage and remaining risk. Hold the check when reproducing the failure would be unsafe, the expected result would decide an unapproved product question, evaluation lacks needed independence, private evidence cannot be sanitised, or the test would be more brittle than the behaviour it protects.

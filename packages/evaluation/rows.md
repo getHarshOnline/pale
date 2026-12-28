@@ -1,5 +1,5 @@
 +++
-description = "Check what an analysis counts, how rows join and how totals and denominators reconcile."
+description = "Reconcile what was due with what arrived. Check what each row represents, how rows join and which totals and denominators agree."
 
 [guide]
 
@@ -8,6 +8,32 @@ description = "Check what an analysis counts, how rows join and how totals and d
 # Check what an analysis counts
 
 Use this method when a report, query or evaluation adds up observations or combines results from different sources. The owner defines the measure, which records qualify, which time period it covers and what evidence it requires.
+
+## What can the next shift leave alone?
+
+The dispatch desk has marked 100 jobs complete. The carrier has sent 100 acknowledgements. The order book shows 103 orders accepted for this shift and two cancellations.
+
+If you are practising, what would you tell the next shift? Try the handover before reading on. To find out what someone else notices unaided, give them only the observations and the task.
+
+### Check your answer
+
+What does the carrier acknowledge? Two orders can share a consignment. A single order can travel in parts. An acknowledgement of a booking can arrive before the carrier collects anything.
+
+```mermaid
+flowchart TD
+    A["Orders and agreed terms"] --> B["What was due, permitted or prohibited?"]
+    C["Desk, carrier and other routes"] --> D["What happened, to whom and when?"]
+    B --> E["Match order lines to consignments and recipients"]
+    D --> E
+    E --> F["For each obligation, what fulfilled it?"]
+    E --> G["For each action, what allowed it?"]
+    F --> H["What does the evidence leave open?"]
+    G --> H
+```
+
+Build the list of obligations from the agreement, accepted orders and effective cancellations. An order that never reached the desk must still appear. Independently account for actual collections, including authorised alternatives and any work someone completed by hand. Check both directions. The carrier could have collected every due order on time and taken one it was forbidden to collect after cancellation. Another extra collection may have been permitted even if nobody needed it.
+
+Match quantities and destinations as well as identifiers. Swap two address labels and every total can still agree. Before calling a collection missing, establish which routes and times the records cover. In your handover, distinguish a confirmed omission from a gap in coverage. A late collection by an authorised substitute can settle the outstanding work and still leave a missed deadline to report.
 
 ## Reconcile grain, joins and denominators
 

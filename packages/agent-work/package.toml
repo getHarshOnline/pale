@@ -88,6 +88,7 @@ resources = [
   { id = "temporary-workflow", kind = "doctrine", definition_source = "temporary-workflow.md", exposure = "exported" },
   { id = "temporary-workflow", kind = "operation", definition_source = "temporary-workflow.md", exposure = "exported" },
   { id = "unattended", kind = "doctrine", definition_source = "unattended.md", exposure = "exported" },
+  { id = "workspace", kind = "doctrine", definition_source = "workspace.md", exposure = "exported" },
   { id = "workspace", kind = "operation", definition_source = "workspace.md", exposure = "exported" },
 ]
 

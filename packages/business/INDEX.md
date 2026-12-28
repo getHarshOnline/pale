@@ -13,6 +13,10 @@ Find the title or path without `.md`. Read the shared guides and those for your 
   - Uses · guide, task
   - Read first: [Keep a business review within its evidence and permissions](<review.md>).
   - For the task, first read [Judge what research evidence supports](<../research/evidence.md>).
+- [Check what an engagement permits](<engagement.md>) · `engagement` <a id="method-engagement"></a>
+  Check each party’s role, what is still owed, who may act and who relies on earlier advice.
+  - Uses · guide, task
+  - Read first: [Keep a business review within its evidence and permissions](<review.md>).
 - [Compare independent views of a consequential choice](<group-decision.md>) · `group-decision` <a id="method-group-decision"></a>
   Compare independent views of a consequential choice and keep dissent visible.
   - Uses · guide, task
@@ -26,9 +30,7 @@ Find the title or path without `.md`. Read the shared guides and those for your 
 ## Tasks
 
 - [Assess whether a release is ready for its intended use](#method-release)
-- [Check what an engagement permits](<engagement.md>) · `engagement` <a id="method-engagement"></a>
-  Keep each party’s role, outstanding commitments and permission for the requested work clear.
-  - Read first: [Keep a business review within its evidence and permissions](<review.md>).
+- [Check what an engagement permits](#method-engagement)
 - [Compare independent views of a consequential choice](#method-group-decision)
 - [Compare the alternatives a customer can choose](#method-competition)
 - [Review a shop's launch rehearsal](<release/commerce.md>) · `release/commerce` <a id="method-release/commerce"></a>

@@ -1,6 +1,5 @@
 +++
-description = "Use it to match each claim to the release, runtime and permission evidence that can establish it."
-exposure = "internal"
+description = "Match each claim to the release, runtime and permission evidence that can establish it."
 
 [guide]
 
@@ -43,3 +42,9 @@ Keep every assigned case in the assignment denominator. Report coverage for the 
 ## Worked example
 
 Two runs carry the same evaluation label and produce different outputs. Compare the evaluator definition, version, actual execution path and result records. The policy assigned in configuration can differ from the provider that executed the run.
+
+## Before handing off
+
+- [ ] Which release and measurement definition does the claim cover?
+- [ ] Can the owner trace the outcome to the method that ran, including any fallback or unknown route?
+- [ ] What permissions still apply to these inputs and this use of the result?

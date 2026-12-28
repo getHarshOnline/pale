@@ -354,6 +354,86 @@ fn declaration_only_related_reading_survives_source_guidance_without_source_file
 }
 
 #[test]
+fn progress_engagement_and_workflow_guides_reach_both_hosts_without_task_bindings() {
+    for include_identity in [false, true] {
+        let fixture = fixture(&[
+            ("pale.product", "progress"),
+            ("pale.business", "engagement"),
+            ("pale.automation", "check"),
+        ]);
+        remove_runtime_paths(&fixture);
+        select_resource(&fixture, "pale.product", "doctrine", "progress");
+        add_doctrine(&fixture, "pale.business", "engagement");
+        add_doctrine(&fixture, "pale.automation", "check");
+        add_doctrine(&fixture, "pale.automation", "rules");
+        if include_identity {
+            add_doctrine(&fixture, "pale.evaluation", "runs/identity");
+        }
+        fixture.refresh_distribution_lock();
+        let compilation = effective(&fixture);
+        let repository = LogicalRepositoryIdV1::parse("engine").unwrap();
+        for (host, directory) in [
+            (SourceGuidanceHost::Codex, ".codex"),
+            (SourceGuidanceHost::ClaudeCode, ".claude"),
+        ] {
+            let projection = compilation.source_guidance(&repository, host).unwrap();
+            let files = projection.files();
+            let index = files
+                .iter()
+                .find(|f| f.rel_path().ends_with("/index.md"))
+                .unwrap();
+            let guide = |slug: &str| {
+                let path = format!("{directory}/skills/pale-doctrine-pale-{slug}/SKILL.md");
+                assert!(index.content().contains(&path));
+                files
+                    .iter()
+                    .find(|f| f.rel_path() == path)
+                    .unwrap()
+                    .content()
+            };
+            for (method, prerequisite) in [
+                ("product-progress", "evaluation-rows"),
+                ("business-engagement", "business-review"),
+                ("automation-check", "automation-workflow"),
+                ("automation-check", "automation-human-review"),
+            ] {
+                let links = guide(method).split_once("## Read first\n\n").unwrap().1;
+                assert!(links
+                    .split("\n\n")
+                    .next()
+                    .unwrap()
+                    .contains(&format!("../pale-doctrine-pale-{prerequisite}/SKILL.md")));
+            }
+            assert!(!files
+                .iter()
+                .any(|f| f.rel_path().contains("/skills/pale-op-")));
+            let rules = guide("automation-rules");
+            let (required, related) = rules.split_once("## Related reading\n\n").unwrap();
+            assert!(!required.contains("runs/identity.md"));
+            assert!(related.contains("`pale.evaluation`, `runs/identity.md`"));
+            let identity = files.iter().find(|f| {
+                f.rel_path()
+                    .contains("/skills/pale-doctrine-pale-evaluation-runs-identity-")
+            });
+            assert_eq!(identity.is_some(), include_identity);
+            assert_eq!(
+                related.contains("../pale-doctrine-pale-evaluation-runs-identity-"),
+                include_identity
+            );
+            if let Some(page) = identity {
+                assert!(page
+                    .content()
+                    .contains("## Separate assigned policy from observed execution"));
+                assert!(page
+                    .content()
+                    .contains("../pale-doctrine-pale-evaluation-runs/SKILL.md"));
+            }
+            assert_links_resolve(&projection);
+        }
+    }
+}
+
+#[test]
 fn selected_operations_are_not_silently_downgraded_to_guidance() {
     let fixture = fixture(&[("pale.evaluation", "compare-runs")]);
     remove_runtime_paths(&fixture);

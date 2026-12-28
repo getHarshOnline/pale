@@ -17,6 +17,8 @@ Test a valid mapping, same-label identities, an external identity without a loca
 
 Inspect the current actor, resolved binding, permission decision and actual effect independently. A denied case must perform no protected read or action and reveal only permitted diagnostics. Identity namespaces, succession, secret resolution and permission rules remain with their owning systems.
 
+Who else reads the same permission? A group allowed to view a report might also be used to admit exports. Follow the setting through each consumer and try the permitted view alongside the action that should remain unavailable.
+
 ## Before handing off
 
 - [ ] Trace the identity and permissions through the configured binding.

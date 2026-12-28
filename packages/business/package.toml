@@ -36,6 +36,7 @@ resources = [
   { id = "release", kind = "doctrine", definition_source = "release.md", exposure = "exported" },
   { id = "release", kind = "operation", definition_source = "release.md", exposure = "exported" },
   { id = "release/commerce", kind = "operation", definition_source = "release/commerce.md", exposure = "exported" },
+  { id = "engagement", kind = "doctrine", definition_source = "engagement.md", exposure = "exported" },
   { id = "engagement", kind = "operation", definition_source = "engagement.md", exposure = "exported" },
 ]
 

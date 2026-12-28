@@ -21,6 +21,8 @@ For an intermittent failure, obtain a comparable reproduction or say that it rem
 
 Before reusing an artifact, establish which checkout produced it. Match the build record to the revision, local edits, generated inputs, tool versions and options in force when it ran. Two workspaces at the same commit may contain different sources. If the record leaves a material input unknown, qualify a fresh build before relying on the result.
 
+Did other builds fail at the same time? Compare a passing neighbour and a failing one on the same runner image, inputs and step before blaming the shared service. A common finish time alone tells you very little.
+
 ## Review the explanation independently
 
 As the build reviewer, read the exact failure independently. Distinguish the earliest causal diagnostic from the failures it produces later. Check the proposed explanation against the source, build dependencies, declared toolchain and contrary evidence.

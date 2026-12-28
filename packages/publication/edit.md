@@ -27,6 +27,8 @@ If two statements seem to conflict, check what each is about. “I trust this cl
 
 Keep the writer’s voice, the reasoning and any qualification the reader needs to judge the claim. Cut process detail that serves no purpose. Open each optional passage. Does it answer a question the reader has by then? Read across the join and check later references with the passage closed.
 
+**What might somebody stop doing because they believed this sentence?** “The clock has been checked” might persuade someone to put away their watch. What did the photographs establish? When a link replaces an exercise, give the reader the evidence and the chance to decide before revealing the answer.
+
 ## Check the claims in their setting
 
 Use the existing brief and evidence to identify the source, what the publisher selected, where the editor placed it and where readers will find it. Similar names or themes leave ownership open. Check material claims, including those in excerpts, teasers and destinations read on their own. For a claim about what is live, compare the publisher’s action record with what readers receive.

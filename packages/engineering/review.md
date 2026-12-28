@@ -49,6 +49,8 @@ When the candidate and its check results are already available, examine the clai
 
 Matching output bytes show that the output is identical. The candidate's source identity, index freshness, test results and permission each need their own check. For example, a wire-format comparison may show equal descriptors while documentation and generated files still require their own checks.
 
+If a failure became a pass, what changed? Compare the candidate, inputs, assertions and expected results. A new fixture may avoid the failing path. An owner may have approved a different rule. Explain whether the original behaviour can still occur and which rule applies to this candidate.
+
 Keep the original result intact. For each claim, say what it shows, the evidence that a narrower version of it still holds for this candidate, and the smallest check that would settle what is still open. Leave an unrun check pending, and leave acceptance with the responsible owner.
 
 ## Establish a finding before reporting it
@@ -93,4 +95,4 @@ In the existing review discussion, give each finding a stable reference and reco
 
 For a task that spans several changes, return the current findings together with the next agreed piece of work, its dependencies and the checks it will need. At the next review, bring both the responses to those findings and the next change. This keeps the whole task moving while each change gets a rigorous review; revisit a settled finding when the code or evidence affecting it changes.
 
-The review gives a supported conclusion to the task or owner that requested it. Further checks, repairs, publication of the review, approval, merging, release, activation and changes to work status each follow their own existing permission and responsible owner.
+The review gives a supported conclusion to the task or owner that requested it. Establishing a defect and deciding to file it are separate steps. Filing, further checks, repairs, publication of the review, approval, merging, release, activation and changes to work status each follow their own existing permission and responsible owner.

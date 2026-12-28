@@ -106,6 +106,8 @@ Use the task's accounting records to connect assigned work, execution attempts, 
 
 Report total known usage, missing coverage and cost per assigned unit. For cost per accepted outcome, use the same work population in the numerator and count only accepted outcomes in the denominator. Include the acceptance rate, manual and fallback costs, and unresolved charges. Keep a statistic for successful attempts alone separate. Zero accepted outcomes makes cost per accepted outcome undefined; incomplete metering gives only a partial numerator.
 
+If someone changes the allocation halfway through a session, establish whether the decision covers earlier attempts or starts with the next one. Keep the basis of the original report when restating it. Count supervision and recovery. Show the evidence for work avoided separately from measured spending.
+
 ## Reserve calls for the branches that can still run
 
 Draw the stages before promising a call budget. Count each decision, extraction, generation and evaluation job, then multiply by its permitted attempts. A shadow, a retry and a fallback all consume calls. Where they share one attempt allowance, count that shared maximum rather than multiplying independent retry settings. Check whether the client, workflow node and provider adapter can each retry; one job limit must cover their combined behaviour.

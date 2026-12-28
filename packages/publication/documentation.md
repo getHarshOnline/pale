@@ -41,6 +41,8 @@ Check the page from an ordinary entrypoint and a direct search arrival. Follow t
 
 Read the rendered body in order, including examples and qualifications. What can a reader explain, perform or find without your help? How will they recognise success? A working link can take them to a page that answers a different question. For a usability claim, watch someone do the task. Report which hosting, behaviour or approval you could not verify. Keep internal proofs and release checks where maintainers need them.
 
+For a first use, let a newcomer finish one small job from their actual starting point. If you supply a choice the instructions were meant to help them make, repeat that part with a fresh reader.
+
 ## References to study
 
 - [Mintlify quickstart](https://www.mintlify.com/docs/quickstart): observe how prerequisites, an actual edit, preview, result and continuation stay connected.

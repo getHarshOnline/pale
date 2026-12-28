@@ -1,8 +1,10 @@
 +++
-description = "Review a workspace configuration change and check its actual host behaviour."
+description = "Review a workspace change, recover an unavailable installation and check which copy the host loads."
+uses = [{ scope = "local", resource_id = "operate" }]
+
+[guide]
 
 [task]
-uses = [{ scope = "local", resource_id = "operate" }]
 outputs = ["In the review: the configuration and plan examined, ownership conflicts, recovery checks and unresolved owner decisions."]
 +++
 
@@ -29,6 +31,8 @@ Taking over unowned content needs the owner's explicit permission for the target
 The authorised operator applies the reviewed plan through the owning system and keeps its result records. Then read back the target and its ownership independently. Distinguish planned, written, active and invoked states. If applying the plan or recording its result fails, check the restored bytes and ownership before retrying. Check a successful retry afresh, as you checked the first attempt.
 
 For retirement, distinguish removing the owned content from separately permitted restoration of the original state. Establish what is removed, what user content remains and who owns recovery. Test fresh installation, matching unowned bytes, explicit takeover, baseline changes and removal. If rollback can race an owner edit, check that it preserves the edit and identify any unresolved restoration by path in the review.
+
+Can the operator reach the remedy when this installation cannot start? Try that route independently. A missing volume can hide an intentional local override. Check its owner and purpose before replacing it. After an authorised repair, start a fresh session and identify the copy the host actually loaded. Check that other projects still use their chosen copies.
 
 ### Rehearse removal of an older launcher
 

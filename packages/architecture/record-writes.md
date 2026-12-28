@@ -15,6 +15,8 @@ Use saved old and new records with a well-formed new field inside a nested varia
 
 A relay permitted to forward an opaque record can preserve its bytes for validation by the consumer's owner. Test byte identity along that route. A typed edit needs compatible readers and writers or an explicit reviewed translation. Any replacement seal must cover that permitted output. Report transport, structural validity, compatibility and permission to write separately.
 
+Move one meeting in a recurring series. Read back the changed occurrence, the unchanged series, its exceptions and the joining instructions. Does a search for the new day include a meeting that began the night before and runs into it?
+
 ## Before handing off
 
 - [ ] Run the complete reader and writer with a nested new field.

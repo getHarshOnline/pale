@@ -33,7 +33,7 @@ At each step, establish:
 
 Search aliases, generated forms, fixtures, configuration, documentation, migrations and rejection tests as well as the main implementation. Use structural tools to find callers and dependencies, then read the source and run the relevant checks to understand those connections.
 
-When work crosses components, follow the caller down to the provider and the eventual change, then follow the result back to the receiver that accepts it. Check other routes that use the same rule or artifact. In your analysis, note when a connection applies only under a particular condition. A provider can produce a valid result that its receiver cannot accept because it belongs to a different subject or is too old.
+When work crosses components, follow the caller down to the provider and the eventual change, then follow the result back to the receiver that accepts it. Check other routes that use the same rule or artifact. For a conditional path, identify what selects it and follow the alternative. If a retry uses a saved request, which later corrections can it miss? A provider can produce a valid result that its receiver cannot accept because it belongs to a different subject or is too old.
 
 ## Find the cause and the right place to change
 
@@ -61,6 +61,8 @@ Check compatibility through behaviour. Which old inputs and stored artifacts rem
 ## Choose the work and its checks
 
 Once the consequences are understood, propose the smallest complete repair. Name the owning source, the dependent components that must change, generated or migrated artifacts, and the parts outside this change. If it reaches another owner's decisions, repository or data, or an irreversible effect, split the work or obtain the missing decision before extending the scope. Use permission already given for the agreed work.
+
+Can the system act on just the part you have permission to change? A screen may let you select one record for recovery even though the restore replaces a whole batch. Trace the selection to the write. If you cannot preserve the other records, take that limit and the available alternatives back to the owner before proposing a partial restore.
 
 Choose checks for the cause or requested outcome, each changed interface, important failure paths, migration and rollback where relevant, and representative areas expected to stay unchanged. Separate checks already run from those still planned. A nearby passing test or a broad passing suite is useful only to the extent that it exercises the behaviour being claimed.
 
